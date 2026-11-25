@@ -1,0 +1,691 @@
+use axum::{
+    Router,
+    body::{Body, to_bytes},
+    http::{Request, StatusCode, header},
+    response::Response,
+};
+use serde_json::{Value, json};
+use tower::ServiceExt;
+use url::{Url, form_urlencoded::Serializer};
+
+use super::*;
+
+const A: &str = "lehrkraft-a@example.test";
+const B: &str = "lehrkraft-b@example.test";
+const PASSWORD: &str = "Testpasswort 42!";
+const TEACHER: &str = "https://workshop.example.test";
+const LESSON: &str = "https://lessons.example.test";
+const CALLBACK: &str = "https://agent.example.test/callback";
+const VERIFIER: &str = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMN";
+const ORIGINAL: &str = r#"<main><h1>Brüche vergleichen</h1><p>Welcher Bruch ist größer: 1/2 oder 1/4?</p>
+<img src="assets/punkt.png" alt="Punkt"><form id="frage"><label for="antwort">Deine Antwort</label>
+<input id="antwort" required><button>Prüfen</button></form><output id="feedback"></output></main>"#;
+const SCRIPT: &str = r#"
+const saved = thia.load();
+if (saved) thia.set("antwort", {value: saved.antwort});
+thia.on("frage", "submit", async () => {
+  const {value} = await thia.read("antwort");
+  thia.set("feedback", {text: value === "1/2" ? "Richtig!" : "Versuch es noch einmal."});
+  thia.save({antwort: value});
+});
+"#;
+
+async fn request(
+    router: &Router,
+    method: &str,
+    path: &str,
+    headers: &[(&str, &str)],
+    body: &str,
+) -> Response {
+    let mut request = Request::builder().method(method).uri(path);
+    for (key, value) in headers {
+        request = request.header(*key, *value);
+    }
+    router
+        .clone()
+        .oneshot(request.body(Body::from(body.to_owned())).unwrap())
+        .await
+        .unwrap()
+}
+
+async fn text(response: Response, status: StatusCode) -> String {
+    let actual = response.status();
+    let body = to_bytes(response.into_body(), 4_000_000).await.unwrap();
+    let body = String::from_utf8(body.to_vec()).unwrap();
+    assert_eq!(actual, status, "{body}");
+    body
+}
+
+async fn data(response: Response, status: StatusCode) -> Value {
+    serde_json::from_str(&text(response, status).await).unwrap()
+}
+
+fn form(fields: &[(&str, &str)]) -> String {
+    let mut query = Serializer::new(String::new());
+    query.extend_pairs(fields);
+    query.finish()
+}
+
+async fn teacher_mutation(router: &Router, cookie: &str, path: &str, body: Value) -> Response {
+    request(
+        router,
+        "POST",
+        path,
+        &[
+            ("cookie", cookie),
+            ("origin", TEACHER),
+            ("content-type", "application/json"),
+        ],
+        &body.to_string(),
+    )
+    .await
+}
+
+async fn register(router: &Router) -> String {
+    data(request(router, "POST", "/oauth/register", &[("content-type", "application/json")],
+        &json!({"redirect_uris": [CALLBACK], "client_name": "Test-Agent", "token_endpoint_auth_method": "none"}).to_string()).await,
+        StatusCode::CREATED).await["client_id"].as_str().unwrap().to_owned()
+}
+
+async fn exchange(router: &Router, fields: &[(&str, &str)]) -> Response {
+    request(
+        router,
+        "POST",
+        "/oauth/token",
+        &[("content-type", "application/x-www-form-urlencoded")],
+        &form(fields),
+    )
+    .await
+}
+
+async fn connect(router: &Router, email: &str, client: &str) -> (String, Value) {
+    let target = format!("{TEACHER}/mcp");
+    let authorize = "/oauth/authorize?".to_owned()
+        + &form(&[
+            ("response_type", "code"),
+            ("client_id", client),
+            ("redirect_uri", CALLBACK),
+            ("code_challenge_method", "S256"),
+            ("code_challenge", &hash(VERIFIER)),
+            ("resource", &target),
+            ("scope", "drafts"),
+            ("state", "original+state"),
+        ]);
+    let res = request(router, "GET", &authorize, &[], "").await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    assert!(
+        res.headers()[header::LOCATION]
+            .to_str()
+            .unwrap()
+            .starts_with("/login?next=")
+    );
+    let res = request(
+        router,
+        "POST",
+        "/login",
+        &[
+            ("content-type", "application/x-www-form-urlencoded"),
+            ("origin", TEACHER),
+        ],
+        &form(&[
+            ("email", email),
+            ("password", PASSWORD),
+            ("next", &authorize),
+        ]),
+    )
+    .await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    assert_eq!(res.headers()[header::LOCATION], authorize);
+    assert_eq!(res.headers()[header::REFERRER_POLICY], "same-origin");
+    let cookie_header = res.headers()[header::SET_COOKIE].to_str().unwrap();
+    assert!(cookie_header.contains("HttpOnly; SameSite=Lax"));
+    assert!(cookie_header.ends_with("; Secure"));
+    let cookie = cookie_header.split(';').next().unwrap().to_owned();
+    let body = text(
+        request(router, "GET", &authorize, &[("cookie", &cookie)], "").await,
+        StatusCode::OK,
+    )
+    .await;
+    assert!(body.contains("Test-Agent"));
+    let res = request(
+        router,
+        "POST",
+        &authorize,
+        &[
+            ("content-type", "application/x-www-form-urlencoded"),
+            ("cookie", &cookie),
+            ("origin", TEACHER),
+        ],
+        "allow=yes",
+    )
+    .await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    let callback = Url::parse(res.headers()[header::LOCATION].to_str().unwrap()).unwrap();
+    let fields = callback
+        .query_pairs()
+        .collect::<std::collections::HashMap<_, _>>();
+    assert_eq!(fields["state"], "original+state");
+    let mut payload = [
+        ("grant_type", "authorization_code"),
+        ("client_id", client),
+        ("redirect_uri", CALLBACK),
+        ("code", fields["code"].as_ref()),
+        (
+            "code_verifier",
+            "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        ),
+        ("resource", target.as_str()),
+    ];
+    assert_eq!(
+        exchange(router, &payload).await.status(),
+        StatusCode::BAD_REQUEST
+    );
+    payload[4].1 = VERIFIER;
+    let tokens = data(exchange(router, &payload).await, StatusCode::OK).await;
+    assert_eq!(
+        exchange(router, &payload).await.status(),
+        StatusCode::BAD_REQUEST
+    );
+    (cookie, tokens)
+}
+
+async fn rpc(router: &Router, access: &str, method: &str, params: Value) -> Response {
+    request(
+        router,
+        "POST",
+        "/mcp",
+        &[
+            ("authorization", &format!("Bearer {access}")),
+            ("content-type", "application/json"),
+            ("accept", "application/json, text/event-stream"),
+            ("mcp-protocol-version", "2025-11-25"),
+        ],
+        &json!({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).to_string(),
+    )
+    .await
+}
+
+async fn tool(
+    router: &Router,
+    access: &str,
+    name: &str,
+    args: Value,
+) -> std::result::Result<Value, String> {
+    let result = data(
+        rpc(
+            router,
+            access,
+            "tools/call",
+            json!({"name": name, "arguments": args}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let message = result["result"]["content"][0]["text"].as_str().unwrap();
+    if result["result"]["isError"] == true {
+        return Err(message.to_owned());
+    }
+    Ok(serde_json::from_str(message).unwrap())
+}
+
+async fn write(
+    router: &Router,
+    access: &str,
+    draft: &str,
+    version: i64,
+    path: &str,
+    source: &str,
+) -> i64 {
+    tool(
+        router,
+        access,
+        "write_file",
+        json!({"draft": draft, "version": version, "path": path, "content": source}),
+    )
+    .await
+    .unwrap()["version"]
+        .as_i64()
+        .unwrap()
+}
+
+#[tokio::test]
+async fn oauth_mcp_ownership_and_immutable_publication() {
+    let app = App(Arc::new(Settings {
+        db: db::Db::open(":memory:").unwrap(),
+        teacher: TEACHER.into(),
+        lesson: LESSON.into(),
+        preview_key: random(),
+        login_rate: Mutex::default(),
+        password_slots: tokio::sync::Semaphore::new(2),
+        registration_rate: Mutex::default(),
+    }));
+    for email in [A, B] {
+        auth::create_teacher(&app.db, email, PASSWORD).unwrap();
+    }
+    let (teacher, lesson) = routers(&app);
+    let res = rpc(&teacher, "invalid", "tools/list", json!({})).await;
+    assert_eq!(res.status(), StatusCode::UNAUTHORIZED);
+    assert!(
+        res.headers()[header::WWW_AUTHENTICATE]
+            .to_str()
+            .unwrap()
+            .contains("/.well-known/oauth-protected-resource/mcp")
+    );
+    let meta = data(
+        request(
+            &teacher,
+            "GET",
+            "/.well-known/oauth-protected-resource/mcp",
+            &[],
+            "",
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(meta["resource"], format!("{TEACHER}/mcp"));
+    let client = register(&teacher).await;
+    let (cookie_a, pair_a) = connect(&teacher, A, &client).await;
+    let (cookie_b, pair_b) = connect(&teacher, B, &client).await;
+    let refresh = [
+        ("grant_type", "refresh_token"),
+        ("client_id", &client),
+        ("refresh_token", pair_a["refresh_token"].as_str().unwrap()),
+    ];
+    let rotated = data(exchange(&teacher, &refresh).await, StatusCode::OK).await;
+    assert_eq!(
+        exchange(&teacher, &refresh).await.status(),
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        rpc(
+            &teacher,
+            pair_a["access_token"].as_str().unwrap(),
+            "tools/list",
+            json!({})
+        )
+        .await
+        .status(),
+        StatusCode::UNAUTHORIZED
+    );
+    let access = rotated["access_token"].as_str().unwrap();
+    let other = pair_b["access_token"].as_str().unwrap();
+    let hello = data(
+        rpc(
+            &teacher,
+            access,
+            "initialize",
+            json!({"protocolVersion":"2025-11-25"}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(hello["result"]["protocolVersion"], "2025-11-25");
+    let list = data(
+        rpc(&teacher, access, "tools/list", json!({})).await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 7);
+
+    let created = data(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            "/api/drafts",
+            json!({"title": "Brüche vergleichen", "brief": "Klasse 5. Vergleiche 1/2 und 1/4."}),
+        )
+        .await,
+        StatusCode::CREATED,
+    )
+    .await;
+    let id = created["id"].as_str().unwrap();
+    let path = format!("/api/drafts/{id}");
+    let draft = json!({"draft": id});
+    let opened = tool(&teacher, access, "open_draft", draft.clone())
+        .await
+        .unwrap();
+    assert_eq!(opened["brief"], "Klasse 5. Vergleiche 1/2 und 1/4.");
+    assert_eq!(opened["files"], json!([]));
+    assert_eq!(
+        tool(&teacher, access, "check", draft.clone())
+            .await
+            .unwrap()["ok"],
+        false
+    );
+    assert_eq!(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            &format!("{path}/publish"),
+            json!({"version":1})
+        )
+        .await
+        .status(),
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(
+        tool(&teacher, other, "list_drafts", json!({}))
+            .await
+            .unwrap(),
+        json!([])
+    );
+    for name in [
+        "open_draft",
+        "read_file",
+        "write_file",
+        "delete_file",
+        "check",
+    ] {
+        assert!(
+            tool(&teacher, other, name, draft.clone())
+                .await
+                .unwrap_err()
+                .contains("nicht gefunden")
+        );
+    }
+    assert_eq!(
+        request(&teacher, "GET", &path, &[("cookie", &cookie_b)], "")
+            .await
+            .status(),
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        teacher_mutation(
+            &teacher,
+            &cookie_b,
+            &format!("{path}/publish"),
+            json!({"version":1})
+        )
+        .await
+        .status(),
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        teacher_mutation(&teacher, &cookie_b, &format!("{path}/disable"), json!({}))
+            .await
+            .status(),
+        StatusCode::NOT_FOUND
+    );
+    assert_eq!(
+        request(
+            &teacher,
+            "POST",
+            &format!("{path}/disable"),
+            &[("cookie", &cookie_a), ("origin", LESSON)],
+            ""
+        )
+        .await
+        .status(),
+        StatusCode::FORBIDDEN
+    );
+    assert!(
+        tool(&teacher, access, "publish", draft.clone())
+            .await
+            .is_err()
+    );
+
+    let mut version = 1;
+    for (file, value) in [
+        ("index.html", ORIGINAL),
+        ("exercise.js", SCRIPT),
+        ("lesson.json", r#"{"progressVersion":1}"#),
+        (
+            "assets/punkt.png",
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKrsAAAAASUVORK5CYII=",
+        ),
+    ] {
+        version = write(&teacher, access, id, version, file, value).await;
+    }
+    assert_eq!(
+        tool(
+            &teacher,
+            access,
+            "read_file",
+            json!({"draft": id, "path": "exercise.js"})
+        )
+        .await
+        .unwrap()["content"],
+        SCRIPT
+    );
+    assert!(
+        tool(
+            &teacher,
+            access,
+            "write_file",
+            json!({"draft": id, "path": "index.html", "version": 1, "content": "zu alt"})
+        )
+        .await
+        .is_err()
+    );
+
+    let details = data(
+        request(&teacher, "GET", &path, &[("cookie", &cookie_a)], "").await,
+        StatusCode::OK,
+    )
+    .await;
+    let preview = details["preview"]
+        .as_str()
+        .unwrap()
+        .strip_prefix(LESSON)
+        .unwrap();
+    assert_eq!(
+        request(
+            &lesson,
+            "GET",
+            &format!("/preview/{id}?version={version}&expires=9999999999&key=invalid"),
+            &[],
+            ""
+        )
+        .await
+        .status(),
+        StatusCode::NOT_FOUND
+    );
+    let res = request(&lesson, "GET", preview, &[], "").await;
+    assert!(
+        res.headers()[header::CONTENT_SECURITY_POLICY]
+            .to_str()
+            .unwrap()
+            .contains("frame-ancestors https://workshop.example.test; sandbox allow-scripts")
+    );
+    let body = text(res, StatusCode::OK).await;
+    assert!(body.contains("Welcher Bruch"));
+    assert!(body.contains("data:image/png;base64,"));
+    assert_eq!(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            &format!("{path}/diagnostics"),
+            json!({"version": version, "message": "Testfehler"})
+        )
+        .await
+        .status(),
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        tool(&teacher, access, "check", draft.clone())
+            .await
+            .unwrap()["previewError"],
+        "Testfehler"
+    );
+    version = write(&teacher, access, id, version, "exercise.js", SCRIPT).await;
+    assert_eq!(
+        tool(&teacher, access, "check", draft.clone())
+            .await
+            .unwrap()["ok"],
+        true
+    );
+
+    let published = data(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            &format!("{path}/publish"),
+            json!({"version": version}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let share = published["url"]
+        .as_str()
+        .unwrap()
+        .strip_prefix(LESSON)
+        .unwrap();
+    let get_player = || request(&lesson, "GET", share, &[], "");
+    let player = text(get_player().await, StatusCode::OK).await;
+    let first_frame = player
+        .split_once("data-frame=\"")
+        .unwrap()
+        .1
+        .split('"')
+        .next()
+        .unwrap();
+    let progress_key = player
+        .split_once("data-progress=\"")
+        .unwrap()
+        .1
+        .split('"')
+        .next()
+        .unwrap();
+    assert!(progress_key.ends_with(":1"));
+    let frame_response = request(&lesson, "GET", first_frame, &[], "").await;
+    let csp = frame_response.headers()[header::CONTENT_SECURITY_POLICY]
+        .to_str()
+        .unwrap();
+    assert!(csp.contains("connect-src 'none'"));
+    assert!(csp.contains("frame-ancestors https://lessons.example.test; sandbox allow-scripts"));
+    assert!(
+        text(frame_response, StatusCode::OK)
+            .await
+            .contains("Welcher Bruch")
+    );
+    assert_eq!(
+        request(&lesson, "POST", share, &[], "antwort=1/2")
+            .await
+            .status(),
+        StatusCode::METHOD_NOT_ALLOWED
+    );
+    assert_eq!(
+        request(&lesson, "POST", &path, &[], "antwort=1/2")
+            .await
+            .status(),
+        StatusCode::NOT_FOUND
+    );
+
+    let revised = ORIGINAL.replace("Welcher Bruch ist größer:", "Schreibe den größeren Bruch:");
+    version = write(&teacher, access, id, version, "index.html", &revised).await;
+    assert_eq!(text(get_player().await, StatusCode::OK).await, player);
+    version = write(&teacher, access, id, version, "exercise.js", "const =").await;
+    assert_eq!(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            &format!("{path}/publish"),
+            json!({"version": version})
+        )
+        .await
+        .status(),
+        StatusCode::BAD_REQUEST
+    );
+    assert_eq!(text(get_player().await, StatusCode::OK).await, player);
+    version = write(&teacher, access, id, version, "exercise.js", SCRIPT).await;
+    let republish = data(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            &format!("{path}/publish"),
+            json!({"version": version}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(republish, published);
+    let player = text(get_player().await, StatusCode::OK).await;
+    let revised_frame = player
+        .split_once("data-frame=\"")
+        .unwrap()
+        .1
+        .split('"')
+        .next()
+        .unwrap();
+    assert!(!player.contains(first_frame));
+    assert!(player.contains(progress_key));
+    assert!(
+        text(
+            request(&lesson, "GET", revised_frame, &[], "").await,
+            StatusCode::OK
+        )
+        .await
+        .contains("Schreibe den größeren Bruch:")
+    );
+
+    version = write(
+        &teacher,
+        access,
+        id,
+        version,
+        "lesson.json",
+        r#"{"progressVersion":2}"#,
+    )
+    .await;
+    assert_eq!(
+        teacher_mutation(
+            &teacher,
+            &cookie_a,
+            &format!("{path}/publish"),
+            json!({"version": version})
+        )
+        .await
+        .status(),
+        StatusCode::OK
+    );
+    assert!(
+        text(get_player().await, StatusCode::OK)
+            .await
+            .contains(&progress_key.replace(":1", ":2"))
+    );
+    assert_eq!(
+        teacher_mutation(&teacher, &cookie_a, &format!("{path}/disable"), json!({}))
+            .await
+            .status(),
+        StatusCode::NO_CONTENT
+    );
+    assert!(
+        text(get_player().await, StatusCode::GONE)
+            .await
+            .contains("Übung nicht verfügbar")
+    );
+    for frame in [first_frame, revised_frame] {
+        assert_eq!(
+            request(&lesson, "GET", frame, &[], "").await.status(),
+            StatusCode::GONE
+        );
+    }
+
+    assert_eq!(
+        request(
+            &teacher,
+            "DELETE",
+            &format!("/api/oauth/connections/{client}"),
+            &[("cookie", &cookie_a), ("origin", TEACHER)],
+            ""
+        )
+        .await
+        .status(),
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        rpc(&teacher, access, "tools/list", json!({}))
+            .await
+            .status(),
+        StatusCode::UNAUTHORIZED
+    );
+    assert_eq!(
+        rpc(&teacher, other, "tools/list", json!({})).await.status(),
+        StatusCode::OK
+    );
+}

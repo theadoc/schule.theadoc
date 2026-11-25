@@ -1,0 +1,235 @@
+mod auth;
+mod db;
+mod lesson;
+mod mcp;
+mod oauth;
+mod project;
+mod workshop;
+
+use std::{
+    env,
+    io::{BufRead, IsTerminal},
+    sync::{Arc, Mutex},
+    time::{SystemTime, UNIX_EPOCH},
+};
+
+use axum::{
+    Router,
+    extract::{DefaultBodyLimit, Request, State},
+    http::{HeaderValue, StatusCode, header},
+    middleware::{self, Next},
+    response::{IntoResponse, Response},
+};
+use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+use rand::{RngCore, rngs::OsRng};
+use serde_json::json;
+use sha2::{Digest, Sha256};
+use url::Url;
+
+#[derive(Clone)]
+struct App(Arc<Settings>);
+
+impl std::ops::Deref for App {
+    type Target = Settings;
+    fn deref(&self) -> &Settings {
+        &self.0
+    }
+}
+
+struct Settings {
+    db: db::Db,
+    teacher: String,
+    lesson: String,
+    preview_key: [u8; 32],
+    login_rate: Mutex<(i64, u32)>,
+    password_slots: tokio::sync::Semaphore,
+    registration_rate: Mutex<(i64, u32)>,
+}
+
+#[derive(Debug)]
+struct Error(StatusCode, String);
+
+type Result<T> = std::result::Result<T, Error>;
+
+impl Error {
+    fn bad(message: impl Into<String>) -> Self {
+        Self(StatusCode::BAD_REQUEST, message.into())
+    }
+    fn missing() -> Self {
+        Self(StatusCode::NOT_FOUND, "Entwurf nicht gefunden.".into())
+    }
+    fn conflict(message: impl Into<String>) -> Self {
+        Self(StatusCode::CONFLICT, message.into())
+    }
+    fn unauthorized() -> Self {
+        Self(StatusCode::UNAUTHORIZED, "Bitte melde dich an.".into())
+    }
+    fn internal(error: impl std::fmt::Display) -> Self {
+        eprintln!("{error}");
+        Self(StatusCode::INTERNAL_SERVER_ERROR, "Interner Fehler.".into())
+    }
+}
+impl From<rusqlite::Error> for Error {
+    fn from(error: rusqlite::Error) -> Self {
+        Self::internal(error)
+    }
+}
+impl IntoResponse for Error {
+    fn into_response(self) -> Response {
+        (self.0, axum::Json(json!({"error": self.1}))).into_response()
+    }
+}
+
+fn now() -> i64 {
+    SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_secs() as i64
+}
+fn random<const N: usize>() -> [u8; N] {
+    let mut bytes = [0; N];
+    OsRng.fill_bytes(&mut bytes);
+    bytes
+}
+fn token() -> String {
+    URL_SAFE_NO_PAD.encode(random::<32>())
+}
+fn hash(value: &str) -> String {
+    URL_SAFE_NO_PAD.encode(Sha256::digest(value.as_bytes()))
+}
+
+fn allow(rate: &Mutex<(i64, u32)>, seconds: i64, limit: u32) -> bool {
+    let mut rate = rate.lock().unwrap();
+    if now() - rate.0 >= seconds {
+        *rate = (now(), 0);
+    }
+    if rate.1 >= limit {
+        return false;
+    }
+    rate.1 += 1;
+    true
+}
+
+fn env_or(name: &str, default: &str) -> String {
+    env::var(name).unwrap_or_else(|_| default.into())
+}
+
+fn origin(setting: &str, default: &str) -> std::result::Result<Url, Box<dyn std::error::Error>> {
+    let url = Url::parse(&env_or(setting, default))?;
+    let local = matches!(url.host_str(), Some("localhost" | "127.0.0.1" | "[::1]"));
+    if !url.username().is_empty()
+        || url.password().is_some()
+        || url.path() != "/"
+        || url.query().is_some()
+        || url.fragment().is_some()
+        || !(url.scheme() == "https" || (url.scheme() == "http" && local))
+    {
+        return Err(format!("{setting} muss ein HTTPS-Origin sein (lokal auch HTTP).").into());
+    }
+    Ok(url)
+}
+
+async fn headers(request: Request, next: Next) -> Response {
+    let mut response = next.run(request).await;
+    let h = response.headers_mut();
+    h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    h.entry(header::REFERRER_POLICY)
+        .or_insert(HeaderValue::from_static("no-referrer"));
+    h.insert(
+        "x-robots-tag",
+        HeaderValue::from_static("noindex, nofollow"),
+    );
+    h.insert(
+        "x-content-type-options",
+        HeaderValue::from_static("nosniff"),
+    );
+    h.insert("x-dns-prefetch-control", HeaderValue::from_static("off"));
+    h.insert(
+        "permissions-policy",
+        HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=(), usb=()"),
+    );
+    response
+}
+
+async fn teacher_origin(State(app): State<App>, request: Request, next: Next) -> Response {
+    if request
+        .headers()
+        .get(header::ORIGIN)
+        .is_some_and(|origin| origin != app.teacher.as_str())
+        && !request.uri().path().starts_with("/.well-known/")
+        && request.uri().path() != "/oauth/token"
+        && request.uri().path() != "/oauth/register"
+    {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    next.run(request).await
+}
+
+#[tokio::main]
+async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
+    let db = db::Db::open(&env_or("THIA_DATABASE", "data/interaktiv.sqlite3"))?;
+    let args: Vec<_> = env::args().skip(1).collect();
+    match args.as_slice() {
+        [command, email] if command == "teacher" => {
+            let stdin = std::io::stdin();
+            let password = if stdin.is_terminal() {
+                rpassword::prompt_password("Passwort: ")?
+            } else {
+                stdin.lock().lines().next().transpose()?.unwrap_or_default()
+            };
+            auth::create_teacher(&db, email, &password)?;
+            println!("Lehrkraftkonto angelegt.");
+            return Ok(());
+        }
+        [] => {}
+        _ => return Err("Aufruf: thia-interaktiv [teacher E-MAIL]".into()),
+    }
+
+    let teacher = origin("THIA_TEACHER_ORIGIN", "http://localhost:3000")?;
+    let lesson = origin("THIA_LESSON_ORIGIN", "http://127.0.0.1:3001")?;
+    if teacher.host_str() == lesson.host_str() {
+        return Err("Workshop und Übungen brauchen unterschiedliche Hostnamen.".into());
+    }
+    let app = App(Arc::new(Settings {
+        db,
+        teacher: teacher.origin().ascii_serialization(),
+        lesson: lesson.origin().ascii_serialization(),
+        preview_key: random(),
+        login_rate: Mutex::default(),
+        password_slots: tokio::sync::Semaphore::new(2),
+        registration_rate: Mutex::default(),
+    }));
+    let (teacher_router, lesson_router) = routers(&app);
+    let teacher_socket =
+        tokio::net::TcpListener::bind(env_or("THIA_TEACHER_BIND", "127.0.0.1:3000")).await?;
+    let lesson_socket =
+        tokio::net::TcpListener::bind(env_or("THIA_LESSON_BIND", "127.0.0.1:3001")).await?;
+    println!("Workshop {} · Übungen {}", app.teacher, app.lesson);
+    tokio::try_join!(
+        axum::serve(teacher_socket, teacher_router),
+        axum::serve(lesson_socket, lesson_router)
+    )?;
+    Ok(())
+}
+
+fn routers(app: &App) -> (Router, Router) {
+    let teacher_router = workshop::with_csp(
+        Router::new()
+            .merge(workshop::routes())
+            .merge(auth::routes())
+            .merge(oauth::routes())
+            .merge(mcp::routes()),
+        app,
+    )
+    .layer(middleware::from_fn_with_state(app.clone(), teacher_origin))
+    .layer(DefaultBodyLimit::max(768 * 1024))
+    .layer(middleware::from_fn(headers))
+    .with_state(app.clone());
+    let lesson_router = lesson::routes()
+        .layer(middleware::from_fn(headers))
+        .with_state(app.clone());
+    (teacher_router, lesson_router)
+}
+
+#[cfg(test)]
+mod tests;

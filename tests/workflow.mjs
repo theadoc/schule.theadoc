@@ -1,0 +1,353 @@
+import assert from "node:assert/strict";
+import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtemp, rm } from "node:fs/promises";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { setTimeout as delay } from "node:timers/promises";
+import { chromium } from "playwright";
+
+const password = "Lokales Testpasswort 42!";
+const emailA = "lehrkraft-a@example.test";
+const emailB = "lehrkraft-b@example.test";
+const verifier = "abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMN";
+const challenge = createHash("sha256").update(verifier).digest("base64url");
+
+const original = `
+<main class="karte">
+  <h1>Brüche vergleichen</h1>
+  <p id="anweisung">Welcher Bruch ist größer: 1/2 oder 1/4?</p>
+  <img src="assets/markierung.png" alt="Markierung">
+  <form id="aufgabe">
+    <label for="antwort">Deine Antwort</label>
+    <input id="antwort" autocomplete="off" required>
+    <button type="submit">Antwort prüfen</button>
+  </form>
+  <p id="feedback" role="status"></p>
+  <p id="isolation" hidden></p>
+</main>`;
+const revised = original.replace(
+  "Welcher Bruch ist größer: 1/2 oder 1/4?",
+  "Schreibe den größeren Bruch als Zähler/Nenner: 1/2 oder 1/4.",
+);
+const script = `
+const saved = thia.load();
+function show(answer) {
+  const correct = answer.trim() === "1/2";
+  thia.set("feedback", { text: correct ? "Richtig! Ein Halb ist größer als ein Viertel." : "Versuch es noch einmal." });
+}
+if (saved) {
+  thia.set("antwort", { value: saved.antwort });
+  show(saved.antwort);
+}
+thia.on("aufgabe", "submit", async () => {
+  const { value } = await thia.read("antwort");
+  show(value);
+  thia.save({ antwort: value });
+});
+`;
+const pixel = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKrsAAAAASUVORK5CYII=";
+
+async function socket() {
+  const server = createServer();
+  await new Promise((resolve, reject) => server.listen(0, "127.0.0.1", resolve).once("error", reject));
+  return server;
+}
+
+async function eventually(assertion) {
+  const end = Date.now() + 10000;
+  do {
+    try { return await assertion(); }
+    catch (error) {
+      if (Date.now() >= end) throw error;
+      await delay(100);
+    }
+  } while (true);
+}
+
+async function response(request, status) {
+  const result = await request;
+  assert.equal(result.status, status, await result.clone().text());
+  return result;
+}
+
+test("teacher publishes, revises and disables a German exercise written only over MCP", async t => {
+  const directory = await mkdtemp(join(tmpdir(), "thia-interaktiv-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const [teacherSocket, lessonSocket] = await Promise.all([socket(), socket()]);
+  const teacherPort = teacherSocket.address().port;
+  const lessonPort = lessonSocket.address().port;
+  teacherSocket.close();
+  lessonSocket.close();
+  const teacher = `http://localhost:${teacherPort}`;
+  const lesson = `http://127.0.0.1:${lessonPort}`;
+  const resource = teacher + "/mcp";
+  const origin = { Origin: teacher };
+  const executable = process.env.THIA_BINARY || "target/debug/thia-interaktiv";
+  const env = {
+    ...process.env,
+    THIA_DATABASE: join(directory, "interaktiv.sqlite3"),
+    THIA_TEACHER_ORIGIN: teacher, THIA_LESSON_ORIGIN: lesson,
+    THIA_TEACHER_BIND: `127.0.0.1:${teacherPort}`, THIA_LESSON_BIND: `127.0.0.1:${lessonPort}`,
+  };
+  for (const email of [emailA, emailB]) {
+    const account = spawnSync(executable, ["teacher", email], { env, input: password + "\n", encoding: "utf8" });
+    assert.equal(account.status, 0, account.stderr || account.error?.message);
+  }
+  const server = spawn(executable, { env, stdio: ["ignore", "ignore", "inherit"] });
+  const exited = new Promise(resolve => server.once("exit", resolve));
+  t.after(async () => { server.kill(); await exited; });
+  await eventually(() => response(fetch(teacher + "/login"), 200));
+
+  const browser = await chromium.launch({ executablePath: process.env.THIA_BROWSER });
+  t.after(() => browser.close());
+  const owner = await browser.newContext();
+  const otherTeacher = await browser.newContext();
+  const student = await browser.newContext();
+  const workshop = await owner.newPage();
+  const otherWorkshop = await otherTeacher.newPage();
+  const pupil = await student.newPage();
+  for (const page of [workshop, otherWorkshop, pupil]) page.setDefaultTimeout(7500);
+
+  const rpc = async (access, method, params, requestId = 1) => {
+    const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": "2025-11-25" };
+    if (access) headers.Authorization = "Bearer " + access;
+    const payload = { jsonrpc: "2.0", method, params };
+    if (requestId !== null) payload.id = requestId;
+    return fetch(resource, { method: "POST", headers, body: JSON.stringify(payload) });
+  };
+  const tool = async (access, name, args = {}, error = false) => {
+    const result = await (await response(rpc(access, "tools/call", { name, arguments: args }), 200)).json();
+    assert.equal(result.result.isError === true, error, JSON.stringify(result));
+    return error ? result.result.content[0].text : JSON.parse(result.result.content[0].text);
+  };
+
+  let client, access, refresh, otherAccess;
+  await t.test("OAuth discovery, browser consent, PKCE exchange, rotation and MCP handshake", async () => {
+    const blocked = await response(rpc(null, "tools/list"), 401);
+    assert.match(blocked.headers.get("www-authenticate"), /oauth-protected-resource\/mcp/);
+    const metadata = await (await fetch(teacher + "/.well-known/oauth-protected-resource/mcp")).json();
+    assert.equal(metadata.resource, resource);
+    const authorization = await (await fetch(metadata.authorization_servers[0] + "/.well-known/oauth-authorization-server")).json();
+    assert.equal(authorization.issuer, teacher);
+    const callback = lesson + "/callback";
+    client = await (await response(fetch(authorization.registration_endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ client_name: "Lokaler MCP-Prüfclient", redirect_uris: [callback], token_endpoint_auth_method: "none" }),
+    }), 201)).json();
+
+    const token = fields => fetch(authorization.token_endpoint, {
+      method: "POST",
+      body: new URLSearchParams({ client_id: client.client_id, resource, ...fields }),
+    });
+    async function connect(page, email) {
+      const state = "test+state/";
+      const args = new URLSearchParams({
+        client_id: client.client_id, redirect_uri: callback, response_type: "code",
+        code_challenge: challenge, code_challenge_method: "S256", resource, scope: "drafts", state,
+      });
+      await page.route(callback + "?*", route => route.fulfill({ body: "OAuth callback" }));
+      await page.goto(authorization.authorization_endpoint + "?" + args);
+      assert.equal(new URL(page.url()).pathname, "/login");
+      await page.getByLabel("E-Mail").fill(email);
+      await page.getByLabel("Passwort").fill(password);
+      await page.getByRole("button", { name: "Anmelden" }).click();
+      await page.getByText("Lokaler MCP-Prüfclient", { exact: true }).waitFor();
+      await page.getByRole("button", { name: "Zugriff erlauben" }).click();
+      await page.waitForURL(callback + "?*");
+      const query = new URL(page.url()).searchParams;
+      assert.equal(query.get("state"), state);
+      const grant = { grant_type: "authorization_code", code: query.get("code"), redirect_uri: callback };
+      await response(token({ ...grant, code_verifier: "x".repeat(43) }), 400);
+      const tokens = await (await response(token({ ...grant, code_verifier: verifier }), 200)).json();
+      await response(token({ ...grant, code_verifier: verifier }), 400);
+      return tokens;
+    }
+
+    const first = await connect(workshop, emailA);
+    const second = await connect(otherWorkshop, emailB);
+    otherAccess = second.access_token;
+    const rotate = { grant_type: "refresh_token", refresh_token: first.refresh_token };
+    const replacement = await (await response(token(rotate), 200)).json();
+    await response(token(rotate), 400);
+    await response(rpc(first.access_token, "tools/list"), 401);
+    access = replacement.access_token;
+    refresh = replacement.refresh_token;
+    const result = await (await response(rpc(access, "initialize", { protocolVersion: "2025-11-25" }), 200)).json();
+    assert.equal(result.result.protocolVersion, "2025-11-25");
+    await response(rpc(access, "notifications/initialized", {}, null), 202);
+    const tools = await (await response(rpc(access, "tools/list"), 200)).json();
+    assert.deepEqual(tools.result.tools.map(tool => tool.name), [
+      "list_drafts", "new_draft", "open_draft", "read_file", "write_file", "delete_file", "check",
+    ]);
+  });
+
+  let draft, version, share, firstFrame, editedFrame;
+  const write = async (path, content) => {
+    const result = await tool(access, "write_file", { draft, version, path, content });
+    version = result.version;
+  };
+  const check = () => tool(access, "check", { draft });
+
+  await t.test("teacher ownership, incomplete project and preview diagnostics", async () => {
+    await workshop.goto(teacher + "/workshop");
+    await workshop.getByText("Neuer Entwurf", { exact: true }).click();
+    await workshop.getByLabel("Titel", { exact: true }).fill("Brüche vergleichen");
+    const brief = "Klasse 5: Vergleiche ein Halb und ein Viertel. Gib Rückmeldung auf Deutsch.";
+    await workshop.getByLabel("Auftrag", { exact: true }).fill(brief);
+    await workshop.getByRole("button", { name: "Entwurf anlegen" }).click();
+    await workshop.getByText("Entwurf angelegt.", { exact: true }).waitFor();
+
+    [{ id: draft, version }] = await tool(access, "list_drafts");
+    const opened = await tool(access, "open_draft", { draft });
+    assert.equal(opened.brief, brief);
+    assert.match(opened.contract, /thia.save/);
+    assert.deepEqual(opened.files, []);
+    assert.equal((await check()).ok, false);
+    await workshop.getByText("index.html fehlt oder ist leer.", { exact: true }).waitFor();
+
+    const ownerRequest = workshop.request;
+    const otherRequest = otherWorkshop.request;
+    const endpoint = teacher + "/api/drafts/" + draft;
+    assert.equal((await ownerRequest.post(endpoint + "/publish", { headers: origin, data: { version } })).status(), 400);
+    assert.equal((await ownerRequest.post(endpoint + "/disable", { headers: { Origin: lesson } })).status(), 403);
+    assert.equal((await otherRequest.get(endpoint)).status(), 404);
+    for (const action of ["publish", "disable", "diagnostics"]) {
+      assert.equal((await otherRequest.post(endpoint + "/" + action, { headers: origin, data: { version, message: "Test" } })).status(), 404);
+    }
+    assert.deepEqual(await tool(otherAccess, "list_drafts"), []);
+    for (const name of ["open_draft", "read_file", "write_file", "delete_file", "check"]) {
+      assert.match(await tool(otherAccess, name, { draft, path: "index.html", version, content: original }, true), /nicht gefunden/);
+    }
+    const second = await tool(otherAccess, "new_draft", { title: "Zweiter Entwurf", brief: "Nur Lehrkraft B." });
+    assert.match(await tool(access, "open_draft", { draft: second.id }, true), /nicht gefunden/);
+    await tool(access, "publish", { draft }, true);
+    assert.equal((await fetch(endpoint + "/publish", {
+      method: "POST", headers: { ...origin, Authorization: "Bearer " + access, "Content-Type": "application/json" },
+      body: JSON.stringify({ version }),
+    })).status, 401);
+
+    await write("index.html", original);
+    await write("assets/markierung.png", pixel);
+    await write("style.css", ".karte { padding: 1rem; }\ninput { display: block; }");
+    await write("lesson.json", '{"progressVersion":1}');
+    await write("exercise.js", 'throw new Error("Absichtlicher Vorschaufehler");');
+    const preview = (await (await ownerRequest.get(endpoint)).json()).preview;
+    assert.equal((await fetch(preview.split("?")[0] + "?version=" + version + "&expires=9999999999&key=ungültig")).status, 404);
+    await workshop.getByText("Absichtlicher Vorschaufehler", { exact: true }).waitFor();
+    await eventually(async () => assert.equal((await check()).previewError, "Absichtlicher Vorschaufehler"));
+    assert.equal((await ownerRequest.post(endpoint + "/publish", { headers: origin, data: { version } })).status(), 400);
+  });
+
+  const traffic = [];
+  student.on("request", request => traffic.push({ url: request.url(), method: request.method(), body: request.postData() }));
+  const activity = page => page.frameLocator("iframe");
+  const ready = page => page.locator("iframe").waitFor({ state: "visible" });
+
+  await t.test("publish, submit, local reload, and block a worker network request", async () => {
+    const probe = `
+fetch(${JSON.stringify(teacher + "/network-check")})
+  .then(() => thia.set("isolation", { text: "Netzwerk erreichbar" }))
+  .catch(() => thia.set("isolation", { text: "Netzwerk gesperrt" }));
+`;
+    await write("exercise.js", script + probe);
+    assert.equal((await check()).ok, true);
+    await tool(access, "write_file", { draft, version: version - 1, path: "index.html", content: revised }, true);
+    assert.equal((await tool(access, "read_file", { draft, path: "index.html" })).content, original);
+    await ready(workshop);
+    await activity(workshop).getByText("Welcher Bruch ist größer:", { exact: false }).waitFor();
+    await workshop.getByRole("button", { name: "Veröffentlichen", exact: true }).click();
+    await workshop.getByText("Übung veröffentlicht.", { exact: true }).waitFor();
+    share = await workshop.getByRole("link", { name: "Übung öffnen" }).getAttribute("href");
+    assert.match(share, new RegExp(`^${lesson}/l/[A-Za-z0-9_-]+$`));
+
+    assert.equal((await pupil.goto(share)).status(), 200);
+    await ready(pupil);
+    firstFrame = await pupil.locator("iframe").getAttribute("src");
+    const exercise = activity(pupil);
+    await eventually(async () => assert.equal(await exercise.getByRole("img").evaluate(image => image.naturalWidth), 1));
+    await exercise.locator("#isolation").waitFor({ state: "attached" });
+    await eventually(async () => assert.equal(await exercise.locator("#isolation").textContent(), "Netzwerk gesperrt"));
+    assert.equal(await exercise.getByLabel("Deine Antwort").inputValue(), "");
+    await exercise.getByLabel("Deine Antwort").fill("1/4");
+    await exercise.getByRole("button", { name: "Antwort prüfen" }).click();
+    await exercise.getByText("Versuch es noch einmal.", { exact: true }).waitFor();
+    await exercise.getByLabel("Deine Antwort").fill("1/2");
+    await exercise.getByRole("button", { name: "Antwort prüfen" }).click();
+    await exercise.getByText("Richtig! Ein Halb ist größer als ein Viertel.", { exact: true }).waitFor();
+    const progressKey = await pupil.locator("main").getAttribute("data-progress");
+    await eventually(async () => assert.equal(await pupil.evaluate(key => localStorage.getItem(key), progressKey), '{"antwort":"1/2"}'));
+    await pupil.reload();
+    await exercise.getByText("Richtig! Ein Halb ist größer als ein Viertel.", { exact: true }).waitFor();
+    assert.equal(await exercise.getByLabel("Deine Antwort").inputValue(), "1/2");
+
+    const fresh = await browser.newContext();
+    try {
+      const page = await fresh.newPage();
+      await page.goto(share);
+      await ready(page);
+      assert.equal(await activity(page).getByLabel("Deine Antwort").inputValue(), "");
+    } finally { await fresh.close(); }
+  });
+
+  await t.test("revision isolation, atomic failed publish, and progress compatibility", async () => {
+    await write("index.html", revised);
+    await ready(workshop);
+    await activity(workshop).getByText("Schreibe den größeren Bruch", { exact: false }).waitFor();
+    await pupil.reload();
+    await activity(pupil).getByText("Welcher Bruch ist größer:", { exact: false }).waitFor();
+    assert.equal(await pupil.locator("iframe").getAttribute("src"), firstFrame);
+
+    await write("exercise.js", "const =");
+    assert.match((await check()).validationError, /exercise.js/);
+    assert.equal((await workshop.request.post(teacher + "/api/drafts/" + draft + "/publish", {
+      headers: origin, data: { version },
+    })).status(), 400);
+    assert.equal((await fetch(lesson + firstFrame)).status, 200);
+    await write("exercise.js", script);
+    await ready(workshop);
+    await workshop.getByRole("button", { name: "Erneut veröffentlichen" }).click();
+    await workshop.getByText("Der Link zeigt die aktuelle Veröffentlichung.", { exact: true }).waitFor();
+    assert.equal(await workshop.getByRole("link", { name: "Übung öffnen" }).getAttribute("href"), share);
+
+    await pupil.reload();
+    await activity(pupil).getByText("Schreibe den größeren Bruch", { exact: false }).waitFor();
+    await activity(pupil).getByText("Richtig! Ein Halb ist größer als ein Viertel.", { exact: true }).waitFor();
+    assert.equal(await activity(pupil).getByLabel("Deine Antwort").inputValue(), "1/2");
+    editedFrame = await pupil.locator("iframe").getAttribute("src");
+    assert.notEqual(editedFrame, firstFrame);
+
+    await write("lesson.json", '{"progressVersion":2}');
+    await workshop.getByText("Der Link zeigt die bisherige Veröffentlichung.", { exact: true }).waitFor();
+    await workshop.getByRole("button", { name: "Erneut veröffentlichen" }).click();
+    await workshop.getByText("Der Link zeigt die aktuelle Veröffentlichung.", { exact: true }).waitFor();
+    await pupil.reload();
+    await ready(pupil);
+    assert.equal(await activity(pupil).getByLabel("Deine Antwort").inputValue(), "");
+  });
+
+  await t.test("disable public revision URLs and revoke connector access", async () => {
+    await workshop.getByRole("button", { name: "Link deaktivieren" }).click();
+    await workshop.getByText("Der Link ist deaktiviert.", { exact: true }).waitFor();
+    assert.equal((await pupil.reload()).status(), 410);
+    await pupil.getByRole("heading", { name: "Übung nicht verfügbar" }).waitFor();
+    for (const frame of [firstFrame, editedFrame]) await response(fetch(lesson + frame), 410);
+    assert.ok(traffic.length > 0);
+    for (const request of traffic) {
+      assert.equal(new URL(request.url).origin, lesson, JSON.stringify(request));
+      assert.equal(request.method, "GET");
+      assert.equal(request.body, null);
+      assert.match(new URL(request.url).pathname, /^\/(?:l\/|player\.(?:js|css)$)/);
+    }
+    assert.equal((await workshop.request.delete(teacher + "/api/oauth/connections/" + client.client_id, { headers: origin })).status(), 204);
+    await response(rpc(access, "tools/list"), 401);
+    await response(fetch(teacher + "/oauth/token", {
+      method: "POST",
+      body: new URLSearchParams({ client_id: client.client_id, grant_type: "refresh_token", refresh_token: refresh }),
+    }), 400);
+    await response(rpc(otherAccess, "tools/list"), 200);
+  });
+});

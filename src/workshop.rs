@@ -1,0 +1,203 @@
+use axum::{
+    Json, Router,
+    extract::{Path, State},
+    http::{HeaderMap, StatusCode, header},
+    response::{Html, IntoResponse, Redirect, Response},
+    routing::{get, post, put},
+};
+use serde::Deserialize;
+use serde_json::{Value, json};
+
+use crate::{
+    App, Error, Result,
+    auth::{self, Teacher},
+    lesson, project,
+};
+
+pub fn page(title: &str, body: &str, script: &str) -> Html<String> {
+    Html(format!(
+        r#"<!doctype html><html lang="de"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{title} · Thia Interaktiv</title><link rel="stylesheet" href="/workshop.css"></head>
+    <body>{body}{script}</body></html>"#
+    ))
+}
+
+async fn index(State(app): State<App>, headers: HeaderMap) -> Result<Response> {
+    if auth::signed_in(&app, &headers)?.is_none() {
+        return Ok(auth::redirect_to_login("/workshop"));
+    }
+    Ok(page(
+        "Workshop",
+        include_str!("../web/workshop.html"),
+        r#"<script src="/workshop.js" defer></script>"#,
+    )
+    .into_response())
+}
+
+async fn csp(
+    State(app): State<App>,
+    request: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> Response {
+    let mut response = next.run(request).await;
+    // Preserve the Origin header on same-origin form submissions.
+    response
+        .headers_mut()
+        .insert(header::REFERRER_POLICY, "same-origin".parse().unwrap());
+    response.headers_mut().insert(header::CONTENT_SECURITY_POLICY, format!(
+        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src {}; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+        app.lesson
+    ).parse().unwrap());
+    response
+}
+
+async fn drafts(State(app): State<App>, Teacher(teacher): Teacher) -> Result<Json<Value>> {
+    Ok(Json(json!(app.db.list(&teacher)?)))
+}
+
+#[derive(Deserialize)]
+struct Brief {
+    brief: String,
+}
+
+#[derive(Deserialize)]
+struct NewDraft {
+    title: String,
+    brief: String,
+}
+
+async fn create(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+    headers: HeaderMap,
+    Json(data): Json<NewDraft>,
+) -> Result<impl IntoResponse> {
+    auth::cookie_mutation(&app, &headers)?;
+    Ok((
+        StatusCode::CREATED,
+        Json(json!({"id": app.db.create(&teacher, &data.title, &data.brief)?})),
+    ))
+}
+
+async fn update_brief(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(data): Json<Brief>,
+) -> Result<StatusCode> {
+    auth::cookie_mutation(&app, &headers)?;
+    app.db.brief(&teacher, &id, &data.brief)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+async fn details(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+    Path(id): Path<String>,
+) -> Result<Json<Value>> {
+    let draft = app.db.draft(&teacher, &id)?;
+    let link = app.db.link(&teacher, &id)?;
+    let checked = project::bundle(&draft.files);
+    Ok(Json(json!({
+        "draft": draft,
+        "link": link.map(|link| json!({
+            "url": format!("{}/l/{}", app.lesson, link.id),
+            "enabled": link.enabled,
+            "version": link.draft_version,
+        })),
+        "preview": checked.is_ok().then(|| lesson::preview_url(&app, &id, draft.version)),
+        "validation": checked.err(),
+    })))
+}
+
+#[derive(Deserialize)]
+struct Version {
+    version: i64,
+}
+
+async fn publish(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(data): Json<Version>,
+) -> Result<Json<Value>> {
+    auth::cookie_mutation(&app, &headers)?;
+    let link = app.db.publish(&teacher, &id, data.version)?;
+    Ok(Json(json!({"url": format!("{}/l/{link}", app.lesson)})))
+}
+
+async fn disable(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> Result<StatusCode> {
+    auth::cookie_mutation(&app, &headers)?;
+    app.db.disable(&teacher, &id)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+#[derive(Deserialize)]
+struct Diagnostics {
+    version: i64,
+    message: String,
+}
+
+async fn diagnostics(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+    Json(data): Json<Diagnostics>,
+) -> Result<StatusCode> {
+    auth::cookie_mutation(&app, &headers)?;
+    if data.message.trim().is_empty() || data.message.chars().count() > 500 {
+        return Err(Error::bad("Ungültige Vorschau-Diagnose."));
+    }
+    app.db
+        .diagnostics(&teacher, &id, data.version, &data.message)?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+pub fn routes() -> Router<App> {
+    Router::new()
+        .route("/", get(|| async { Redirect::to("/workshop") }))
+        .route("/workshop", get(index))
+        .route(
+            "/workshop.js",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
+                    include_str!("../web/workshop.js"),
+                )
+            }),
+        )
+        .route(
+            "/workshop.css",
+            get(|| async {
+                (
+                    [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
+                    include_str!("../web/workshop.css"),
+                )
+            }),
+        )
+        .route("/api/drafts", get(drafts).post(create))
+        .route("/api/drafts/{id}", get(details))
+        .route("/api/drafts/{id}/brief", put(update_brief))
+        .route("/api/drafts/{id}/publish", post(publish))
+        .route("/api/drafts/{id}/disable", post(disable))
+        .route("/api/drafts/{id}/diagnostics", post(diagnostics))
+        .route(
+            "/api/connector",
+            get(|State(app): State<App>, _: Teacher| async move {
+                Json(json!({"url": format!("{}/mcp", app.teacher)}))
+            }),
+        )
+}
+
+pub fn with_csp(router: Router<App>, app: &App) -> Router<App> {
+    router.layer(axum::middleware::from_fn_with_state(app.clone(), csp))
+}

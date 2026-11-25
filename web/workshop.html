@@ -1,0 +1,55 @@
+<header class="top">
+  <a href="/workshop">Thia Interaktiv</a>
+  <form action="/logout" method="post"><button class="quiet">Abmelden</button></form>
+</header>
+<main class="layout">
+  <aside class="sidebar">
+    <h1>Workshop</h1>
+    <h2>Entwürfe</h2>
+    <nav id="drafts" aria-label="Entwürfe"></nav>
+    <details id="new-draft">
+      <summary>Neuer Entwurf</summary>
+      <form id="create">
+        <label>Titel <input name="title" maxlength="120" required></label>
+        <label>Auftrag <textarea name="brief" rows="5" maxlength="5000" required placeholder="Beschreibe Thema, Klassenstufe und Lernziel."></textarea></label>
+        <button>Entwurf anlegen</button>
+      </form>
+    </details>
+    <details>
+      <summary>Web-Agent verbinden</summary>
+      <p>Füge die MCP-Adresse als benutzerdefinierten Connector hinzu und erlaube dem Agenten Zugriff auf deine Entwürfe.</p>
+      <label>MCP-Adresse <input id="endpoint" readonly></label>
+      <button id="copy-endpoint" type="button" class="quiet">Adresse kopieren</button>
+      <div id="connections"></div>
+    </details>
+  </aside>
+  <section class="work" aria-label="Geöffneter Entwurf">
+    <p class="notice" id="notice" role="status" hidden></p>
+    <p id="empty">Wähle einen Entwurf oder lege einen neuen an.</p>
+    <div id="selected" hidden>
+      <h2 id="title"></h2>
+      <form id="brief">
+        <label>Auftrag für den Web-Agenten <textarea name="brief" rows="3" maxlength="5000" required></textarea></label>
+        <button class="quiet">Auftrag speichern</button>
+      </form>
+      <p>Bitte deinen verbundenen Agenten, den Entwurf anhand des Auftrags zu bearbeiten.</p>
+      <button id="copy-prompt" class="quiet">Auftrag für den Agenten kopieren</button>
+      <section class="preview" aria-labelledby="preview-title">
+        <h3 id="preview-title">Vorschau</h3>
+        <p id="preview-status" role="status"></p>
+        <div id="frame-slot"></div>
+        <button id="preview-again" type="button" class="quiet" hidden>Vorschau neu starten</button>
+      </section>
+      <section class="sharing" aria-labelledby="sharing-title">
+        <h3 id="sharing-title">Freigabe</h3>
+        <p id="link-status" role="status"></p>
+        <p id="link-row" hidden><a id="student-link" target="_blank" rel="noopener noreferrer">Übung öffnen</a>
+          <button id="copy-link" type="button" class="quiet">Link kopieren</button></p>
+        <div class="actions">
+          <button id="publish" type="button">Veröffentlichen</button>
+          <button id="disable" type="button" class="quiet" hidden>Link deaktivieren</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
