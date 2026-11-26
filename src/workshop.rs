@@ -1,7 +1,7 @@
 use axum::{
     Json, Router,
     extract::{Path, State},
-    http::{HeaderMap, StatusCode, header},
+    http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{Html, IntoResponse, Redirect, Response},
     routing::{get, post, put},
 };
@@ -35,6 +35,18 @@ async fn index(State(app): State<App>, headers: HeaderMap) -> Result<Response> {
     .into_response())
 }
 
+pub(crate) fn page_csp(app: &App, callback: Option<&url::Url>) -> HeaderValue {
+    let callback_source = callback
+        .map(|url| format!(" {}", url.origin().ascii_serialization()))
+        .unwrap_or_default();
+    format!(
+        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src {}; base-uri 'none'; frame-ancestors 'none'; form-action 'self'{callback_source}",
+        app.lesson
+    )
+    .parse()
+    .unwrap()
+}
+
 async fn csp(
     State(app): State<App>,
     request: axum::extract::Request,
@@ -45,10 +57,10 @@ async fn csp(
     response
         .headers_mut()
         .insert(header::REFERRER_POLICY, "same-origin".parse().unwrap());
-    response.headers_mut().insert(header::CONTENT_SECURITY_POLICY, format!(
-        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src {}; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
-        app.lesson
-    ).parse().unwrap());
+    response
+        .headers_mut()
+        .entry(header::CONTENT_SECURITY_POLICY)
+        .or_insert_with(|| page_csp(&app, None));
     response
 }
 

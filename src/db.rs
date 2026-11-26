@@ -210,6 +210,7 @@ impl Db {
             params![message, id, teacher, version],
         )? == 0
         {
+            self.draft(teacher, id)?;
             return Err(stale());
         }
         Ok(())

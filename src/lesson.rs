@@ -96,8 +96,9 @@ fn frame(parent: &str, title: &str, package: &Package, preview: bool) -> Respons
     <body><div id="thia-exercise">{}</div><p id="thia-error" role="alert" hidden>Die Übung konnte nicht ausgeführt werden.</p></body></html>"#,
         package.html
     );
+    // Allow local submit events while form-action blocks form navigation.
     let policy = format!(
-        "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {parent}; sandbox allow-scripts"
+        "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {parent}; sandbox allow-scripts allow-forms"
     );
     (
         [(
@@ -131,7 +132,7 @@ async fn player(State(app): State<App>, Path(id): Path<String>) -> Response {
     let body = format!(
         r#"<main class="player" data-frame="/l/{id}/{revision}/frame" data-progress="thia:lesson:{id}:{progress}">
         <p id="status" role="status">Übung wird geladen …</p>
-        <iframe id="activity" title="{title}" sandbox="allow-scripts" hidden></iframe>
+        <iframe id="activity" title="{title}" sandbox="allow-scripts allow-forms" hidden></iframe>
         <noscript>Bitte aktiviere JavaScript, um diese Übung zu öffnen.</noscript></main>
         <script src="/player.js" defer></script>"#
     );

@@ -488,7 +488,9 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         res.headers()[header::CONTENT_SECURITY_POLICY]
             .to_str()
             .unwrap()
-            .contains("frame-ancestors https://workshop.example.test; sandbox allow-scripts")
+            .contains(
+                "frame-ancestors https://workshop.example.test; sandbox allow-scripts allow-forms"
+            )
     );
     let body = text(res, StatusCode::OK).await;
     assert!(body.contains("Welcher Bruch"));
@@ -556,7 +558,9 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         .to_str()
         .unwrap();
     assert!(csp.contains("connect-src 'none'"));
-    assert!(csp.contains("frame-ancestors https://lessons.example.test; sandbox allow-scripts"));
+    assert!(csp.contains(
+        "frame-ancestors https://lessons.example.test; sandbox allow-scripts allow-forms"
+    ));
     assert!(
         text(frame_response, StatusCode::OK)
             .await

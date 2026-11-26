@@ -247,7 +247,14 @@ async fn authorize(
         escape(&client.name),
         escape(&raw)
     );
-    Ok(crate::workshop::page("Web-Agent verbinden", &body, "").into_response())
+    let mut response = crate::workshop::page("Web-Agent verbinden", &body, "").into_response();
+    // Chromium applies form-action to the redirect from the consent POST.
+    let callback = Url::parse(&fields.redirect_uri).map_err(Error::internal)?;
+    response.headers_mut().insert(
+        header::CONTENT_SECURITY_POLICY,
+        crate::workshop::page_csp(&app, Some(&callback)),
+    );
+    Ok(response)
 }
 
 #[derive(Deserialize)]

@@ -243,7 +243,11 @@ test("teacher publishes, revises and disables a German exercise written only ove
   });
 
   const traffic = [];
-  student.on("request", request => traffic.push({ url: request.url(), method: request.method(), body: request.postData() }));
+  student.on("request", request => {
+    // Chromium can report local worker blobs alongside network requests.
+    if (request.resourceType() === "script" && new URL(request.url()).protocol === "blob:") return;
+    traffic.push({ url: request.url(), method: request.method(), body: request.postData() });
+  });
   const activity = page => page.frameLocator("iframe");
   const ready = page => page.locator("iframe").waitFor({ state: "visible" });
 
@@ -302,7 +306,9 @@ fetch(${JSON.stringify(teacher + "/network-check")})
     assert.equal(await pupil.locator("iframe").getAttribute("src"), firstFrame);
 
     await write("exercise.js", "const =");
-    assert.match((await check()).validationError, /exercise.js/);
+    const { validationError } = await check();
+    assert.match(validationError, /exercise.js/);
+    await workshop.getByText(validationError, { exact: true }).waitFor();
     assert.equal((await workshop.request.post(teacher + "/api/drafts/" + draft + "/publish", {
       headers: origin, data: { version },
     })).status(), 400);

@@ -90,7 +90,7 @@ function startPreview() {
   }
   const element = document.createElement("iframe");
   element.title = "Vorschau: " + draft.title;
-  element.setAttribute("sandbox", "allow-scripts");
+  element.setAttribute("sandbox", "allow-scripts allow-forms");
   element.hidden = true;
   frame = element;
   get("preview-status").textContent = draft.diagnostics || "Vorschau wird geladen …";
