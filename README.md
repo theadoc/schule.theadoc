@@ -30,7 +30,17 @@ Kopiere den Auftrag in den Chat des Agenten. Der Agent liest den [Dateivertrag](
 | `THIA_TEACHER_BIND` | `127.0.0.1:3000` | Interner Listener für den Workshop-Host |
 | `THIA_LESSON_BIND` | `127.0.0.1:3001` | Interner Listener für den Übungs-Host |
 
-Die Hosts müssen verschieden sein. Die Datenbank enthält Lehrkraftkonten, Entwürfe, unveränderliche Veröffentlichungen und Freigaben. Sichere sie per SQLite-Backup. Eine gemeinsame Quelle oder Laufzeit aus einem anderen Produkt-Repository ist nicht erforderlich.
+Die Hosts müssen verschieden sein, damit der veröffentlichte Übungscode nie auf der Origin mit der Workshop-Sitzung läuft. Die Datenbank enthält Lehrkraftkonten, Entwürfe, unveränderliche Veröffentlichungen und Freigaben. Sichere sie per SQLite-Backup. Eine gemeinsame Quelle oder Laufzeit aus einem anderen Produkt-Repository ist nicht erforderlich.
+
+### Ubuntu-VPS
+
+Der Dienst läuft derzeit neben Olymp auf `64.226.75.240`: Workshop unter `https://thia.koljasam.com`, Übungen unter `https://uebungen.koljasam.com`. Beide A-Records zeigen auf den VPS. Für ein neues Deployment führst du im Repository Folgendes aus:
+
+```sh
+bash deploy/deploy.sh root@64.226.75.240 thia.koljasam.com uebungen.koljasam.com
+```
+
+Das Skript baut das Binärprogramm in einem Container mit `rust:1.91.1-bookworm`, weil der VPS zu wenig Speicher zum Kompilieren hat. Danach kopiert es das Programm per SSH und führt `deploy/ubuntu.sh` aus. Dieses Skript installiert den systemd-Dienst `thia-interaktiv` mit eigenem Systembenutzer und Einstellungen in `/etc/thia-interaktiv.env`. Die Datenbank liegt in `/var/lib/thia-interaktiv`. Caddy bekommt eine eigene Datei `/etc/caddy/conf.d/thia-interaktiv.caddy`. Andere Sites im `Caddyfile` bleiben erhalten. Lehrkraftkonten legst du auf dem VPS mit `thia-interaktiv-teacher lehrkraft@example.org` an.
 
 ## Tests
 
