@@ -259,6 +259,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         login_rate: Mutex::default(),
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
+        signup_rate: Mutex::default(),
     }));
     for email in [A, B] {
         auth::create_teacher(&app.db, email, PASSWORD).unwrap();
@@ -692,4 +693,74 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         rpc(&teacher, other, "tools/list", json!({})).await.status(),
         StatusCode::OK
     );
+}
+
+#[tokio::test]
+async fn email_signup_creates_account_and_session() {
+    let app = App(Arc::new(Settings {
+        db: db::Db::open(":memory:").unwrap(),
+        teacher: TEACHER.into(),
+        lesson: LESSON.into(),
+        preview_key: random(),
+        login_rate: Mutex::default(),
+        password_slots: tokio::sync::Semaphore::new(2),
+        registration_rate: Mutex::default(),
+        signup_rate: Mutex::default(),
+    }));
+    let (teacher, _) = routers(&app);
+    let page = text(
+        request(&teacher, "GET", "/signup", &[], "").await,
+        StatusCode::OK,
+    )
+    .await;
+    assert!(page.contains(r#"action="/signup""#));
+    let login = text(
+        request(&teacher, "GET", "/login", &[], "").await,
+        StatusCode::OK,
+    )
+    .await;
+    assert!(login.contains(r#"href="/signup""#));
+    let headers = [
+        ("content-type", "application/x-www-form-urlencoded"),
+        ("origin", TEACHER),
+    ];
+    let signup = |email: &'static str, password: &'static str, origin: &'static str| {
+        let teacher = teacher.clone();
+        async move {
+            request(
+                &teacher,
+                "POST",
+                "/signup",
+                &[headers[0], ("origin", origin)],
+                &form(&[("email", email), ("password", password), ("next", "")]),
+            )
+            .await
+        }
+    };
+    assert_eq!(
+        signup(A, PASSWORD, "https://evil.example.test")
+            .await
+            .status(),
+        StatusCode::FORBIDDEN
+    );
+    let short = text(signup(A, "zu kurz", TEACHER).await, StatusCode::BAD_REQUEST).await;
+    assert!(short.contains("mindestens 12 Zeichen"));
+    let res = signup(" Lehrkraft-A@Example.test ", PASSWORD, TEACHER).await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    assert_eq!(res.headers()[header::LOCATION], "/workshop");
+    let cookie = res.headers()[header::SET_COOKIE].to_str().unwrap();
+    let cookie = cookie.split(';').next().unwrap().to_owned();
+    let res = request(&teacher, "GET", "/workshop", &[("cookie", &cookie)], "").await;
+    assert_eq!(res.status(), StatusCode::OK);
+    let taken = text(signup(A, PASSWORD, TEACHER).await, StatusCode::CONFLICT).await;
+    assert!(taken.contains("schon ein Konto"));
+    let res = request(
+        &teacher,
+        "POST",
+        "/login",
+        &headers,
+        &form(&[("email", A), ("password", PASSWORD), ("next", "")]),
+    )
+    .await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
 }

@@ -44,6 +44,7 @@ struct Settings {
     login_rate: Mutex<(i64, u32)>,
     password_slots: tokio::sync::Semaphore,
     registration_rate: Mutex<(i64, u32)>,
+    signup_rate: Mutex<(i64, u32)>,
 }
 
 #[derive(Debug)]
@@ -198,6 +199,7 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         login_rate: Mutex::default(),
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
+        signup_rate: Mutex::default(),
     }));
     let (teacher_router, lesson_router) = routers(&app);
     let teacher_socket =
