@@ -25,12 +25,60 @@ install -d -m 0755 /opt/thia-interaktiv
 install -m 0755 "$binary" /opt/thia-interaktiv/thia-interaktiv.new
 mv -f /opt/thia-interaktiv/thia-interaktiv.new /opt/thia-interaktiv/thia-interaktiv
 
+# Chrome Headless Shell for the MCP preview tool, pinned to one version.
+chrome_version=158.0.8127.18
+chrome_dir=/opt/thia-interaktiv/chrome-$chrome_version
+chrome=$chrome_dir/chrome-headless-shell-linux64/chrome-headless-shell
+if [[ ! -x $chrome ]]; then
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    # Ubuntu 24.04 renamed some libraries with a t64 suffix; take whichever exists.
+    packages=(unzip fonts-liberation fonts-dejavu-core)
+    for choices in "libasound2t64 libasound2" "libatk1.0-0t64 libatk1.0-0" \
+        "libatk-bridge2.0-0t64 libatk-bridge2.0-0" "libatspi2.0-0t64 libatspi2.0-0" \
+        "libglib2.0-0t64 libglib2.0-0" libdbus-1-3 libdrm2 libexpat1 libgbm1 libnspr4 libnss3 \
+        libudev1 libx11-6 libxcb1 libxcomposite1 libxdamage1 libxext6 libxfixes3 libxi6 \
+        libxkbcommon0 libxrandr2 libxrender1 libxres1; do
+        for package in $choices; do
+            if apt-cache show "$package" >/dev/null 2>&1; then
+                packages+=("$package")
+                break
+            fi
+        done
+    done
+    apt-get install -y --no-install-recommends "${packages[@]}"
+    download=$(mktemp -d)
+    curl --fail --silent --show-error --location --output "$download/shell.zip" \
+        "https://storage.googleapis.com/chrome-for-testing-public/$chrome_version/linux64/chrome-headless-shell-linux64.zip"
+    unzip -q "$download/shell.zip" -d "$download"
+    rm -rf "$chrome_dir"
+    install -d -m 0755 "$chrome_dir"
+    mv "$download/chrome-headless-shell-linux64" "$chrome_dir/"
+    rm -rf "$download"
+fi
+
+# Ubuntu 23.10+ only grants Chromium's sandbox its user namespaces through a profile.
+if [[ -e /etc/apparmor.d/abi/4.0 ]] && command -v apparmor_parser >/dev/null; then
+    cat >/etc/apparmor.d/thia-interaktiv-chrome <<'PROFILE'
+abi <abi/4.0>,
+include <tunables/global>
+
+profile thia-interaktiv-chrome /opt/thia-interaktiv/chrome-*/chrome-headless-shell-linux64/chrome-headless-shell flags=(unconfined) {
+  userns,
+
+  include if exists <local/thia-interaktiv-chrome>
+}
+PROFILE
+    apparmor_parser -r /etc/apparmor.d/thia-interaktiv-chrome
+fi
+
 cat >/etc/thia-interaktiv.env <<ENV
 THIA_DATABASE=/var/lib/thia-interaktiv/interaktiv.sqlite3
 THIA_TEACHER_ORIGIN=https://$teacher_host
 THIA_LESSON_ORIGIN=https://$lesson_host
 THIA_TEACHER_BIND=127.0.0.1:3000
 THIA_LESSON_BIND=127.0.0.1:3001
+THIA_PREVIEW_BROWSER=$chrome
 ENV
 chmod 0644 /etc/thia-interaktiv.env
 
@@ -81,6 +129,7 @@ systemctl daemon-reload
 systemctl enable thia-interaktiv
 systemctl restart thia-interaktiv
 curl --fail --silent --show-error --retry 5 --retry-connrefused http://127.0.0.1:3000/workshop >/dev/null
+find /opt/thia-interaktiv -maxdepth 1 -name 'chrome-*' ! -path "$chrome_dir" -exec rm -rf {} +
 
 # Keep this site in its own file and import it from the main Caddyfile.
 install -d -m 0755 /etc/caddy/conf.d

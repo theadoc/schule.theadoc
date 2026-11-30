@@ -79,6 +79,24 @@ async fn preview(
 }
 
 pub(crate) fn frame(parent: &str, title: &str, package: &Package, preview: bool) -> Response {
+    let (policy, html) = frame_document(parent, title, package, preview);
+    (
+        [(
+            header::CONTENT_SECURITY_POLICY,
+            HeaderValue::from_str(&policy).unwrap(),
+        )],
+        Html(html),
+    )
+        .into_response()
+}
+
+/// The exercise frame as (Content-Security-Policy, HTML).
+pub(crate) fn frame_document(
+    parent: &str,
+    title: &str,
+    package: &Package,
+    preview: bool,
+) -> (String, String) {
     let nonce = token();
     let config = json!({
         "parent": parent, "css": package.css, "source": package.script,
@@ -100,14 +118,7 @@ pub(crate) fn frame(parent: &str, title: &str, package: &Package, preview: bool)
     let policy = format!(
         "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {parent}; sandbox allow-scripts allow-forms"
     );
-    (
-        [(
-            header::CONTENT_SECURITY_POLICY,
-            HeaderValue::from_str(&policy).unwrap(),
-        )],
-        Html(html),
-    )
-        .into_response()
+    (policy, html)
 }
 
 type Lesson<T> = std::result::Result<T, StatusCode>;

@@ -260,6 +260,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
+        browser: None,
     }));
     for email in [A, B] {
         auth::create_teacher(&app.db, email, PASSWORD).unwrap();
@@ -329,7 +330,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         StatusCode::OK,
     )
     .await;
-    assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 9);
+    assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 10);
 
     let created = data(
         teacher_mutation(
@@ -518,6 +519,12 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
     ] {
         version = write(&teacher, access, id, version, file, value).await;
     }
+    assert!(
+        tool(&teacher, access, "preview", draft.clone())
+            .await
+            .unwrap_err()
+            .contains("keine Browser-Vorschau")
+    );
     assert_eq!(
         tool(
             &teacher,
@@ -784,6 +791,7 @@ async fn email_signup_creates_account_and_session() {
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
+        browser: None,
     }));
     let (teacher, _) = routers(&app);
     let page = text(
@@ -972,5 +980,97 @@ fn relevance_column_is_added_to_existing_catalogs() {
             []
         )
         .is_err()
+    );
+}
+
+fn preview_package(html: &str, script: &str) -> project::Package {
+    let files = [
+        ("index.html", html),
+        ("exercise.js", script),
+        ("lesson.json", r#"{"progressVersion":1}"#),
+    ]
+    .into_iter()
+    .map(|(path, value)| (path.to_owned(), value.to_owned()))
+    .collect();
+    project::bundle(&files).unwrap()
+}
+
+/// Needs a headless Chromium: THIA_PREVIEW_BROWSER or Playwright's chromium-headless-shell.
+#[tokio::test]
+async fn preview_runs_exercise_in_headless_browser() {
+    let Some(browser) = browser::Browser::from_env() else {
+        eprintln!(
+            "Übersprungen: kein Headless-Chromium (npx playwright install chromium-headless-shell)."
+        );
+        return;
+    };
+    let html = r#"<main><form id="frage"><label for="antwort">Antwort</label><input id="antwort">
+        <button id="pruefen">Prüfen</button></form><p id="feedback"></p><p id="geheim" hidden>Lösung</p></main>"#;
+    let package = preview_package(html, SCRIPT);
+    let actions: Vec<preview::Action> = serde_json::from_value(json!([
+        {"action": "fill", "id": "antwort", "value": "1/4"},
+        {"action": "click", "id": "pruefen"},
+        {"action": "fill", "id": "antwort", "value": "1/2"},
+        {"action": "submit", "id": "frage"},
+        {"action": "click", "id": "geheim"},
+        {"action": "click", "id": "pruefen"},
+    ]))
+    .unwrap();
+    let report = preview::run(&browser, "Brüche", &package, 640, &actions)
+        .await
+        .unwrap();
+    assert_eq!(report.failure, None);
+    let details = &report.details;
+    assert_eq!(details["running"], true);
+    assert!(
+        details["elements"]
+            .as_array()
+            .unwrap()
+            .contains(&json!({"id": "geheim", "tag": "p", "text": "Lösung", "hidden": true}))
+    );
+    let steps = details["steps"].as_array().unwrap();
+    assert_eq!(
+        steps[0]["changed"],
+        json!([{"id": "antwort", "tag": "input", "type": "text", "value": "1/4"}])
+    );
+    assert!(
+        steps[1]["changed"]
+            .as_array()
+            .unwrap()
+            .contains(&json!({"id": "feedback", "tag": "p", "text": "Versuch es noch einmal."}))
+    );
+    assert!(
+        steps[3]["changed"]
+            .as_array()
+            .unwrap()
+            .contains(&json!({"id": "feedback", "tag": "p", "text": "Richtig!"}))
+    );
+    assert_eq!(steps[4]["error"], "Element „geheim“ ist nicht sichtbar.");
+    assert_eq!(steps.len(), 5, "stops after the first failed action");
+    let png = base64::engine::general_purpose::STANDARD
+        .decode(&report.screenshot)
+        .unwrap();
+    assert!(png.starts_with(b"\x89PNG"));
+    assert_eq!(u32::from_be_bytes(png[16..20].try_into().unwrap()), 640);
+
+    let broken = preview_package(html, "thia.on(\"fehlt\", \"click\", () => {});");
+    let report = preview::run(&browser, "Defekt", &broken, 800, &actions)
+        .await
+        .unwrap();
+    assert!(
+        report.failure.as_deref().unwrap().contains("fehlt"),
+        "{:?}",
+        report.failure
+    );
+    assert!(report.details["steps"][0]["skipped"].is_string());
+
+    let thrown = preview_package(html, "throw new Error(\"Absicht\");");
+    let report = preview::run(&browser, "Defekt", &thrown, 800, &[])
+        .await
+        .unwrap();
+    assert!(
+        report.failure.as_deref().unwrap().contains("Absicht"),
+        "{:?}",
+        report.failure
     );
 }

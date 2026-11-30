@@ -28,6 +28,10 @@ Kopiere den Auftrag in den Chat des Agenten. Der Agent liest den [Dateivertrag](
 | `THIA_LESSON_ORIGIN` | `http://127.0.0.1:3001` | `https://uebungen.example.net` |
 | `THIA_TEACHER_BIND` | `127.0.0.1:3000` | Interner Listener für den Workshop-Host |
 | `THIA_LESSON_BIND` | `127.0.0.1:3001` | Interner Listener für den Übungs-Host |
+| `THIA_PREVIEW_BROWSER` | neueste `chromium-headless-shell` aus dem Playwright-Cache | Pfad zu Chrome Headless Shell; leer schaltet die Browser-Vorschau ab |
+| `THIA_PREVIEW_NO_SANDBOX` | – (lokal ohne Sandbox, wie Playwright) | `1` nur, falls die Chromium-Sandbox nicht startet |
+
+Das MCP-Werkzeug `preview` startet Entwürfe in einem Headless-Chromium, führt Eingaben aus und liefert dem Modell Bildschirmfoto, Elementzustände und Laufzeitfehler. Der Dienst steuert den Browser über eine Pipe; der Browser löst keine Namen auf und bekommt jede Antwort aus dem Speicher des Dienstes. Er startet beim ersten Aufruf, bearbeitet höchstens zwei Vorschauen gleichzeitig und beendet sich nach fünf Minuten ohne Aufruf. Lokal genügt `npx playwright install chromium-headless-shell`.
 
 Die Hosts müssen verschieden sein, damit der veröffentlichte Übungscode nie auf der Origin mit der Workshop-Sitzung läuft. Die Datenbank enthält Lehrkraftkonten, Entwürfe, unveränderliche Veröffentlichungen und Freigaben. Sichere sie per SQLite-Backup. Eine gemeinsame Quelle oder Laufzeit aus einem anderen Produkt-Repository ist nicht erforderlich.
 
@@ -39,7 +43,7 @@ Der Dienst läuft derzeit neben Olymp auf `64.226.75.240`: Workshop unter `https
 bash deploy/deploy.sh root@64.226.75.240 thia.koljasam.com uebungen.koljasam.com
 ```
 
-Das Skript baut das Binärprogramm in einem Container mit `rust:1.91.1-bookworm`, weil der VPS zu wenig Speicher zum Kompilieren hat. Danach kopiert es das Programm per SSH und führt `deploy/ubuntu.sh` aus. Dieses Skript installiert den systemd-Dienst `thia-interaktiv` mit eigenem Systembenutzer und Einstellungen in `/etc/thia-interaktiv.env`. Die Datenbank liegt in `/var/lib/thia-interaktiv`. Caddy bekommt eine eigene Datei `/etc/caddy/conf.d/thia-interaktiv.caddy`. Andere Sites im `Caddyfile` bleiben erhalten. Lehrkraftkonten legst du auf dem VPS mit `thia-interaktiv-teacher lehrkraft@example.org` an.
+Das Skript baut das Binärprogramm in einem Container mit `rust:1.91.1-bookworm`, weil der VPS zu wenig Speicher zum Kompilieren hat. Danach kopiert es das Programm per SSH und führt `deploy/ubuntu.sh` aus. Dieses Skript installiert den systemd-Dienst `thia-interaktiv` mit eigenem Systembenutzer und Einstellungen in `/etc/thia-interaktiv.env`. Die Datenbank liegt in `/var/lib/thia-interaktiv`. Außerdem lädt es eine festgelegte Version von Chrome Headless Shell nach `/opt/thia-interaktiv` und erlaubt ihr per AppArmor-Profil die Benutzer-Namespaces, die ihre Sandbox unter Ubuntu ab 24.04 braucht. Caddy bekommt eine eigene Datei `/etc/caddy/conf.d/thia-interaktiv.caddy`. Andere Sites im `Caddyfile` bleiben erhalten. Lehrkraftkonten legst du auf dem VPS mit `thia-interaktiv-teacher lehrkraft@example.org` an.
 
 ## Tests
 

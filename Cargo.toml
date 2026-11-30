@@ -10,6 +10,7 @@ axum = "0.8.9"
 base64 = "0.22.1"
 dom_query = { version = "0.28.0", default-features = false }
 hmac = "0.12.1"
+libc = "0.2"
 oxc_allocator = "0.110.0"
 oxc_parser = "0.110.0"
 oxc_span = "0.110.0"

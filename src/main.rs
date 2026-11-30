@@ -1,10 +1,12 @@
 mod auth;
+mod browser;
 mod catalog;
 mod curriculum;
 mod db;
 mod lesson;
 mod mcp;
 mod oauth;
+mod preview;
 mod project;
 mod workshop;
 
@@ -47,6 +49,7 @@ struct Settings {
     password_slots: tokio::sync::Semaphore,
     registration_rate: Mutex<(i64, u32)>,
     signup_rate: Mutex<(i64, u32)>,
+    browser: Option<browser::Browser>,
 }
 
 #[derive(Debug)]
@@ -216,13 +219,21 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
+        browser: browser::Browser::from_env(),
     }));
+    match &app.browser {
+        Some(browser) => println!("Browser-Vorschau mit {}", browser.program().display()),
+        None => println!("Browser-Vorschau aus: THIA_PREVIEW_BROWSER ist nicht gesetzt."),
+    }
     let (teacher_router, lesson_router) = routers(&app);
     let teacher_socket =
         tokio::net::TcpListener::bind(env_or("THIA_TEACHER_BIND", "127.0.0.1:3000")).await?;
     let lesson_socket =
         tokio::net::TcpListener::bind(env_or("THIA_LESSON_BIND", "127.0.0.1:3001")).await?;
-    println!("Workshop {0}/workshop · Übungskatalog {0}/catalog", app.teacher);
+    println!(
+        "Workshop {0}/workshop · Übungskatalog {0}/catalog",
+        app.teacher
+    );
     tokio::try_join!(
         axum::serve(teacher_socket, teacher_router),
         axum::serve(lesson_socket, lesson_router)

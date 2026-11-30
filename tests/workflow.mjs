@@ -182,7 +182,7 @@ test("teacher publishes, revises and disables a German exercise written only ove
     const tools = await (await response(rpc(access, "tools/list"), 200)).json();
     assert.deepEqual(tools.result.tools.map(tool => tool.name), [
       "list_drafts", "new_draft", "open_draft", "read_file", "write_file", "delete_file", "check",
-      "find_topics", "set_placements",
+      "preview", "find_topics", "set_placements",
     ]);
   });
 
@@ -260,6 +260,15 @@ fetch(${JSON.stringify(teacher + "/network-check")})
 `;
     await write("exercise.js", script + probe);
     assert.equal((await check()).ok, true);
+    const shown = await (await response(rpc(access, "tools/call", { name: "preview", arguments: {
+      draft, width: 390, actions: [{ action: "fill", id: "antwort", value: "1/2" }, { action: "submit", id: "aufgabe" }],
+    } }), 200)).json();
+    const [report, image] = shown.result.content;
+    const details = JSON.parse(report.text);
+    assert.equal(details.ok, true, report.text);
+    assert.equal(details.steps[1].changed.find(element => element.id === "feedback").text, "Richtig! Ein Halb ist größer als ein Viertel.");
+    assert.equal(image.mimeType, "image/png");
+    assert.equal(Buffer.from(image.data, "base64").readUInt32BE(16), 390);
     await tool(access, "write_file", { draft, version: version - 1, path: "index.html", content: revised }, true);
     assert.equal((await tool(access, "read_file", { draft, path: "index.html" })).content, original);
     await ready(workshop);

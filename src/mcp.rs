@@ -9,10 +9,10 @@ use axum::{
 };
 use serde_json::{Value, json};
 
-use crate::{App, Error, Result, catalog, curriculum, db, oauth::Bearer, project};
+use crate::{App, Error, Result, catalog, curriculum, db, oauth::Bearer, preview, project};
 
 const PROTOCOLS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
-const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien, rufe check auf und bitte die Lehrkraft um eine Vorschau. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
+const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien und rufe preview auf: Du siehst die Übung, kannst sie mit actions ausprobieren und erfährst Laufzeitfehler. Zeige der Lehrkraft danach die Workshop-Vorschau. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
 
 fn tool(name: &str, description: &str, read_only: bool, fields: &[(&str, &str)]) -> Value {
     let mut properties = serde_json::Map::new();
@@ -145,6 +145,27 @@ fn tools() -> Value {
             &[draft]
         ),
         described(
+            "preview",
+            &format!(
+                "Die aktuelle Fassung in einem echten Browser starten, wie in der Workshop-Vorschau. Liefert ein Bildschirmfoto, den Zustand aller Elemente mit ID und Laufzeitfehler. Optional führt actions bis zu {} Eingaben der Reihe nach aus: click klickt ein Element (auch Kästchen, Optionsfelder und Knöpfe), fill trägt value in ein Text-, Zahl-, Auswahl- oder Textfeld ein, submit schickt ein Formular ab wie die Eingabetaste. Jeder Schritt meldet, welche Elemente sich geändert haben; das Bildschirmfoto zeigt den Stand nach dem letzten Schritt. Jeder Aufruf beginnt ohne gespeicherten Fortschritt. Prüfe so richtige und falsche Antworten, bevor du die Lehrkraft um ihre Vorschau bittest. Laufzeitfehler werden wie in der Workshop-Vorschau beim Entwurf gespeichert.",
+                preview::MAX_ACTIONS
+            ),
+            true,
+            json!({
+                "draft": {"type": "string"},
+                "width": {"type": "integer", "minimum": 320, "maximum": 1280, "description": "Breite in CSS-Pixeln, Standard 800. 390 entspricht einem Smartphone."},
+                "actions": {"type": "array", "maxItems": preview::MAX_ACTIONS, "items": {
+                    "type": "object", "additionalProperties": false, "required": ["action", "id"],
+                    "properties": {
+                        "action": {"type": "string", "enum": ["click", "fill", "submit"]},
+                        "id": {"type": "string", "description": "ID des Elements aus index.html."},
+                        "value": {"type": "string", "description": "Nur für fill."}
+                    }
+                }}
+            }),
+            json!(["draft"])
+        ),
+        described(
             "find_topics",
             "Einträge der Kerncurricula finden. Ohne Argumente: die verfügbaren Lehrpläne. Mit scope (Lehrplan- oder Eintrags-ID) ohne query: die direkten Untereinträge. Mit query: Einträge, deren Pfad alle Wörter enthält, optional innerhalb von scope. Lies die Geschwister eines Treffers, bevor du dich festlegst; sie zeigen, wie fein der Lehrplan unterscheidet.",
             true,
@@ -241,11 +262,75 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
             let ok = error.is_none() && draft.diagnostics.is_none();
             Ok(json!({
                 "ok": ok, "version": draft.version, "validationError": error, "previewError": draft.diagnostics,
-                "hint": "Laufzeit und Rückmeldung in der Workshop-Vorschau testen."
+                "hint": "Mit preview ansehen und ausprobieren."
             }))
         }
         _ => unreachable!(),
     }
+}
+
+fn text(data: Value) -> Value {
+    json!({"type": "text", "text": data.to_string()})
+}
+
+async fn run_preview(app: &App, owner: &str, args: &Value) -> Result<Vec<Value>> {
+    let id = args["draft"]
+        .as_str()
+        .ok_or_else(|| Error::bad("Textfeld fehlt: draft"))?;
+    let draft = app.db.draft(owner, id)?;
+    let width = match &args["width"] {
+        Value::Null => 800,
+        width => width
+            .as_u64()
+            .filter(|width| (320..=1280).contains(width))
+            .ok_or_else(|| Error::bad("width: Ganzzahl von 320 bis 1280 erwartet."))?
+            as u32,
+    };
+    let actions: Vec<preview::Action> = match &args["actions"] {
+        Value::Null => Vec::new(),
+        actions => serde_json::from_value(actions.clone())
+            .map_err(|_| Error::bad("actions: Liste aus {action, id, value} erwartet."))?,
+    };
+    if actions.len() > preview::MAX_ACTIONS {
+        return Err(Error::bad(format!(
+            "Höchstens {} actions pro Aufruf.",
+            preview::MAX_ACTIONS
+        )));
+    }
+    for action in &actions {
+        action.check().map_err(Error::bad)?;
+    }
+    let package = match project::bundle(&draft.files) {
+        Ok(package) => package,
+        Err(error) => {
+            return Ok(vec![text(
+                json!({"ok": false, "version": draft.version, "validationError": error}),
+            )]);
+        }
+    };
+    let browser = app.browser.as_ref().ok_or_else(|| {
+        Error::bad("Auf diesem Server ist keine Browser-Vorschau eingerichtet. Nutze check und bitte die Lehrkraft um ihre Vorschau.")
+    })?;
+    let report = preview::run(browser, &draft.title, &package, width, &actions)
+        .await
+        .map_err(|error| {
+            eprintln!("Vorschau {id}: {error}");
+            Error(
+                StatusCode::SERVICE_UNAVAILABLE,
+                format!("Die Browser-Vorschau ist fehlgeschlagen: {error}"),
+            )
+        })?;
+    if let Some(message) = &report.failure {
+        app.db.diagnostics(owner, id, draft.version, message)?;
+    }
+    let mut details = report.details;
+    details["ok"] = report.failure.is_none().into();
+    details["version"] = draft.version.into();
+    details["width"] = width.into();
+    Ok(vec![
+        text(details),
+        json!({"type": "image", "data": report.screenshot, "mimeType": "image/png"}),
+    ])
 }
 
 fn rpc_error(id: &Value, code: i32, message: &str) -> Value {
@@ -283,8 +368,12 @@ async fn rpc(State(app): State<App>, Bearer(owner): Bearer, body: Bytes) -> Resp
         }
         "ping" => json!({}),
         "tools/list" => json!({"tools": tools()}),
-        "tools/call" => match call(&app, &owner, params) {
-            Ok(data) => json!({"content": [{"type": "text", "text": data.to_string()}]}),
+        "tools/call" => match if params["name"] == "preview" {
+            run_preview(&app, &owner, &params["arguments"]).await
+        } else {
+            call(&app, &owner, params).map(|data| vec![text(data)])
+        } {
+            Ok(content) => json!({"content": content}),
             Err(error) => json!({"isError": true, "content": [{"type": "text", "text": error.1}]}),
         },
         _ => return axum::Json(rpc_error(id, -32601, "Method not found")).into_response(),

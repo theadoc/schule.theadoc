@@ -1,6 +1,6 @@
 # Kleine Übungen für Thia Interaktiv
 
-Schreibe Arbeitsanweisungen, Beschriftungen und Rückmeldungen auf Deutsch. Der Auftrag in `open_draft` gibt Thema, Zielgruppe und Aufgabe vor. Arbeite mit den MCP-Dateiwerkzeugen und rufe anschließend `check` auf. Die Lehrkraft sieht die Vorschau im Workshop und entscheidet, wann sie veröffentlicht.
+Schreibe Arbeitsanweisungen, Beschriftungen und Rückmeldungen auf Deutsch. Der Auftrag in `open_draft` gibt Thema, Zielgruppe und Aufgabe vor. Arbeite mit den MCP-Dateiwerkzeugen und rufe anschließend `preview` auf. Die Lehrkraft sieht die Vorschau im Workshop und entscheidet, wann sie veröffentlicht.
 
 ## Dateien
 
@@ -29,4 +29,6 @@ thia.on("aufgabe", "submit", async () => {
 });
 ```
 
-Eine Vorschau mit der Lehrkraft prüfen. `check` prüft Paket und JavaScript-Syntax und zeigt gemeldete Laufzeitfehler der aktuellen Workshop-Vorschau.
+## Prüfen
+
+`preview` startet die aktuelle Fassung in einem Browser und liefert Bildschirmfoto, Elementzustände und Laufzeitfehler. Mit `actions` probierst du die Übung aus, z. B. `[{"action":"fill","id":"antwort","value":"12"},{"action":"submit","id":"aufgabe"}]`. Prüfe richtige und falsche Antworten und schau dir das Bildschirmfoto an, auch mit `width` 390 für Smartphones. Vergib deshalb allen Elementen IDs, die Lernende bedienen. `check` prüft nur Paket und JavaScript-Syntax und zeigt gemeldete Laufzeitfehler der Workshop-Vorschau. Die Lehrkraft prüft die Übung zum Schluss in ihrer Vorschau.
