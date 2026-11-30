@@ -11,6 +11,14 @@ lesson_host=${3:?$usage}
 # The VPS has too little memory to compile, so build locally. Bookworm's glibc
 # (2.36) is older than Ubuntu 24.04's, so the binary runs there unchanged.
 engine=$(command -v docker || command -v podman)
+# build.rs bundles the workshop with esbuild from node_modules (a static
+# Linux binary), so install the npm packages first.
+"$engine" run --rm \
+    --user "$(id -u):$(id -g)" \
+    --volume "$PWD:/src" --workdir /src \
+    --env npm_config_cache=/src/target/bookworm/npm-cache \
+    docker.io/library/node:24-bookworm \
+    npm ci
 "$engine" run --rm \
     --user "$(id -u):$(id -g)" \
     --volume "$PWD:/src" --workdir /src \

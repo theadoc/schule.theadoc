@@ -176,6 +176,16 @@ legend { padding: 0; margin-bottom: .4rem; font-weight: 500; }
 .link-row a { font-weight: 600; }
 .checklist { display: grid; gap: .3rem; padding: .6rem .75rem; background: var(--surface-2); border-radius: var(--radius-sm); }
 .checklist label { margin: 0; font-size: .92rem; }
+.panel h4 { font-size: .95rem; margin: 1.4rem 0 .5rem; color: var(--muted); }
+.panel h3 + h4 { margin-top: 0; }
+.settings { display: grid; gap: 1rem; }
+.draft-head .tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip .foreign { font-size: .75rem; color: var(--muted); font-style: italic; }
+.tabs { flex-wrap: wrap; }
+.tab.more { margin-left: auto; color: var(--accent); }
+.more-editions { margin-bottom: .9rem; padding: .75rem; background: var(--surface-2); border-radius: var(--radius-sm); }
+.more-editions ul { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; gap: .35rem; justify-items: start; }
+.more-editions button { text-align: left; }
 
 /* Topic picker */
 .topic-editor > summary { display: inline-flex; color: var(--accent); font-weight: 550; margin-top: .25rem; }

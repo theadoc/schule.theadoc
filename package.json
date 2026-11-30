@@ -1,10 +1,15 @@
 {
-  "name": "thia-interaktiv-browser-tests",
+  "name": "thia-interaktiv-web",
   "private": true,
   "scripts": {
-    "test": "node tests/workflow.mjs"
+    "check": "tsc -p tsconfig.json",
+    "test": "cargo build --locked && node tests/workflow.mjs"
   },
   "devDependencies": {
-    "playwright": "1.63.0"
+    "@preact/signals": "2.11.4",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0",
+    "preact": "11.2.0",
+    "typescript": "7.0.2"
   }
 }

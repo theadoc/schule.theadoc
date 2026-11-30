@@ -449,7 +449,7 @@ fn page(title: &str, body: &str) -> Response {
         ""
     };
     let body = format!(
-        r#"<header class="top"><a class="brand" href="/catalog">Thia Interaktiv</a><nav><a href="/workshop">Werkstatt</a><a href="/catalog" aria-current="page">Übungskatalog</a></nav></header><main class="page">{body}</main>"#
+        r#"<header class="top"><a class="brand" href="/catalog">Thia Interaktiv</a><nav><a href="/workshop">Werkstatt</a><a href="/catalog" aria-current="page">Übungskatalog</a><a href="/workshop?view=einstellungen">Einstellungen</a></nav></header><main class="page">{body}</main>"#
     );
     workshop::page(&escape(title), &body, script).into_response()
 }

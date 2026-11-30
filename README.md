@@ -4,18 +4,18 @@ Lehrkräfte beschreiben eine Übung im Workshop und lassen die Projektdateien ü
 
 ## Lokal starten
 
-Voraussetzungen sind mise, Rust ab 1.91 und ein C-Compiler für das eingebundene SQLite.
+Voraussetzungen sind mise, Rust ab 1.91, Node.js mit npm und ein C-Compiler für das eingebundene SQLite. Die Werkstatt ist in Preact und TypeScript geschrieben (`web/workshop`); `build.rs` bündelt sie beim Kompilieren mit esbuild aus `node_modules`, deshalb installiert `mise run setup` zuerst die npm-Pakete.
 
 ```sh
 mise run setup
 mise run dev
 ```
 
-Lehrkräfte können sich unter `/signup` selbst mit E-Mail-Adresse und Passwort registrieren. Eine Bestätigungsmail gibt es noch nicht. Alternativ legt der Betreiber Konten mit `cargo run --locked -- teacher lehrkraft@example.org` an. Der Befehl fragt das Passwort verdeckt ab und erwartet mindestens zwölf Zeichen. Öffne [den Workshop](http://localhost:3000/workshop) und melde dich an. Veröffentlichte Katalogeinträge findest du im [Übungskatalog](http://localhost:3000/catalog). Einzelne Übungen öffnest du über ihre Freigabelinks.
+Lehrkräfte können sich unter `/signup` selbst mit E-Mail-Adresse und Passwort registrieren. Eine Bestätigungsmail gibt es noch nicht. Alternativ legt der Betreiber Konten mit `cargo run --locked -- teacher lehrkraft@example.org` an. Der Befehl fragt das Passwort verdeckt ab und erwartet mindestens zwölf Zeichen. Öffne [den Workshop](http://localhost:3000/workshop) und melde dich an. Eine Seite unter einer anderen Adresse als `THIA_TEACHER_ORIGIN` (etwa `127.0.0.1` statt `localhost`) leitet dorthin weiter. Unter **Einstellungen** legst du deinen öffentlichen Namen für den Übungskatalog und deine Kerncurricula fest; andere Kerncurricula bleiben beim Zuordnen über „Weitere …“ erreichbar. Veröffentlichte Katalogeinträge findest du im [Übungskatalog](http://localhost:3000/catalog). Einzelne Übungen öffnest du über ihre Freigabelinks.
 
 Lege einen Entwurf mit einem Titel an. Unter **Web-Agent verbinden** findest du die MCP-Adresse. Bei einem Web-Agenten mit Remote-MCP und OAuth fügst du sie als benutzerdefinierten Connector hinzu und bestätigst den Zugriff im Workshop. Claude im Web braucht dafür eine öffentlich erreichbare HTTPS-Adresse. Lokal startet `mise run tunnel` den Dienst hinter zwei Cloudflare-Quick-Tunneln (`cloudflared` nötig) und zeigt die MCP-Adresse an; sie ändert sich bei jedem Start. [Claude-Hilfe zu Remote-MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-Beschreibe dem Agenten im Chat, was die Übung leisten soll, und nenne den Titel des Entwurfs. Der Agent liest den [Dateivertrag](web/contract.md) über `open_draft`, bearbeitet die Dateien und prüft sie mit `check`. Der Workshop lädt die Vorschau nach Änderungen neu. Nach **Veröffentlichen** kann die Lehrkraft den Link kopieren oder deaktivieren. **Erneut veröffentlichen** übernimmt den neuen Stand unter derselben Adresse. Eine deaktivierte Übung liefert beim Öffnen und Neuladen einen Hinweis.
+Beschreibe dem Agenten im Chat, was die Übung leisten soll, und nenne den Titel des Entwurfs. Der Agent liest den [Dateivertrag](web/contract.md) über `open_draft`, bearbeitet die Dateien und prüft sie mit `check`. Der Server meldet jede Änderung per Server-Sent Events, und der Workshop lädt die Vorschau sofort neu. Nach **Veröffentlichen** kann die Lehrkraft den Link kopieren oder deaktivieren. **Erneut veröffentlichen** übernimmt den neuen Stand unter derselben Adresse. Eine deaktivierte Übung liefert beim Öffnen und Neuladen einen Hinweis.
 
 ## Deployment
 
@@ -46,20 +46,20 @@ Der Dienst läuft derzeit neben Olymp auf `64.226.75.240`: Workshop unter `https
 bash deploy/deploy.sh root@64.226.75.240 thia.koljasam.com uebungen.koljasam.com
 ```
 
-Das Skript baut das Binärprogramm in einem Container mit `rust:1.91.1-bookworm`, weil der VPS zu wenig Speicher zum Kompilieren hat. Danach kopiert es das Programm per SSH und führt `deploy/ubuntu.sh` aus. Dieses Skript installiert den systemd-Dienst `thia-interaktiv` mit eigenem Systembenutzer und Einstellungen in `/etc/thia-interaktiv.env`. Die Datenbank liegt in `/var/lib/thia-interaktiv`. Außerdem lädt es eine festgelegte Version von Chrome Headless Shell nach `/opt/thia-interaktiv` und erlaubt ihr per AppArmor-Profil die Benutzer-Namespaces, die ihre Sandbox unter Ubuntu ab 24.04 braucht. Caddy bekommt eine eigene Datei `/etc/caddy/conf.d/thia-interaktiv.caddy`. Andere Sites im `Caddyfile` bleiben erhalten. Lehrkraftkonten legst du auf dem VPS mit `thia-interaktiv-teacher lehrkraft@example.org` an.
+Das Skript installiert die npm-Pakete in einem Container mit `node:24-bookworm` und baut das Binärprogramm in einem Container mit `rust:1.91.1-bookworm`, weil der VPS zu wenig Speicher zum Kompilieren hat. Danach kopiert es das Programm per SSH und führt `deploy/ubuntu.sh` aus. Dieses Skript installiert den systemd-Dienst `thia-interaktiv` mit eigenem Systembenutzer und Einstellungen in `/etc/thia-interaktiv.env`. Die Datenbank liegt in `/var/lib/thia-interaktiv`. Außerdem lädt es eine festgelegte Version von Chrome Headless Shell nach `/opt/thia-interaktiv` und erlaubt ihr per AppArmor-Profil die Benutzer-Namespaces, die ihre Sandbox unter Ubuntu ab 24.04 braucht. Caddy bekommt eine eigene Datei `/etc/caddy/conf.d/thia-interaktiv.caddy`. Andere Sites im `Caddyfile` bleiben erhalten. Lehrkraftkonten legst du auf dem VPS mit `thia-interaktiv-teacher lehrkraft@example.org` an.
 
 ## Tests
 
 ```sh
-cargo test --locked
-node --test tests/progress.mjs
-cargo build --locked
 npm ci
+cargo test --locked
+npm run check
+node --test tests/progress.mjs
 npx playwright install chromium
 npm test
 ```
 
-Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporären Lehrkraftkonten. Er verwendet standardmäßig `target/debug/thia-interaktiv`. `THIA_BINARY` und `THIA_BROWSER` können eigene Pfade für Dienst und Chromium angeben. Die durchgeführten Prüfungen stehen im [Implementierungsplan](implementation_plan.md).
+Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporären Lehrkraftkonten. `npm test` baut vorher mit `cargo build --locked` und verwendet standardmäßig `target/debug/thia-interaktiv`. `npm run check` prüft die Typen der Werkstatt. `THIA_BINARY` und `THIA_BROWSER` können eigene Pfade für Dienst und Chromium angeben. Die durchgeführten Prüfungen stehen im [Implementierungsplan](implementation_plan.md).
 
 ## Übungskatalog und Demos
 

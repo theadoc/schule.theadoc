@@ -1,6 +1,6 @@
 [tasks.setup]
 description = "Build Thia Interaktiv and its Rust dependencies"
-run = "cargo build --locked"
+run = "npm ci && cargo build --locked"
 
 [tasks.dev]
 description = "Start the local workshop and exercise servers"

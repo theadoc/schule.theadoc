@@ -32,7 +32,7 @@ async fn index(State(app): State<App>, headers: HeaderMap) -> Result<Response> {
     }
     Ok(page(
         "Workshop",
-        include_str!("../web/workshop.html"),
+        r#"<div id="app"></div>"#,
         r#"<script src="/workshop.js" defer></script>"#,
     )
     .into_response())
@@ -206,7 +206,8 @@ pub fn routes() -> Router<App> {
             get(|| async {
                 (
                     [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
-                    include_str!("../web/workshop.js"),
+                    // Bundled from web/workshop by build.rs.
+                    include_str!(concat!(env!("OUT_DIR"), "/workshop.js")),
                 )
             }),
         )

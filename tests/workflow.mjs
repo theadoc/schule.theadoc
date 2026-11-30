@@ -464,6 +464,49 @@ addEventListener("message", async event => {
     await demo.close();
   });
 
+  await t.test("settings, Lehrplanthemen and catalog listing in the workshop", async () => {
+    const saved = () => workshop.waitForResponse(r => r.url().endsWith("/api/profile") && r.request().method() === "PUT" && r.ok());
+    await workshop.getByRole("link", { name: "Einstellungen" }).click();
+    await workshop.getByLabel("Öffentlicher Name").fill("Frau Beispiel");
+    let done = saved();
+    await workshop.getByRole("button", { name: "Namen speichern" }).click();
+    await done;
+    await workshop.getByRole("checkbox", { name: /Mathematik/ }).uncheck();
+    await workshop.getByRole("checkbox", { name: /Physik/ }).check();
+    done = saved();
+    await workshop.getByRole("button", { name: "Auswahl speichern" }).click();
+    await done;
+
+    // The draft still sits on a Mathematik entry, outside Meine Kerncurricula.
+    await workshop.locator(".draft", { hasText: "Brüche vergleichen" }).click();
+    await ready(workshop);
+    const chip = workshop.locator(".chip", { hasText: "Mathematik" });
+    await chip.getByText("anderes Kerncurriculum").waitFor();
+    await workshop.getByText("Themen zuordnen", { exact: true }).click();
+    await workshop.getByRole("tab", { name: "Mathematik" }).waitFor();
+    await chip.getByRole("button", { name: /entfernen$/ }).click();
+    await workshop.getByText("Lehrplanthemen gespeichert.", { exact: true }).waitFor();
+    await workshop.getByRole("tab", { name: "Mathematik" }).waitFor({ state: "detached" });
+    await workshop.getByRole("button", { name: "Weitere …" }).click();
+    await workshop.getByRole("button", { name: /Mathematik/ }).waitFor();
+
+    await workshop.getByLabel("Themen suchen").fill("Dauermagnete");
+    await workshop.locator(".picker input[type=checkbox]:visible").first().check();
+    await eventually(async () => assert.match(await workshop.locator(".draft-head .tags").textContent(), /^Physik · 5\/6/));
+    await eventually(async () => assert.match(await workshop.locator(".draft[aria-current]").textContent(), /Physik · 5\/6/));
+
+    // The stored name is used without typing it again.
+    await workshop.getByText("Erscheint unter deinem Namen „Frau Beispiel“", { exact: false }).waitFor();
+    await workshop.getByLabel(/Andere Lehrkräfte dürfen/).check();
+    await workshop.getByRole("button", { name: "Im Katalog veröffentlichen" }).click();
+    await workshop.getByText("Im Katalog veröffentlicht.", { exact: true }).waitFor();
+    const entry = await workshop.getByRole("link", { name: "Eintrag ansehen" }).getAttribute("href");
+    const listing = await browser.newPage();
+    await listing.goto(teacher + entry);
+    await listing.getByText("Frau Beispiel", { exact: false }).first().waitFor();
+    await listing.close();
+  });
+
   await t.test("disable public revision URLs and revoke connector access", async () => {
     await workshop.getByRole("button", { name: "Link deaktivieren" }).click();
     await workshop.getByText("Der Link ist deaktiviert.", { exact: true }).waitFor();
