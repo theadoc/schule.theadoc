@@ -813,3 +813,53 @@ fn seeding_demos_lists_them_once_and_is_repeatable() {
     assert_eq!(count("SELECT COUNT(*) FROM draft_curriculum_entries"), 3);
     assert_eq!(count("SELECT MAX(version) FROM drafts"), 1);
 }
+
+#[test]
+fn bundled_curricula_index_and_sync() {
+    use crate::curriculum;
+    let subjects: Vec<_> = curriculum::editions()
+        .iter()
+        .map(|e| e.subject.as_str())
+        .collect();
+    assert_eq!(subjects, ["Mathematik", "Physik"]);
+    let physik = &curriculum::editions()[1];
+    let grades: Vec<_> = curriculum::children(&physik.id)
+        .map(|e| e.short())
+        .collect();
+    assert_eq!(grades, ["5/6", "7/8", "9/10"]);
+    let magnets = curriculum::children(&physik.entries[0].id).next().unwrap();
+    assert_eq!(magnets.label, "Dauermagnete");
+    let leaf = curriculum::children(&magnets.id).next().unwrap();
+    assert!(curriculum::within(&leaf.id, &physik.id));
+    assert!(curriculum::within(&leaf.id, &magnets.id));
+    assert!(!curriculum::within(&leaf.id, &curriculum::editions()[0].id));
+    assert_eq!(
+        curriculum::breadcrumb(&magnets.id).unwrap(),
+        "Physik › 5/6 › Dauermagnete"
+    );
+    assert_eq!(curriculum::breadcrumb(&physik.id).unwrap(), "Physik");
+    assert!(curriculum::entry("outline-entry-07fab0dd660c0d97").is_some());
+
+    // Sync is idempotent and refreshes changed labels without dropping rows.
+    let db = db::Db::open(":memory:").unwrap();
+    let count = |sql: &str| {
+        db.conn()
+            .query_row(sql, [], |r| r.get::<_, i64>(0))
+            .unwrap()
+    };
+    let entries = count("SELECT COUNT(*) FROM curriculum_entries");
+    assert_eq!(entries as usize, curriculum::all().len());
+    db.conn()
+        .execute(
+            "UPDATE curriculum_entries SET label='alt' WHERE id=?1",
+            [&magnets.id],
+        )
+        .unwrap();
+    catalog::initialize(&mut db.conn()).unwrap();
+    assert_eq!(count("SELECT COUNT(*) FROM curriculum_entries"), entries);
+    assert_eq!(
+        count("SELECT COUNT(*) FROM curriculum_entries WHERE label='alt'"),
+        0
+    );
+    assert_eq!(count("SELECT COUNT(*) FROM curriculum_editions"), 2);
+}

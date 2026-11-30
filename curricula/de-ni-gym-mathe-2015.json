@@ -1,1970 +1,1981 @@
-[
-  {
-    "id": "outline-entry-15183613fb7dbee8",
-    "parent": null,
-    "position": 0,
-    "label": "Doppelschuljahrgang 5/6"
-  },
-  {
-    "id": "outline-entry-53e34430738ceba0",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 0,
-    "label": "Umgang mit natürlichen Zahlen"
-  },
-  {
-    "id": "outline-entry-e37ef6cd0726f8eb",
-    "parent": "outline-entry-53e34430738ceba0",
-    "position": 0,
-    "label": "mit natürlichen Zahlen rechnen"
-  },
-  {
-    "id": "outline-entry-1ec72a54ca8dff03",
-    "parent": "outline-entry-e37ef6cd0726f8eb",
-    "position": 0,
-    "label": "Grundrechenarten in alltagsrelevanten Zahlenräumen anwenden"
-  },
-  {
-    "id": "outline-entry-22a9c4c7a4fa8ffe",
-    "parent": "outline-entry-e37ef6cd0726f8eb",
-    "position": 1,
-    "label": "Grundrechenarten umkehren, auch in Sachsituationen"
-  },
-  {
-    "id": "outline-entry-5cfda53b69a0c9e8",
-    "parent": "outline-entry-e37ef6cd0726f8eb",
-    "position": 2,
-    "label": "Zusammenhänge zwischen den Grundrechenarten auch bei Sachproblemen nutzen"
-  },
-  {
-    "id": "outline-entry-bbcba41fd3c018ce",
-    "parent": "outline-entry-e37ef6cd0726f8eb",
-    "position": 3,
-    "label": "Rechenregeln auch in Sachzusammenhängen erläutern und zum vorteilhaften Rechnen verwenden"
-  },
-  {
-    "id": "outline-entry-4087a1aa3b6b7e2b",
-    "parent": "outline-entry-53e34430738ceba0",
-    "position": 1,
-    "label": "natürliche Zahlen darstellen und ordnen"
-  },
-  {
-    "id": "outline-entry-48cd992cddf8761d",
-    "parent": "outline-entry-4087a1aa3b6b7e2b",
-    "position": 0,
-    "label": "Zahlengerade und Stellenwertsystem sowie bildliche Darstellungen nutzen"
-  },
-  {
-    "id": "outline-entry-29715d830dc31e5c",
-    "parent": "outline-entry-4087a1aa3b6b7e2b",
-    "position": 1,
-    "label": "Vielfache und Teiler zum vorteilhaften Rechnen verwenden"
-  },
-  {
-    "id": "outline-entry-0af691bfe9c710ef",
-    "parent": "outline-entry-4087a1aa3b6b7e2b",
-    "position": 2,
-    "label": "Primzahlen identifizieren"
-  },
-  {
-    "id": "outline-entry-2b6709ed00ae6d8b",
-    "parent": "outline-entry-53e34430738ceba0",
-    "position": 2,
-    "label": "runden und schätzen"
-  },
-  {
-    "id": "outline-entry-b299a1b702ef0b3a",
-    "parent": "outline-entry-53e34430738ceba0",
-    "position": 3,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-0ff04608f87d1d67",
-    "parent": "outline-entry-b299a1b702ef0b3a",
-    "position": 0,
-    "label": "Quadratzahlen"
-  },
-  {
-    "id": "outline-entry-e4923c575fc1dd82",
-    "parent": "outline-entry-b299a1b702ef0b3a",
-    "position": 1,
-    "label": "ggT"
-  },
-  {
-    "id": "outline-entry-81e49f0850bf2399",
-    "parent": "outline-entry-b299a1b702ef0b3a",
-    "position": 2,
-    "label": "kgV"
-  },
-  {
-    "id": "outline-entry-be43c51f7b19760b",
-    "parent": "outline-entry-b299a1b702ef0b3a",
-    "position": 3,
-    "label": "einfache Zahlenfolgen und Zahlenreihen"
-  },
-  {
-    "id": "outline-entry-da4b903cbbda2105",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 1,
-    "label": "Körper und Figuren"
-  },
-  {
-    "id": "outline-entry-314dd56983fd4450",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 0,
-    "label": "Formen in Raum und Ebene erkunden"
-  },
-  {
-    "id": "outline-entry-83f7c7f13104725c",
-    "parent": "outline-entry-314dd56983fd4450",
-    "position": 0,
-    "label": "Grundformen geometrischer Körper und Figuren beschreiben, charakterisieren und in der Umwelt identifizieren"
-  },
-  {
-    "id": "outline-entry-1e064d8c182e10a1",
-    "parent": "outline-entry-314dd56983fd4450",
-    "position": 1,
-    "label": "Kantenmodelle von Körpern und Figuren"
-  },
-  {
-    "id": "outline-entry-8d2e0831b620d22b",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 1,
-    "label": "zueinander parallele und zueinander senkrechte Geraden identifizieren und darstellen"
-  },
-  {
-    "id": "outline-entry-f68c50aae829d836",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 2,
-    "label": "räumliche Objekte darstellen"
-  },
-  {
-    "id": "outline-entry-6ce18459668ff7a0",
-    "parent": "outline-entry-f68c50aae829d836",
-    "position": 0,
-    "label": "Schrägbilder und Modelle von Würfeln und Quadern"
-  },
-  {
-    "id": "outline-entry-42acded9eabf8521",
-    "parent": "outline-entry-f68c50aae829d836",
-    "position": 1,
-    "label": "Raumanschauung durch Netze"
-  },
-  {
-    "id": "outline-entry-e86977243c106d42",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 3,
-    "label": "Längen, Flächen- und Rauminhalte ermitteln"
-  },
-  {
-    "id": "outline-entry-6d05e74e429edf1b",
-    "parent": "outline-entry-e86977243c106d42",
-    "position": 0,
-    "label": "Vergleichen, schätzen, berechnen"
-  },
-  {
-    "id": "outline-entry-90b1c32fe90ef7f9",
-    "parent": "outline-entry-e86977243c106d42",
-    "position": 1,
-    "label": "Formeln entwickeln, anwenden und interpretieren"
-  },
-  {
-    "id": "outline-entry-dd1e1b9d92625e41",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 4,
-    "label": "Winkel erkunden"
-  },
-  {
-    "id": "outline-entry-3b5ea66a3841c648",
-    "parent": "outline-entry-dd1e1b9d92625e41",
-    "position": 0,
-    "label": "Winkel in der Umwelt entdecken"
-  },
-  {
-    "id": "outline-entry-ff3757d265eeaeae",
-    "parent": "outline-entry-dd1e1b9d92625e41",
-    "position": 1,
-    "label": "Winkel schätzen, messen und zeichnen"
-  },
-  {
-    "id": "outline-entry-98b589eb31defda3",
-    "parent": "outline-entry-dd1e1b9d92625e41",
-    "position": 2,
-    "label": "Neben-, Scheitel- und Stufenwinkel"
-  },
-  {
-    "id": "outline-entry-50c4a54cbda2ba9f",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 5,
-    "label": "Winkelsummensatz für Innenwinkel in Drei- und Vierecken begründen und anwenden"
-  },
-  {
-    "id": "outline-entry-7cc843b9224431d0",
-    "parent": "outline-entry-da4b903cbbda2105",
-    "position": 6,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-eb56540e98c549b5",
-    "parent": "outline-entry-7cc843b9224431d0",
-    "position": 0,
-    "label": "Schrägbilder und Modelle weiterer Körper"
-  },
-  {
-    "id": "outline-entry-4a9092e10c728e94",
-    "parent": "outline-entry-7cc843b9224431d0",
-    "position": 1,
-    "label": "Parkettierung"
-  },
-  {
-    "id": "outline-entry-ccc878269b263a15",
-    "parent": "outline-entry-7cc843b9224431d0",
-    "position": 2,
-    "label": "Wechselwinkel"
-  },
-  {
-    "id": "outline-entry-e751b746d3923337",
-    "parent": "outline-entry-7cc843b9224431d0",
-    "position": 3,
-    "label": "Winkelsummensatz für Innenwinkel in n-Ecken"
-  },
-  {
-    "id": "outline-entry-1945de37c284b833",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 2,
-    "label": "Umgang mit Brüchen"
-  },
-  {
-    "id": "outline-entry-b11bc96303959806",
-    "parent": "outline-entry-1945de37c284b833",
-    "position": 0,
-    "label": "Brüche im Alltag erkunden"
-  },
-  {
-    "id": "outline-entry-71487c76666c2689",
-    "parent": "outline-entry-b11bc96303959806",
-    "position": 0,
-    "label": "Anteile, Maßstäbe, Prozente, Verhältnisse"
-  },
-  {
-    "id": "outline-entry-b7fa12aff299b9e8",
-    "parent": "outline-entry-1945de37c284b833",
-    "position": 1,
-    "label": "Bruchdarstellungen verwenden"
-  },
-  {
-    "id": "outline-entry-71af0308e5ea73b4",
-    "parent": "outline-entry-b7fa12aff299b9e8",
-    "position": 0,
-    "label": "Bildliche, verbale, geometrische und algebraische Bruchdarstellungen"
-  },
-  {
-    "id": "outline-entry-07fab0dd660c0d97",
-    "parent": "outline-entry-b7fa12aff299b9e8",
-    "position": 1,
-    "label": "Brüche vergleichen, kürzen und erweitern"
-  },
-  {
-    "id": "outline-entry-c76a0b2b7dfb9e6a",
-    "parent": "outline-entry-1945de37c284b833",
-    "position": 2,
-    "label": "mit Brüchen rechnen"
-  },
-  {
-    "id": "outline-entry-b3545a38aac31db2",
-    "parent": "outline-entry-c76a0b2b7dfb9e6a",
-    "position": 0,
-    "label": "Grundrechenarten mit einfachen Brüchen"
-  },
-  {
-    "id": "outline-entry-72bd75246bec5d86",
-    "parent": "outline-entry-c76a0b2b7dfb9e6a",
-    "position": 1,
-    "label": "Rechenregeln zum vorteilhaften Rechnen verwenden"
-  },
-  {
-    "id": "outline-entry-c7c26863de6ac15c",
-    "parent": "outline-entry-c76a0b2b7dfb9e6a",
-    "position": 2,
-    "label": "Bruchvorstellungen in Sachzusammenhängen anwenden"
-  },
-  {
-    "id": "outline-entry-45904e53d23aa27f",
-    "parent": "outline-entry-c76a0b2b7dfb9e6a",
-    "position": 3,
-    "label": "Grundrechenarten umkehren, um einfache Gleichungen zu lösen"
-  },
-  {
-    "id": "outline-entry-3ebf3ec5e6994354",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 3,
-    "label": "Planung und Durchführung statistischer Erhebungen"
-  },
-  {
-    "id": "outline-entry-7ce067d4ad71941a",
-    "parent": "outline-entry-3ebf3ec5e6994354",
-    "position": 0,
-    "label": "eine Befragung oder eine Beobachtung planen und durchführen"
-  },
-  {
-    "id": "outline-entry-195ef76860d584c2",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 0,
-    "label": "Erkenntnisinteresse formulieren"
-  },
-  {
-    "id": "outline-entry-9953e2bb243985a2",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 1,
-    "label": "das zu ermittelnde Merkmal identifizieren"
-  },
-  {
-    "id": "outline-entry-8225a4d36e430d14",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 2,
-    "label": "die ggf. vorliegende Nichteindeutigkeit des Merkmals diskutieren"
-  },
-  {
-    "id": "outline-entry-d103bccc21e47233",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 3,
-    "label": "vorab Hypothesen aufstellen"
-  },
-  {
-    "id": "outline-entry-4a172205a99793a0",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 4,
-    "label": "die zu befragende bzw. zu beobachtende Stichprobe planen"
-  },
-  {
-    "id": "outline-entry-d7187c0ac7c4737c",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 5,
-    "label": "Strichlisten zur Aufbereitung der Daten anlegen und nutzen"
-  },
-  {
-    "id": "outline-entry-daabef0aa8707dd8",
-    "parent": "outline-entry-7ce067d4ad71941a",
-    "position": 6,
-    "label": "Hypothesen prüfen"
-  },
-  {
-    "id": "outline-entry-f991baf700e05a44",
-    "parent": "outline-entry-3ebf3ec5e6994354",
-    "position": 1,
-    "label": "ein Experiment planen und durchführen"
-  },
-  {
-    "id": "outline-entry-a32ab2f4905e3d15",
-    "parent": "outline-entry-f991baf700e05a44",
-    "position": 0,
-    "label": "Erkenntnisinteresse formulieren"
-  },
-  {
-    "id": "outline-entry-0558137f41c930f4",
-    "parent": "outline-entry-f991baf700e05a44",
-    "position": 1,
-    "label": "das zu ermittelnde Merkmal identifizieren"
-  },
-  {
-    "id": "outline-entry-7299ca2eddcfdd61",
-    "parent": "outline-entry-f991baf700e05a44",
-    "position": 2,
-    "label": "vorab Hypothesen aufstellen"
-  },
-  {
-    "id": "outline-entry-606b60fd15e94ed8",
-    "parent": "outline-entry-f991baf700e05a44",
-    "position": 3,
-    "label": "die Durchführung planen"
-  },
-  {
-    "id": "outline-entry-970950b665e5aa7a",
-    "parent": "outline-entry-f991baf700e05a44",
-    "position": 4,
-    "label": "Tabellen zur Aufbereitung der Daten anlegen und nutzen"
-  },
-  {
-    "id": "outline-entry-36a020120f134ba2",
-    "parent": "outline-entry-f991baf700e05a44",
-    "position": 5,
-    "label": "Hypothesen prüfen"
-  },
-  {
-    "id": "outline-entry-3b14f503476b04c8",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 4,
-    "label": "Umgang mit Dezimalzahlen"
-  },
-  {
-    "id": "outline-entry-bb1566171e9dfba9",
-    "parent": "outline-entry-3b14f503476b04c8",
-    "position": 0,
-    "label": "Dezimalzahlen auf der Zahlengeraden, im Stellenwertsystem und als Bruch darstellen"
-  },
-  {
-    "id": "outline-entry-a4876079b11dca5d",
-    "parent": "outline-entry-3b14f503476b04c8",
-    "position": 1,
-    "label": "mit Dezimalzahlen rechnen"
-  },
-  {
-    "id": "outline-entry-e387e6a8c2d59038",
-    "parent": "outline-entry-a4876079b11dca5d",
-    "position": 0,
-    "label": "Grundrechenarten in alltagsrelevanten Zahlenräumen anwenden und mit dem Wissen über das Rechnen mit Brüchen verknüpfen"
-  },
-  {
-    "id": "outline-entry-250bd152ff6af8da",
-    "parent": "outline-entry-a4876079b11dca5d",
-    "position": 1,
-    "label": "Grundrechenarten umkehren, um einfache Gleichungen zu lösen"
-  },
-  {
-    "id": "outline-entry-91e4d9235a8eb5a7",
-    "parent": "outline-entry-a4876079b11dca5d",
-    "position": 2,
-    "label": "Rechenregeln in Sachzusammenhängen erläutern und zum vorteilhaften Rechnen verwenden"
-  },
-  {
-    "id": "outline-entry-a0791e521ec9df79",
-    "parent": "outline-entry-a4876079b11dca5d",
-    "position": 3,
-    "label": "Zusammenhänge zwischen den Grundrechenarten auch bei Sachproblemen nutzen"
-  },
-  {
-    "id": "outline-entry-be65b064b306f324",
-    "parent": "outline-entry-3b14f503476b04c8",
-    "position": 2,
-    "label": "runden und schätzen"
-  },
-  {
-    "id": "outline-entry-3e3130e108c1e874",
-    "parent": "outline-entry-3b14f503476b04c8",
-    "position": 3,
-    "label": "Größen umrechnen"
-  },
-  {
-    "id": "outline-entry-822718ccb4a2b9c9",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 5,
-    "label": "Symmetrien"
-  },
-  {
-    "id": "outline-entry-9bace5a2911b0776",
-    "parent": "outline-entry-822718ccb4a2b9c9",
-    "position": 0,
-    "label": "Ebenensymmetrie, Achsensymmetrie, Punktsymmetrie, Drehsymmetrie beschreiben, auch im Raum"
-  },
-  {
-    "id": "outline-entry-e24ecfe4ae48e44e",
-    "parent": "outline-entry-822718ccb4a2b9c9",
-    "position": 1,
-    "label": "Verschiebungen, Spiegelungen und Drehungen in der Ebene durchführen"
-  },
-  {
-    "id": "outline-entry-e71b45033879c071",
-    "parent": "outline-entry-822718ccb4a2b9c9",
-    "position": 2,
-    "label": "Dreiecke und Vierecke nach Symmetrien lokal ordnen"
-  },
-  {
-    "id": "outline-entry-f21e74bbbb5df1e9",
-    "parent": "outline-entry-e71b45033879c071",
-    "position": 0,
-    "label": "Gleichschenkliges und gleichseitiges Dreieck"
-  },
-  {
-    "id": "outline-entry-00b8eea1643556dd",
-    "parent": "outline-entry-e71b45033879c071",
-    "position": 1,
-    "label": "Haus der Vierecke"
-  },
-  {
-    "id": "outline-entry-e9e981cf51ada0eb",
-    "parent": "outline-entry-822718ccb4a2b9c9",
-    "position": 3,
-    "label": "Kreise beschreiben und nutzen"
-  },
-  {
-    "id": "outline-entry-9488c61c90fc1bca",
-    "parent": "outline-entry-e9e981cf51ada0eb",
-    "position": 0,
-    "label": "Symmetrie des Kreises"
-  },
-  {
-    "id": "outline-entry-9ad5ec9d5b3a76d8",
-    "parent": "outline-entry-e9e981cf51ada0eb",
-    "position": 1,
-    "label": "Kreis als Ortslinie"
-  },
-  {
-    "id": "outline-entry-b6f2750e09928c27",
-    "parent": "outline-entry-e9e981cf51ada0eb",
-    "position": 2,
-    "label": "Mittelsenkrechte und Winkelhalbierende als Symmetrieachsen"
-  },
-  {
-    "id": "outline-entry-2c045f57bba34e4e",
-    "parent": "outline-entry-822718ccb4a2b9c9",
-    "position": 4,
-    "label": "Muster beschreiben und erzeugen"
-  },
-  {
-    "id": "outline-entry-af94d7d6de9813f9",
-    "parent": "outline-entry-822718ccb4a2b9c9",
-    "position": 5,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-bb7f6517ea7a442a",
-    "parent": "outline-entry-af94d7d6de9813f9",
-    "position": 0,
-    "label": "Kugeln und Mittelebenen als Ortsflächen"
-  },
-  {
-    "id": "outline-entry-ed72a258d6b41a49",
-    "parent": "outline-entry-af94d7d6de9813f9",
-    "position": 1,
-    "label": "Parkettierung"
-  },
-  {
-    "id": "outline-entry-f88f12971ba8aea5",
-    "parent": "outline-entry-15183613fb7dbee8",
-    "position": 6,
-    "label": "Maßzahlen statistischer Erhebungen"
-  },
-  {
-    "id": "outline-entry-9e435e51e806884d",
-    "parent": "outline-entry-f88f12971ba8aea5",
-    "position": 0,
-    "label": "Häufigkeitsverteilungen grafisch darstellen"
-  },
-  {
-    "id": "outline-entry-22afbe4ca3452068",
-    "parent": "outline-entry-9e435e51e806884d",
-    "position": 0,
-    "label": "Säulendiagramme erstellen; Einfluss der Klassenbreite beschreiben"
-  },
-  {
-    "id": "outline-entry-bfc17ef3ccc56cec",
-    "parent": "outline-entry-9e435e51e806884d",
-    "position": 1,
-    "label": "Informationsreduktion beim Übergang von Rohdaten zum Säulendiagramm begründen"
-  },
-  {
-    "id": "outline-entry-9e5b7aa6422a90f8",
-    "parent": "outline-entry-9e435e51e806884d",
-    "position": 2,
-    "label": "aus Säulendiagrammen Informationen entnehmen"
-  },
-  {
-    "id": "outline-entry-b025acc7591de23f",
-    "parent": "outline-entry-9e435e51e806884d",
-    "position": 3,
-    "label": "Säulendiagramme kritisch bewerten"
-  },
-  {
-    "id": "outline-entry-572e9d050803afa6",
-    "parent": "outline-entry-9e435e51e806884d",
-    "position": 4,
-    "label": "Kreisdiagramme lesen"
-  },
-  {
-    "id": "outline-entry-ea312cde04ed9d7c",
-    "parent": "outline-entry-f88f12971ba8aea5",
-    "position": 1,
-    "label": "zwei Häufigkeitsverteilungen vergleichen"
-  },
-  {
-    "id": "outline-entry-5b3af6f2882e04b4",
-    "parent": "outline-entry-ea312cde04ed9d7c",
-    "position": 0,
-    "label": "relative Häufigkeit"
-  },
-  {
-    "id": "outline-entry-277762020532668a",
-    "parent": "outline-entry-ea312cde04ed9d7c",
-    "position": 1,
-    "label": "die Lageparameter arithmetisches Mittel und Modalwert interpretieren und gegeneinander abgrenzen, insbesondere bei selbst erhobenen Daten"
-  },
-  {
-    "id": "outline-entry-87f15cb1f2bf6512",
-    "parent": "outline-entry-ea312cde04ed9d7c",
-    "position": 2,
-    "label": "Lageparameter bestimmten Fragestellungen zuordnen"
-  },
-  {
-    "id": "outline-entry-ea829e22fbfd6e56",
-    "parent": "outline-entry-ea312cde04ed9d7c",
-    "position": 3,
-    "label": "Spannweite als Streumaß"
-  },
-  {
-    "id": "outline-entry-60c85fd379d5bab3",
-    "parent": "outline-entry-ea312cde04ed9d7c",
-    "position": 4,
-    "label": "Informationsreduktion beim Übergang vom Säulendiagramm zu den Lageparametern und Streumaßen"
-  },
-  {
-    "id": "outline-entry-e3cd8512928beb10",
-    "parent": "outline-entry-ea312cde04ed9d7c",
-    "position": 5,
-    "label": "Umkehrung der Fragestellung: fiktive Rohdaten mit vorgegebenen Lageparametern und Streumaßen erstellen"
-  },
-  {
-    "id": "outline-entry-d3b743f47a5acd56",
-    "parent": null,
-    "position": 1,
-    "label": "Doppelschuljahrgang 7/8"
-  },
-  {
-    "id": "outline-entry-aa0914746e91f922",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 0,
-    "label": "Umgang mit negativen Zahlen"
-  },
-  {
-    "id": "outline-entry-c64d76e8b6ab1202",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 0,
-    "label": "positive und negative Zahlen an der Zahlengeraden veranschaulichen"
-  },
-  {
-    "id": "outline-entry-20335d73dcdb2a8e",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 1,
-    "label": "positive und negative Zahlen addieren und subtrahieren"
-  },
-  {
-    "id": "outline-entry-2d6958dc1d6b6ab9",
-    "parent": "outline-entry-20335d73dcdb2a8e",
-    "position": 0,
-    "label": "realitätsnahe Einführung, etwa am Temperaturmodell"
-  },
-  {
-    "id": "outline-entry-8017afb40e4ddc18",
-    "parent": "outline-entry-20335d73dcdb2a8e",
-    "position": 1,
-    "label": "Muster in Rechenreihen beschreiben und fortführen"
-  },
-  {
-    "id": "outline-entry-018b9dd385718cf9",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 2,
-    "label": "positive Zahlen mit negativen Zahlen multiplizieren und umgekehrt"
-  },
-  {
-    "id": "outline-entry-6df88fe50a4b93f4",
-    "parent": "outline-entry-018b9dd385718cf9",
-    "position": 0,
-    "label": "realitätsnahe Einführung, etwa am Schuldenmodell"
-  },
-  {
-    "id": "outline-entry-aea61c68a014acb4",
-    "parent": "outline-entry-018b9dd385718cf9",
-    "position": 1,
-    "label": "Muster in Rechenreihen beschreiben und fortführen"
-  },
-  {
-    "id": "outline-entry-d91c6875bb2c6705",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 3,
-    "label": "negative Zahlen mit negativen Zahlen multiplizieren"
-  },
-  {
-    "id": "outline-entry-2bcf8e936df1eb04",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 4,
-    "label": "Vorzeichenregeln bei der Division"
-  },
-  {
-    "id": "outline-entry-acbfed6afa16730b",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 5,
-    "label": "Klammerschreibweise; Umgang mit Vor- und Rechenzeichen"
-  },
-  {
-    "id": "outline-entry-b0850743f8191736",
-    "parent": "outline-entry-aa0914746e91f922",
-    "position": 6,
-    "label": "Rechenregeln zum vorteilhaften Rechnen verwenden"
-  },
-  {
-    "id": "outline-entry-87532a0dd4620144",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 1,
-    "label": "Wahrscheinlichkeit"
-  },
-  {
-    "id": "outline-entry-d5841da198b3b5c8",
-    "parent": "outline-entry-87532a0dd4620144",
-    "position": 0,
-    "label": "Versuchsreihen mit teilsymmetrischen Objekten durchführen"
-  },
-  {
-    "id": "outline-entry-b700ac0e8bc86357",
-    "parent": "outline-entry-d5841da198b3b5c8",
-    "position": 0,
-    "label": "Vermutungen über Häufigkeiten aufstellen"
-  },
-  {
-    "id": "outline-entry-7ff5c995d4443f00",
-    "parent": "outline-entry-d5841da198b3b5c8",
-    "position": 1,
-    "label": "Wahrscheinlichkeit gegen relative Häufigkeit abgrenzen"
-  },
-  {
-    "id": "outline-entry-35af057a1882918c",
-    "parent": "outline-entry-d5841da198b3b5c8",
-    "position": 2,
-    "label": "Gesetz der großen Zahlen qualitativ erfahren"
-  },
-  {
-    "id": "outline-entry-1efdb0222762bd64",
-    "parent": "outline-entry-d5841da198b3b5c8",
-    "position": 3,
-    "label": "Wahrscheinlichkeit als Prognose"
-  },
-  {
-    "id": "outline-entry-c669d8cf16b2b72c",
-    "parent": "outline-entry-87532a0dd4620144",
-    "position": 1,
-    "label": "eine Versuchsreihe mit unsymmetrischen Objekten durchführen"
-  },
-  {
-    "id": "outline-entry-abbd53fe633cc163",
-    "parent": "outline-entry-c669d8cf16b2b72c",
-    "position": 0,
-    "label": "Gesetz der großen Zahlen qualitativ erfahren"
-  },
-  {
-    "id": "outline-entry-04fb9cc5a7972878",
-    "parent": "outline-entry-c669d8cf16b2b72c",
-    "position": 1,
-    "label": "Wahrscheinlichkeit als Prognose"
-  },
-  {
-    "id": "outline-entry-1dd9e2e639a3cc0e",
-    "parent": "outline-entry-87532a0dd4620144",
-    "position": 2,
-    "label": "eine Versuchsreihe mit vollsymmetrischen Objekten durchführen"
-  },
-  {
-    "id": "outline-entry-564ef288ebb50c0c",
-    "parent": "outline-entry-1dd9e2e639a3cc0e",
-    "position": 0,
-    "label": "Laplace-Wahrscheinlichkeit"
-  },
-  {
-    "id": "outline-entry-94e5d7b6b6f5212d",
-    "parent": "outline-entry-1dd9e2e639a3cc0e",
-    "position": 1,
-    "label": "Wahrscheinlichkeit gegen relative Häufigkeit abgrenzen"
-  },
-  {
-    "id": "outline-entry-4943c0015287a8ac",
-    "parent": "outline-entry-1dd9e2e639a3cc0e",
-    "position": 2,
-    "label": "Gesetz der großen Zahlen qualitativ erfahren"
-  },
-  {
-    "id": "outline-entry-9698620a86f2a6fe",
-    "parent": "outline-entry-87532a0dd4620144",
-    "position": 3,
-    "label": "Additions- und Komplementärregel begründen und anwenden"
-  },
-  {
-    "id": "outline-entry-b7ed75980f708ae0",
-    "parent": "outline-entry-87532a0dd4620144",
-    "position": 4,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-b4354f7a3dd9062b",
-    "parent": "outline-entry-b7ed75980f708ae0",
-    "position": 0,
-    "label": "Erwartungswert eines Gewinns"
-  },
-  {
-    "id": "outline-entry-3e452292187870e6",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 2,
-    "label": "Proportionale und antiproportionale Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-4624efee4431e67e",
-    "parent": "outline-entry-3e452292187870e6",
-    "position": 0,
-    "label": "Zuordnungen erfassen"
-  },
-  {
-    "id": "outline-entry-2d09159d8d873229",
-    "parent": "outline-entry-4624efee4431e67e",
-    "position": 0,
-    "label": "Beschreibung durch Worte, Tabellen und Graphen"
-  },
-  {
-    "id": "outline-entry-747672f44ab430e8",
-    "parent": "outline-entry-4624efee4431e67e",
-    "position": 1,
-    "label": "zwischen Darstellungsformen wechseln"
-  },
-  {
-    "id": "outline-entry-d1464972805fb18c",
-    "parent": "outline-entry-3e452292187870e6",
-    "position": 1,
-    "label": "proportionale Zusammenhänge erfassen"
-  },
-  {
-    "id": "outline-entry-ea8b1f4bc2f8b595",
-    "parent": "outline-entry-d1464972805fb18c",
-    "position": 0,
-    "label": "grafisches und tabellarisches Identifizieren"
-  },
-  {
-    "id": "outline-entry-c94e18514a80ab27",
-    "parent": "outline-entry-d1464972805fb18c",
-    "position": 1,
-    "label": "Abgrenzung zu anderen „Je-mehr-desto-mehr“-Zusammenhängen"
-  },
-  {
-    "id": "outline-entry-4f12273cd1d057c9",
-    "parent": "outline-entry-d1464972805fb18c",
-    "position": 2,
-    "label": "Dreisatz zur Berechnung"
-  },
-  {
-    "id": "outline-entry-c6ae24411bfae65f",
-    "parent": "outline-entry-d1464972805fb18c",
-    "position": 3,
-    "label": "Quotient als „Betrag pro Einheit“"
-  },
-  {
-    "id": "outline-entry-14cb090f1d4fd99b",
-    "parent": "outline-entry-d1464972805fb18c",
-    "position": 4,
-    "label": "Zuordnungsvorschrift"
-  },
-  {
-    "id": "outline-entry-f45263f43450dba1",
-    "parent": "outline-entry-3e452292187870e6",
-    "position": 2,
-    "label": "antiproportionale Zusammenhänge erfassen"
-  },
-  {
-    "id": "outline-entry-4dbbd43a3dc40045",
-    "parent": "outline-entry-f45263f43450dba1",
-    "position": 0,
-    "label": "grafisches und tabellarisches Identifizieren"
-  },
-  {
-    "id": "outline-entry-f878f497b6d523c5",
-    "parent": "outline-entry-f45263f43450dba1",
-    "position": 1,
-    "label": "Abgrenzung zu anderen „Je-mehr-desto-weniger“-Zusammenhängen"
-  },
-  {
-    "id": "outline-entry-6fc590878a10ed70",
-    "parent": "outline-entry-f45263f43450dba1",
-    "position": 2,
-    "label": "Dreisatz zur Berechnung"
-  },
-  {
-    "id": "outline-entry-1b973b5b0e702084",
-    "parent": "outline-entry-f45263f43450dba1",
-    "position": 3,
-    "label": "Produkt als „Gesamtgröße“"
-  },
-  {
-    "id": "outline-entry-9a6b4aa79d399f91",
-    "parent": "outline-entry-f45263f43450dba1",
-    "position": 4,
-    "label": "Zuordnungsvorschrift"
-  },
-  {
-    "id": "outline-entry-a7242c75b3cd42f7",
-    "parent": "outline-entry-3e452292187870e6",
-    "position": 3,
-    "label": "Prozent- und Zinsrechnung mithilfe des Dreisatzes"
-  },
-  {
-    "id": "outline-entry-d921e5475e3fd840",
-    "parent": "outline-entry-3e452292187870e6",
-    "position": 4,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-a8a3c4496b348afb",
-    "parent": "outline-entry-d921e5475e3fd840",
-    "position": 0,
-    "label": "Zinseszinsen"
-  },
-  {
-    "id": "outline-entry-3a0912b80badc9c4",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 3,
-    "label": "Längen, Flächen- und Rauminhalte und deren Terme"
-  },
-  {
-    "id": "outline-entry-4001c728f69cf6db",
-    "parent": "outline-entry-3a0912b80badc9c4",
-    "position": 0,
-    "label": "Umfang und Flächeninhalt von Dreieck, Parallelogramm, Trapez"
-  },
-  {
-    "id": "outline-entry-cebe250407c67303",
-    "parent": "outline-entry-4001c728f69cf6db",
-    "position": 0,
-    "label": "vergleichen, schätzen, berechnen"
-  },
-  {
-    "id": "outline-entry-4bcf974824f8b58e",
-    "parent": "outline-entry-4001c728f69cf6db",
-    "position": 1,
-    "label": "Formeln begründen, anwenden und interpretieren"
-  },
-  {
-    "id": "outline-entry-f299e9d704ed4380",
-    "parent": "outline-entry-3a0912b80badc9c4",
-    "position": 1,
-    "label": "Oberflächen- und Rauminhalt des Prismas"
-  },
-  {
-    "id": "outline-entry-31902f28db38864f",
-    "parent": "outline-entry-f299e9d704ed4380",
-    "position": 0,
-    "label": "vergleichen, schätzen, berechnen"
-  },
-  {
-    "id": "outline-entry-78f70f7b563704aa",
-    "parent": "outline-entry-f299e9d704ed4380",
-    "position": 1,
-    "label": "Formeln begründen, anwenden und interpretieren"
-  },
-  {
-    "id": "outline-entry-4fc402ac80df0d2f",
-    "parent": "outline-entry-3a0912b80badc9c4",
-    "position": 2,
-    "label": "mit Schrägbildern und Netzen umgehen"
-  },
-  {
-    "id": "outline-entry-03b74b6f22d984ca",
-    "parent": "outline-entry-4fc402ac80df0d2f",
-    "position": 0,
-    "label": "vergleichen und interpretieren"
-  },
-  {
-    "id": "outline-entry-48596fe23e6e6873",
-    "parent": "outline-entry-4fc402ac80df0d2f",
-    "position": 1,
-    "label": "zwischen verschiedenen Darstellungen wechseln"
-  },
-  {
-    "id": "outline-entry-3ffca00ef637b056",
-    "parent": "outline-entry-3a0912b80badc9c4",
-    "position": 3,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-b9e28038a5ae9509",
-    "parent": "outline-entry-3ffca00ef637b056",
-    "position": 0,
-    "label": "Raute"
-  },
-  {
-    "id": "outline-entry-f861e6c8bb691971",
-    "parent": "outline-entry-3ffca00ef637b056",
-    "position": 1,
-    "label": "Drachenviereck"
-  },
-  {
-    "id": "outline-entry-fc0e4d573e685ec8",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 4,
-    "label": "Elementare Termumformungen"
-  },
-  {
-    "id": "outline-entry-d00691159a528f8c",
-    "parent": "outline-entry-fc0e4d573e685ec8",
-    "position": 0,
-    "label": "einfache Termumformungen durchführen"
-  },
-  {
-    "id": "outline-entry-f81ba13296cd86c5",
-    "parent": "outline-entry-d00691159a528f8c",
-    "position": 0,
-    "label": "gleichartige Terme zusammenfassen"
-  },
-  {
-    "id": "outline-entry-c119969f6934027a",
-    "parent": "outline-entry-d00691159a528f8c",
-    "position": 1,
-    "label": "ausmultiplizieren"
-  },
-  {
-    "id": "outline-entry-42ef10445d879c12",
-    "parent": "outline-entry-d00691159a528f8c",
-    "position": 2,
-    "label": "ausklammern"
-  },
-  {
-    "id": "outline-entry-59bef2307b116097",
-    "parent": "outline-entry-fc0e4d573e685ec8",
-    "position": 1,
-    "label": "Summen multiplizieren"
-  },
-  {
-    "id": "outline-entry-52b4a6d426ccee29",
-    "parent": "outline-entry-59bef2307b116097",
-    "position": 0,
-    "label": "unterschiedliche Summen ausmultiplizieren"
-  },
-  {
-    "id": "outline-entry-ca94bddf0d5fbff8",
-    "parent": "outline-entry-59bef2307b116097",
-    "position": 1,
-    "label": "Binomische Formeln als Spezialfall anwenden"
-  },
-  {
-    "id": "outline-entry-3119e425acb8de43",
-    "parent": "outline-entry-fc0e4d573e685ec8",
-    "position": 2,
-    "label": "einfache lineare Gleichungen lösen"
-  },
-  {
-    "id": "outline-entry-c5480b7d3afaed82",
-    "parent": "outline-entry-fc0e4d573e685ec8",
-    "position": 3,
-    "label": "einfache Verhältnisgleichungen lösen"
-  },
-  {
-    "id": "outline-entry-6c599453a1eb565c",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 5,
-    "label": "Entdeckungen an Dreiecken – Konstruktionen und besondere Linien"
-  },
-  {
-    "id": "outline-entry-f21d05c163a99b6b",
-    "parent": "outline-entry-6c599453a1eb565c",
-    "position": 0,
-    "label": "Dreiecke konstruieren"
-  },
-  {
-    "id": "outline-entry-84e97f1ca25d7ee4",
-    "parent": "outline-entry-f21d05c163a99b6b",
-    "position": 0,
-    "label": "vier Grundkonstruktionen"
-  },
-  {
-    "id": "outline-entry-cf857863befabced",
-    "parent": "outline-entry-f21d05c163a99b6b",
-    "position": 1,
-    "label": "Kongruenz"
-  },
-  {
-    "id": "outline-entry-2453e9c44c1d14b8",
-    "parent": "outline-entry-6c599453a1eb565c",
-    "position": 1,
-    "label": "Satz des Thales begründen und anwenden"
-  },
-  {
-    "id": "outline-entry-8ec5a92f38ec0bbc",
-    "parent": "outline-entry-6c599453a1eb565c",
-    "position": 2,
-    "label": "Transversalen erkunden"
-  },
-  {
-    "id": "outline-entry-18451ddc5567e066",
-    "parent": "outline-entry-8ec5a92f38ec0bbc",
-    "position": 0,
-    "label": "Mittelsenkrechten, Winkelhalbierenden, Seitenhalbierenden, Höhen identifizieren und konstruieren"
-  },
-  {
-    "id": "outline-entry-ccfcb74c350da4ef",
-    "parent": "outline-entry-8ec5a92f38ec0bbc",
-    "position": 1,
-    "label": "Parallelen, Mittelsenkrechten und Winkelhalbierenden als Ortslinien identifizieren"
-  },
-  {
-    "id": "outline-entry-59e747ddecd54b71",
-    "parent": "outline-entry-8ec5a92f38ec0bbc",
-    "position": 2,
-    "label": "Schnittpunkte von Mittelsenkrechten und Winkelhalbierenden begründen"
-  },
-  {
-    "id": "outline-entry-57f2c981fdb9db62",
-    "parent": "outline-entry-8ec5a92f38ec0bbc",
-    "position": 3,
-    "label": "ausgewählte komplexere Dreieckskonstruktionen durchführen"
-  },
-  {
-    "id": "outline-entry-ea5ea675df30dbf9",
-    "parent": "outline-entry-6c599453a1eb565c",
-    "position": 3,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-2ac256ca23142276",
-    "parent": "outline-entry-ea5ea675df30dbf9",
-    "position": 0,
-    "label": "Umkreis"
-  },
-  {
-    "id": "outline-entry-3eb14403db2d5aae",
-    "parent": "outline-entry-ea5ea675df30dbf9",
-    "position": 1,
-    "label": "Inkreis"
-  },
-  {
-    "id": "outline-entry-b48822f764468719",
-    "parent": "outline-entry-ea5ea675df30dbf9",
-    "position": 2,
-    "label": "Begründungen mit Kongruenzsätzen"
-  },
-  {
-    "id": "outline-entry-df8f523c9a9f73d8",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 6,
-    "label": "Ein- und mehrstufige Zufallsversuche"
-  },
-  {
-    "id": "outline-entry-84c650fbd366559e",
-    "parent": "outline-entry-df8f523c9a9f73d8",
-    "position": 0,
-    "label": "einstufige Zufallsexperimente mit bekannten Pfad-Wahrscheinlichkeiten prognostizieren, durchführen und simulieren"
-  },
-  {
-    "id": "outline-entry-2198c6f94f7c1579",
-    "parent": "outline-entry-84c650fbd366559e",
-    "position": 0,
-    "label": "Prognose absoluter Häufigkeiten"
-  },
-  {
-    "id": "outline-entry-22c216364130c836",
-    "parent": "outline-entry-84c650fbd366559e",
-    "position": 1,
-    "label": "die Prognose mit dem Ausgang eines mehrfach durchgeführten Zufallsexperiments vergleichen"
-  },
-  {
-    "id": "outline-entry-bf93498492ada84c",
-    "parent": "outline-entry-84c650fbd366559e",
-    "position": 2,
-    "label": "qualitative Beurteilung der Prognose in Abhängigkeit von der Anzahl der Versuchsdurchführungen; Zusammenhang zum Gesetz der großen Zahlen"
-  },
-  {
-    "id": "outline-entry-7572f1230643de26",
-    "parent": "outline-entry-df8f523c9a9f73d8",
-    "position": 1,
-    "label": "zwei- und mehrstufige Zufallsexperimente mit bekannten Pfad-Wahrscheinlichkeiten prognostizieren, durchführen und simulieren"
-  },
-  {
-    "id": "outline-entry-cedd09a6b9a682bc",
-    "parent": "outline-entry-7572f1230643de26",
-    "position": 0,
-    "label": "Darstellung im Baumdiagramm"
-  },
-  {
-    "id": "outline-entry-00242d7f8edd66c9",
-    "parent": "outline-entry-7572f1230643de26",
-    "position": 1,
-    "label": "Prognose absoluter Häufigkeiten"
-  },
-  {
-    "id": "outline-entry-5484b7350062563a",
-    "parent": "outline-entry-7572f1230643de26",
-    "position": 2,
-    "label": "die Prognose mit dem Ausgang eines mehrfach durchgeführten Zufallsexperiments vergleichen"
-  },
-  {
-    "id": "outline-entry-2b09ed3212085556",
-    "parent": "outline-entry-7572f1230643de26",
-    "position": 3,
-    "label": "Variabilität der erzielten absoluten Häufigkeiten"
-  },
-  {
-    "id": "outline-entry-792530d8458fd2f5",
-    "parent": "outline-entry-7572f1230643de26",
-    "position": 4,
-    "label": "die Pfadregeln mithilfe von absoluten Häufigkeiten begründen"
-  },
-  {
-    "id": "outline-entry-4ad848ae303510d1",
-    "parent": "outline-entry-7572f1230643de26",
-    "position": 5,
-    "label": "die Pfadregeln anwenden"
-  },
-  {
-    "id": "outline-entry-e79986b0619e4ee5",
-    "parent": "outline-entry-df8f523c9a9f73d8",
-    "position": 2,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-7ad84f2276b19af0",
-    "parent": "outline-entry-e79986b0619e4ee5",
-    "position": 0,
-    "label": "Summenverteilung beim zweimaligen Würfeln"
-  },
-  {
-    "id": "outline-entry-7f66da8dcdc9f433",
-    "parent": "outline-entry-e79986b0619e4ee5",
-    "position": 1,
-    "label": "Erwartungswerte"
-  },
-  {
-    "id": "outline-entry-22b307ebb7dfe50c",
-    "parent": "outline-entry-d3b743f47a5acd56",
-    "position": 7,
-    "label": "Lineare Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-cd674f1384cf5001",
-    "parent": "outline-entry-22b307ebb7dfe50c",
-    "position": 0,
-    "label": "lineare Zusammenhänge identifizieren und darstellen"
-  },
-  {
-    "id": "outline-entry-dbc3b3a6a44c984e",
-    "parent": "outline-entry-cd674f1384cf5001",
-    "position": 0,
-    "label": "Sachtext, Diagramm, Tabelle, Koordinatensystem, Gleichung"
-  },
-  {
-    "id": "outline-entry-3162ce196c645c65",
-    "parent": "outline-entry-cd674f1384cf5001",
-    "position": 1,
-    "label": "Wechsel und Beziehungen der Darstellungsformen"
-  },
-  {
-    "id": "outline-entry-0cec2ac0bcb58880",
-    "parent": "outline-entry-cd674f1384cf5001",
-    "position": 2,
-    "label": "hilfsmittelfreies Zeichnen von Geraden"
-  },
-  {
-    "id": "outline-entry-20dfe4d2df26522e",
-    "parent": "outline-entry-cd674f1384cf5001",
-    "position": 3,
-    "label": "Abgrenzung gegen nicht-lineare Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-0c51540afaf7c8f5",
-    "parent": "outline-entry-22b307ebb7dfe50c",
-    "position": 1,
-    "label": "lineare Funktionen und lineare Gleichungen analysieren und vergleichen"
-  },
-  {
-    "id": "outline-entry-8f7077894be5b5da",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 0,
-    "label": "Bezug Funktionsterm, Funktionsgleichung und Funktionsgraph"
-  },
-  {
-    "id": "outline-entry-d6e3c68e287ba05a",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 1,
-    "label": "Steigungsdreieck, y-Achsenabschnitt und Nullstelle"
-  },
-  {
-    "id": "outline-entry-f910d64607c7064f",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 2,
-    "label": "Steigung als konstante Änderungsrate"
-  },
-  {
-    "id": "outline-entry-fb12f2ace427db59",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 3,
-    "label": "Parametervariationen in Funktionsgleichung und Funktionsgraph"
-  },
-  {
-    "id": "outline-entry-4cff545585fd6c76",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 4,
-    "label": "Modellierung von Sachproblemen"
-  },
-  {
-    "id": "outline-entry-d4074796afadd6fe",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 5,
-    "label": "Geradengleichungen aus zwei Punkten bestimmen, in einfachen Fällen hilfsmittelfrei"
-  },
-  {
-    "id": "outline-entry-c955947bde7205a8",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 6,
-    "label": "Ausgleichsgeraden zeichnerisch finden"
-  },
-  {
-    "id": "outline-entry-d2824b22fbe043f9",
-    "parent": "outline-entry-0c51540afaf7c8f5",
-    "position": 7,
-    "label": "Ausgleichsgeraden mithilfe des Regressionsmoduls oder Parametervariation bestimmen"
-  },
-  {
-    "id": "outline-entry-cbf6503eaafa25a4",
-    "parent": "outline-entry-22b307ebb7dfe50c",
-    "position": 2,
-    "label": "lineare Gleichungen lösen"
-  },
-  {
-    "id": "outline-entry-cdbb59c396baac14",
-    "parent": "outline-entry-cbf6503eaafa25a4",
-    "position": 0,
-    "label": "Lösen durch Probieren und Rückwärtsarbeiten"
-  },
-  {
-    "id": "outline-entry-c7978f271138d664",
-    "parent": "outline-entry-cbf6503eaafa25a4",
-    "position": 1,
-    "label": "Lösen einfacher linearer Gleichungen hilfsmittelfrei"
-  },
-  {
-    "id": "outline-entry-90bd617ed916c261",
-    "parent": "outline-entry-cbf6503eaafa25a4",
-    "position": 2,
-    "label": "Lösen linearer Gleichungen mit digitalen Mathematikwerkzeugen"
-  },
-  {
-    "id": "outline-entry-f86f3fa932e70c10",
-    "parent": "outline-entry-22b307ebb7dfe50c",
-    "position": 3,
-    "label": "lineare Gleichungssysteme mit zwei Variablen aufstellen und lösen"
-  },
-  {
-    "id": "outline-entry-be0f4976f2330796",
-    "parent": "outline-entry-f86f3fa932e70c10",
-    "position": 0,
-    "label": "Sachprobleme modellieren"
-  },
-  {
-    "id": "outline-entry-56a241b73f903c86",
-    "parent": "outline-entry-f86f3fa932e70c10",
-    "position": 1,
-    "label": "Bezug LGS und Graph, auch im Hinblick auf die Lösbarkeit"
-  },
-  {
-    "id": "outline-entry-c9710dcdb9e59f33",
-    "parent": "outline-entry-f86f3fa932e70c10",
-    "position": 2,
-    "label": "Lösen einfacher LGS grafisch und mit Einsetzungs- und Gleichsetzungsverfahren"
-  },
-  {
-    "id": "outline-entry-29e60c1d733d109e",
-    "parent": "outline-entry-f86f3fa932e70c10",
-    "position": 3,
-    "label": "Lösen komplexer LGS mit digitalen Mathematikwerkzeugen"
-  },
-  {
-    "id": "outline-entry-c533592d71f7143f",
-    "parent": null,
-    "position": 2,
-    "label": "Doppelschuljahrgang 9/10"
-  },
-  {
-    "id": "outline-entry-7054ee19f20f3b90",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 0,
-    "label": "Baumdiagramme und Vierfeldertafeln"
-  },
-  {
-    "id": "outline-entry-85acd8d5fea658fe",
-    "parent": "outline-entry-7054ee19f20f3b90",
-    "position": 0,
-    "label": "Daten mit zwei unterschiedlichen Merkmalen darstellen und analysieren"
-  },
-  {
-    "id": "outline-entry-008fe1d16b0d1f9d",
-    "parent": "outline-entry-85acd8d5fea658fe",
-    "position": 0,
-    "label": "Einträge in Baumdiagramm und Vierfeldertafel vervollständigen"
-  },
-  {
-    "id": "outline-entry-fd17ba9948ef28d6",
-    "parent": "outline-entry-85acd8d5fea658fe",
-    "position": 1,
-    "label": "zwischen diesen Darstellungen wechseln"
-  },
-  {
-    "id": "outline-entry-a40251493de83c46",
-    "parent": "outline-entry-7054ee19f20f3b90",
-    "position": 1,
-    "label": "zweistufige Zufallsexperimente darstellen und analysieren"
-  },
-  {
-    "id": "outline-entry-054fc8143340aa9e",
-    "parent": "outline-entry-a40251493de83c46",
-    "position": 0,
-    "label": "Einträge in Baumdiagramm und Vierfeldertafel vervollständigen"
-  },
-  {
-    "id": "outline-entry-c473767d3d35ccc4",
-    "parent": "outline-entry-a40251493de83c46",
-    "position": 1,
-    "label": "zwischen diesen Darstellungen wechseln"
-  },
-  {
-    "id": "outline-entry-e43f4a2b2aad4653",
-    "parent": "outline-entry-7054ee19f20f3b90",
-    "position": 2,
-    "label": "unbekannte Wahrscheinlichkeiten ermitteln und interpretieren"
-  },
-  {
-    "id": "outline-entry-b15d60fb56a767fa",
-    "parent": "outline-entry-7054ee19f20f3b90",
-    "position": 3,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-cc8887da931eb7c9",
-    "parent": "outline-entry-b15d60fb56a767fa",
-    "position": 0,
-    "label": "Einheitsquadrat zur Visualisierung"
-  },
-  {
-    "id": "outline-entry-09c582392975c76f",
-    "parent": "outline-entry-b15d60fb56a767fa",
-    "position": 1,
-    "label": "iteratives Lernen aus Erfahrung"
-  },
-  {
-    "id": "outline-entry-6c338191e3447cd4",
-    "parent": "outline-entry-b15d60fb56a767fa",
-    "position": 2,
-    "label": "ausgewählte funktionale Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-2f3412161dbe7102",
-    "parent": "outline-entry-b15d60fb56a767fa",
-    "position": 3,
-    "label": "Veranschaulichung der Variabilität durch Simulationen"
-  },
-  {
-    "id": "outline-entry-c816d646d4d93765",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 1,
-    "label": "Entdeckungen an rechtwinkligen Dreiecken und Ähnlichkeit"
-  },
-  {
-    "id": "outline-entry-392be2fa9816cc64",
-    "parent": "outline-entry-c816d646d4d93765",
-    "position": 0,
-    "label": "Ähnlichkeit beschreiben und nutzen"
-  },
-  {
-    "id": "outline-entry-4f767184db019493",
-    "parent": "outline-entry-392be2fa9816cc64",
-    "position": 0,
-    "label": "zueinander ähnliche Dreiecke identifizieren"
-  },
-  {
-    "id": "outline-entry-84b7782a7dc2f047",
-    "parent": "outline-entry-392be2fa9816cc64",
-    "position": 1,
-    "label": "Ähnlichkeitssätze für Dreiecke"
-  },
-  {
-    "id": "outline-entry-264651a8c95e33da",
-    "parent": "outline-entry-392be2fa9816cc64",
-    "position": 2,
-    "label": "Streckenlängen berechnen"
-  },
-  {
-    "id": "outline-entry-25cda79ee12c17b2",
-    "parent": "outline-entry-c816d646d4d93765",
-    "position": 1,
-    "label": "Satzgruppe des Pythagoras begründen und anwenden"
-  },
-  {
-    "id": "outline-entry-9e89c99a7a9cacce",
-    "parent": "outline-entry-c816d646d4d93765",
-    "position": 2,
-    "label": "mit Wurzeln umgehen"
-  },
-  {
-    "id": "outline-entry-fd105ac1d4b7ceb8",
-    "parent": "outline-entry-9e89c99a7a9cacce",
-    "position": 0,
-    "label": "Wurzelziehen als Umkehroperation"
-  },
-  {
-    "id": "outline-entry-0bf8dcd62db2d26a",
-    "parent": "outline-entry-9e89c99a7a9cacce",
-    "position": 1,
-    "label": "Rechengesetze exemplarisch begründen"
-  },
-  {
-    "id": "outline-entry-bda9293fb0b63363",
-    "parent": "outline-entry-9e89c99a7a9cacce",
-    "position": 2,
-    "label": "Anwendung zur Streckenberechnung"
-  },
-  {
-    "id": "outline-entry-2ebffb761e37602a",
-    "parent": "outline-entry-c816d646d4d93765",
-    "position": 3,
-    "label": "trigonometrische Beziehungen identifizieren und nutzen"
-  },
-  {
-    "id": "outline-entry-52caa979fd8f1564",
-    "parent": "outline-entry-2ebffb761e37602a",
-    "position": 0,
-    "label": "Berechnungen in rechtwinkligen Dreiecken mit Sinus, Kosinus, Tangens"
-  },
-  {
-    "id": "outline-entry-ced2a37cdfe60080",
-    "parent": "outline-entry-2ebffb761e37602a",
-    "position": 1,
-    "label": "Tangens als Steigungsmaß"
-  },
-  {
-    "id": "outline-entry-86c9ba9434495733",
-    "parent": "outline-entry-c816d646d4d93765",
-    "position": 4,
-    "label": "Berechnungen an allgemeinen Dreiecken"
-  },
-  {
-    "id": "outline-entry-009785067c866a22",
-    "parent": "outline-entry-86c9ba9434495733",
-    "position": 0,
-    "label": "Sinussatz, Kosinussatz"
-  },
-  {
-    "id": "outline-entry-7cd5b2f3c88135ff",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 2,
-    "label": "Quadratische Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-024b4307d304ce44",
-    "parent": "outline-entry-7cd5b2f3c88135ff",
-    "position": 0,
-    "label": "quadratische Funktionen untersuchen – Parametervariation"
-  },
-  {
-    "id": "outline-entry-a8c8d9b066f6a5c0",
-    "parent": "outline-entry-024b4307d304ce44",
-    "position": 0,
-    "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · x² + b · x + c"
-  },
-  {
-    "id": "outline-entry-5497f15a1785bf60",
-    "parent": "outline-entry-024b4307d304ce44",
-    "position": 1,
-    "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · (x − m) · (x − n)"
-  },
-  {
-    "id": "outline-entry-655992ba66dcb65a",
-    "parent": "outline-entry-024b4307d304ce44",
-    "position": 2,
-    "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · (x − d)² + e"
-  },
-  {
-    "id": "outline-entry-fc49f52feba64b34",
-    "parent": "outline-entry-024b4307d304ce44",
-    "position": 3,
-    "label": "Wechsel zwischen den Formen"
-  },
-  {
-    "id": "outline-entry-c14df9c3e75440ad",
-    "parent": "outline-entry-024b4307d304ce44",
-    "position": 4,
-    "label": "hilfsmittelfreies Skizzieren von Parabeln"
-  },
-  {
-    "id": "outline-entry-fb26cb6959cc37ff",
-    "parent": "outline-entry-7cd5b2f3c88135ff",
-    "position": 1,
-    "label": "quadratische Gleichungen"
-  },
-  {
-    "id": "outline-entry-7f7f2a1b9be25dc2",
-    "parent": "outline-entry-fb26cb6959cc37ff",
-    "position": 0,
-    "label": "Verknüpfung der Lösung mit den Eigenschaften des Graphen und der Struktur des Terms"
-  },
-  {
-    "id": "outline-entry-47872643a91c915f",
-    "parent": "outline-entry-fb26cb6959cc37ff",
-    "position": 1,
-    "label": "x² + p · x = 0 und x² + q = 0 hilfsmittelfrei lösen"
-  },
-  {
-    "id": "outline-entry-a8d1930ebedef8ab",
-    "parent": "outline-entry-fb26cb6959cc37ff",
-    "position": 2,
-    "label": "x² + p · x + q = 0, a · x² + b · x = 0, a · x² + c = 0 und a · (x − d)² + e = 0 lösen, in einfachen Fällen auch hilfsmittelfrei"
-  },
-  {
-    "id": "outline-entry-8d0fc3e2b0e692a8",
-    "parent": "outline-entry-7cd5b2f3c88135ff",
-    "position": 2,
-    "label": "quadratische Zusammenhänge modellieren"
-  },
-  {
-    "id": "outline-entry-8c6a0fe47e83ffa9",
-    "parent": "outline-entry-8d0fc3e2b0e692a8",
-    "position": 0,
-    "label": "Optimierungsprobleme und Nullstellensuche"
-  },
-  {
-    "id": "outline-entry-2fd916abbfd14443",
-    "parent": "outline-entry-8d0fc3e2b0e692a8",
-    "position": 1,
-    "label": "Ausgleichsparabeln mithilfe der Parametervariation oder des Regressionsmoduls bestimmen"
-  },
-  {
-    "id": "outline-entry-84606289f6547d81",
-    "parent": "outline-entry-7cd5b2f3c88135ff",
-    "position": 3,
-    "label": "Parabel als Ort aller Punkte, die zu einem Punkt und zu einer Geraden gleichen Abstand haben"
-  },
-  {
-    "id": "outline-entry-89075dd4fb019e66",
-    "parent": "outline-entry-7cd5b2f3c88135ff",
-    "position": 4,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-0243dfb54f0039eb",
-    "parent": "outline-entry-89075dd4fb019e66",
-    "position": 0,
-    "label": "Deutung des Graphen einer quadratischen Funktion als Überlagerung von Gerade und Parabel"
-  },
-  {
-    "id": "outline-entry-7fbe77c5f3b5b392",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 3,
-    "label": "Kreis- und Körperberechnungen"
-  },
-  {
-    "id": "outline-entry-c3164f43853c874a",
-    "parent": "outline-entry-7fbe77c5f3b5b392",
-    "position": 0,
-    "label": "Flächeninhalt und Umfang des Kreises ermitteln"
-  },
-  {
-    "id": "outline-entry-a119d4b4a2609d3a",
-    "parent": "outline-entry-c3164f43853c874a",
-    "position": 0,
-    "label": "Weg zur Kreiszahl π"
-  },
-  {
-    "id": "outline-entry-29c981abb2ee13b0",
-    "parent": "outline-entry-c3164f43853c874a",
-    "position": 1,
-    "label": "Flächeninhalt und Umfang schätzen und berechnen"
-  },
-  {
-    "id": "outline-entry-3df178f2398232b1",
-    "parent": "outline-entry-c3164f43853c874a",
-    "position": 2,
-    "label": "Bogenlänge und Kreisausschnitt"
-  },
-  {
-    "id": "outline-entry-25cd1c575b2a019e",
-    "parent": "outline-entry-c3164f43853c874a",
-    "position": 3,
-    "label": "Bogenmaß"
-  },
-  {
-    "id": "outline-entry-06e02aba87dd0a43",
-    "parent": "outline-entry-7fbe77c5f3b5b392",
-    "position": 1,
-    "label": "Maßzahlen ausgewählter Körper schätzen und berechnen"
-  },
-  {
-    "id": "outline-entry-f0cee3182398f1a5",
-    "parent": "outline-entry-06e02aba87dd0a43",
-    "position": 0,
-    "label": "Oberflächeninhalt und Volumen des Zylinders"
-  },
-  {
-    "id": "outline-entry-6559171d957478a1",
-    "parent": "outline-entry-06e02aba87dd0a43",
-    "position": 1,
-    "label": "Oberflächeninhalt und Volumen der Pyramide und des Kegels"
-  },
-  {
-    "id": "outline-entry-037b1283b2e596c9",
-    "parent": "outline-entry-06e02aba87dd0a43",
-    "position": 2,
-    "label": "Oberflächeninhalt und Volumen der Kugel"
-  },
-  {
-    "id": "outline-entry-2ef45259f2cde918",
-    "parent": "outline-entry-7fbe77c5f3b5b392",
-    "position": 2,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-277e6d3c921f3865",
-    "parent": "outline-entry-2ef45259f2cde918",
-    "position": 0,
-    "label": "Weg zum Volumen von Pyramide, Kegel und Kugel"
-  },
-  {
-    "id": "outline-entry-d5220faf34215e07",
-    "parent": "outline-entry-2ef45259f2cde918",
-    "position": 1,
-    "label": "Weg zum Oberflächeninhalt von Kegel und Kugel"
-  },
-  {
-    "id": "outline-entry-3fa69c5826fd089f",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 4,
-    "label": "Exponentielle Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-360fe7160cae8505",
-    "parent": "outline-entry-3fa69c5826fd089f",
-    "position": 0,
-    "label": "exponentielle Wachstums- und Abnahmeprozesse modellieren"
-  },
-  {
-    "id": "outline-entry-63b99a66da75fbb8",
-    "parent": "outline-entry-360fe7160cae8505",
-    "position": 0,
-    "label": "Sachsituationen iterativ und explizit modellieren"
-  },
-  {
-    "id": "outline-entry-7d7db5cb0923b3c8",
-    "parent": "outline-entry-360fe7160cae8505",
-    "position": 1,
-    "label": "lineare und exponentielle Prozesse voneinander abgrenzen"
-  },
-  {
-    "id": "outline-entry-51c476011c272db3",
-    "parent": "outline-entry-360fe7160cae8505",
-    "position": 2,
-    "label": "Überlagerung von linearem und exponentiellem Wachstum untersuchen"
-  },
-  {
-    "id": "outline-entry-6a87345a36185b87",
-    "parent": "outline-entry-360fe7160cae8505",
-    "position": 3,
-    "label": "Bestimmen der Grenze G beim begrenzten Wachstum"
-  },
-  {
-    "id": "outline-entry-e23949f1730f618a",
-    "parent": "outline-entry-360fe7160cae8505",
-    "position": 4,
-    "label": "Vergleich der expliziten und iterativen Darstellung"
-  },
-  {
-    "id": "outline-entry-f52a1504f527effd",
-    "parent": "outline-entry-3fa69c5826fd089f",
-    "position": 1,
-    "label": "Exponentialfunktionen untersuchen – Parametervariation"
-  },
-  {
-    "id": "outline-entry-59a351674f719761",
-    "parent": "outline-entry-f52a1504f527effd",
-    "position": 0,
-    "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · bˣ + c"
-  },
-  {
-    "id": "outline-entry-f4e2a06a6c9e6df7",
-    "parent": "outline-entry-f52a1504f527effd",
-    "position": 1,
-    "label": "hilfsmittelfreies Skizzieren der Graphen f(x) = a · bˣ für b > 0"
-  },
-  {
-    "id": "outline-entry-95c54f52c36b4c8c",
-    "parent": "outline-entry-f52a1504f527effd",
-    "position": 2,
-    "label": "Funktionsgleichungen aus zwei Punkten bestimmen, in einfachen Fällen hilfsmittelfrei"
-  },
-  {
-    "id": "outline-entry-cf5ee7e035bc13dc",
-    "parent": "outline-entry-f52a1504f527effd",
-    "position": 3,
-    "label": "Ausgleichsfunktionen mithilfe des Regressionsmoduls oder Parametervariation bestimmen"
-  },
-  {
-    "id": "outline-entry-b2b658e572b1f546",
-    "parent": "outline-entry-3fa69c5826fd089f",
-    "position": 2,
-    "label": "mit Potenzen rechnen"
-  },
-  {
-    "id": "outline-entry-91d258045197b3a6",
-    "parent": "outline-entry-b2b658e572b1f546",
-    "position": 0,
-    "label": "Rechengesetze exemplarisch begründen"
-  },
-  {
-    "id": "outline-entry-a182410dd09b7042",
-    "parent": "outline-entry-b2b658e572b1f546",
-    "position": 1,
-    "label": "Gleichungen umformen und lösen, in einfachen Fällen auch hilfsmittelfrei"
-  },
-  {
-    "id": "outline-entry-d8781ef4574e3cca",
-    "parent": "outline-entry-3fa69c5826fd089f",
-    "position": 3,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-ddd19296e0169bd1",
-    "parent": "outline-entry-d8781ef4574e3cca",
-    "position": 0,
-    "label": "Spinnweb-Diagramme"
-  },
-  {
-    "id": "outline-entry-cb4407c144f55bb2",
-    "parent": "outline-entry-d8781ef4574e3cca",
-    "position": 1,
-    "label": "iterative Modellierung des logistischen Wachstums"
-  },
-  {
-    "id": "outline-entry-b3fda4e36370a3bf",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 5,
-    "label": "Periodische Zusammenhänge"
-  },
-  {
-    "id": "outline-entry-0c5e88f7795329e7",
-    "parent": "outline-entry-b3fda4e36370a3bf",
-    "position": 0,
-    "label": "Sinus- und Kosinusfunktion als periodische Funktion"
-  },
-  {
-    "id": "outline-entry-a61aa6b2ad7d8d7b",
-    "parent": "outline-entry-0c5e88f7795329e7",
-    "position": 0,
-    "label": "Definition am Einheitskreis"
-  },
-  {
-    "id": "outline-entry-d584bdd40757560b",
-    "parent": "outline-entry-0c5e88f7795329e7",
-    "position": 1,
-    "label": "Verschiebung des Graphen der Sinusfunktion zum Graphen der Kosinusfunktion"
-  },
-  {
-    "id": "outline-entry-6eb01a1f0bacf1f8",
-    "parent": "outline-entry-0c5e88f7795329e7",
-    "position": 2,
-    "label": "Darstellung im Grad- und Bogenmaß"
-  },
-  {
-    "id": "outline-entry-27f815562c690c06",
-    "parent": "outline-entry-b3fda4e36370a3bf",
-    "position": 1,
-    "label": "Sinusfunktion untersuchen – Parametervariation"
-  },
-  {
-    "id": "outline-entry-a6e2ad951df8a65b",
-    "parent": "outline-entry-27f815562c690c06",
-    "position": 0,
-    "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · sin(b · (x − c)) + d"
-  },
-  {
-    "id": "outline-entry-1200df8cd0a568a3",
-    "parent": "outline-entry-27f815562c690c06",
-    "position": 1,
-    "label": "einfache Funktionsgraphen hilfsmittelfrei skizzieren"
-  },
-  {
-    "id": "outline-entry-586c4d6eeb081552",
-    "parent": "outline-entry-b3fda4e36370a3bf",
-    "position": 2,
-    "label": "periodische Zusammenhänge modellieren"
-  },
-  {
-    "id": "outline-entry-2ee58e577922465a",
-    "parent": "outline-entry-b3fda4e36370a3bf",
-    "position": 3,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-a79659d20b6f5396",
-    "parent": "outline-entry-2ee58e577922465a",
-    "position": 0,
-    "label": "Modellierung mithilfe des Regressionsmoduls"
-  },
-  {
-    "id": "outline-entry-0a1aa4cd770bc9ac",
-    "parent": "outline-entry-c533592d71f7143f",
-    "position": 6,
-    "label": "Näherungsverfahren als Grenzprozesse – Zahlbereichserweiterungen"
-  },
-  {
-    "id": "outline-entry-31e9f13b9070298e",
-    "parent": "outline-entry-0a1aa4cd770bc9ac",
-    "position": 0,
-    "label": "Gemeinsamkeiten und Unterschiede ausgewählter Grenzprozesse beschreiben"
-  },
-  {
-    "id": "outline-entry-7adbb2f18b85f5d2",
-    "parent": "outline-entry-31e9f13b9070298e",
-    "position": 0,
-    "label": "ein Verfahren zur Annäherung an irrationale Quadratwurzeln"
-  },
-  {
-    "id": "outline-entry-1827ffc79b54081d",
-    "parent": "outline-entry-31e9f13b9070298e",
-    "position": 1,
-    "label": "die Identität 0,9̅ = 1 als Grenzprozess"
-  },
-  {
-    "id": "outline-entry-abd65b2afddc3bb2",
-    "parent": "outline-entry-31e9f13b9070298e",
-    "position": 2,
-    "label": "die Kreiszahl π als Ergebnis eines Grenzprozesses"
-  },
-  {
-    "id": "outline-entry-21b1e44925d58efc",
-    "parent": "outline-entry-31e9f13b9070298e",
-    "position": 3,
-    "label": "exponentieller Zerfall und begrenztes Wachstum als Grenzprozesse"
-  },
-  {
-    "id": "outline-entry-223d64159a41e754",
-    "parent": "outline-entry-31e9f13b9070298e",
-    "position": 4,
-    "label": "Grenzverhalten des Graphen von f mit f(x) = 1/x"
-  },
-  {
-    "id": "outline-entry-439bfec8c91f3c5c",
-    "parent": "outline-entry-0a1aa4cd770bc9ac",
-    "position": 1,
-    "label": "Zahlbereichserweiterungen erläutern"
-  },
-  {
-    "id": "outline-entry-f7e6206e16dbee38",
-    "parent": "outline-entry-439bfec8c91f3c5c",
-    "position": 0,
-    "label": "eine exemplarische Irrationalitätsbegründung"
-  },
-  {
-    "id": "outline-entry-3778b8a2abf95d4f",
-    "parent": "outline-entry-439bfec8c91f3c5c",
-    "position": 1,
-    "label": "Erweiterung der Zahlbereiche zu den reellen Zahlen"
-  },
-  {
-    "id": "outline-entry-2a5a0bc19eaa401f",
-    "parent": "outline-entry-439bfec8c91f3c5c",
-    "position": 2,
-    "label": "Rückblick auf frühere Zahlbereichserweiterungen"
-  },
-  {
-    "id": "outline-entry-4599bebeb4552902",
-    "parent": "outline-entry-0a1aa4cd770bc9ac",
-    "position": 2,
-    "label": "Fakultative Erweiterungen"
-  },
-  {
-    "id": "outline-entry-9445a2372fbb2d79",
-    "parent": "outline-entry-4599bebeb4552902",
-    "position": 0,
-    "label": "Grenzverhalten der Graphen von f und g mit f(x) = a ± b/x und g(x) = a · bˣ; b > 0"
-  },
-  {
-    "id": "outline-entry-fc29b74fdd532fe0",
-    "parent": "outline-entry-4599bebeb4552902",
-    "position": 1,
-    "label": "Grenzprozesse beim Pyramidenvolumen, bei der Kegelmantelfläche und bei der Kugel"
-  }
-]
+{
+  "id": "de-ni-gym-mathe-2015",
+  "curriculum": "de-ni-gym-mathe",
+  "title": "Kerncurriculum Mathematik",
+  "issuer": "Niedersächsisches Kultusministerium",
+  "region": "DE-NI",
+  "subject": "Mathematik",
+  "schoolType": "Gymnasium",
+  "label": "Niedersachsen · Mathematik · Gymnasium 5–10 · 2015 · Lernbereiche (Kapitel 3.3)",
+  "source": "https://cuvo.nibis.de/index.php?p=detail_view&docid=1779",
+  "entries": [
+    {
+      "id": "outline-entry-15183613fb7dbee8",
+      "parent": null,
+      "position": 0,
+      "label": "Doppelschuljahrgang 5/6"
+    },
+    {
+      "id": "outline-entry-53e34430738ceba0",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 0,
+      "label": "Umgang mit natürlichen Zahlen"
+    },
+    {
+      "id": "outline-entry-e37ef6cd0726f8eb",
+      "parent": "outline-entry-53e34430738ceba0",
+      "position": 0,
+      "label": "mit natürlichen Zahlen rechnen"
+    },
+    {
+      "id": "outline-entry-1ec72a54ca8dff03",
+      "parent": "outline-entry-e37ef6cd0726f8eb",
+      "position": 0,
+      "label": "Grundrechenarten in alltagsrelevanten Zahlenräumen anwenden"
+    },
+    {
+      "id": "outline-entry-22a9c4c7a4fa8ffe",
+      "parent": "outline-entry-e37ef6cd0726f8eb",
+      "position": 1,
+      "label": "Grundrechenarten umkehren, auch in Sachsituationen"
+    },
+    {
+      "id": "outline-entry-5cfda53b69a0c9e8",
+      "parent": "outline-entry-e37ef6cd0726f8eb",
+      "position": 2,
+      "label": "Zusammenhänge zwischen den Grundrechenarten auch bei Sachproblemen nutzen"
+    },
+    {
+      "id": "outline-entry-bbcba41fd3c018ce",
+      "parent": "outline-entry-e37ef6cd0726f8eb",
+      "position": 3,
+      "label": "Rechenregeln auch in Sachzusammenhängen erläutern und zum vorteilhaften Rechnen verwenden"
+    },
+    {
+      "id": "outline-entry-4087a1aa3b6b7e2b",
+      "parent": "outline-entry-53e34430738ceba0",
+      "position": 1,
+      "label": "natürliche Zahlen darstellen und ordnen"
+    },
+    {
+      "id": "outline-entry-48cd992cddf8761d",
+      "parent": "outline-entry-4087a1aa3b6b7e2b",
+      "position": 0,
+      "label": "Zahlengerade und Stellenwertsystem sowie bildliche Darstellungen nutzen"
+    },
+    {
+      "id": "outline-entry-29715d830dc31e5c",
+      "parent": "outline-entry-4087a1aa3b6b7e2b",
+      "position": 1,
+      "label": "Vielfache und Teiler zum vorteilhaften Rechnen verwenden"
+    },
+    {
+      "id": "outline-entry-0af691bfe9c710ef",
+      "parent": "outline-entry-4087a1aa3b6b7e2b",
+      "position": 2,
+      "label": "Primzahlen identifizieren"
+    },
+    {
+      "id": "outline-entry-2b6709ed00ae6d8b",
+      "parent": "outline-entry-53e34430738ceba0",
+      "position": 2,
+      "label": "runden und schätzen"
+    },
+    {
+      "id": "outline-entry-b299a1b702ef0b3a",
+      "parent": "outline-entry-53e34430738ceba0",
+      "position": 3,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-0ff04608f87d1d67",
+      "parent": "outline-entry-b299a1b702ef0b3a",
+      "position": 0,
+      "label": "Quadratzahlen"
+    },
+    {
+      "id": "outline-entry-e4923c575fc1dd82",
+      "parent": "outline-entry-b299a1b702ef0b3a",
+      "position": 1,
+      "label": "ggT"
+    },
+    {
+      "id": "outline-entry-81e49f0850bf2399",
+      "parent": "outline-entry-b299a1b702ef0b3a",
+      "position": 2,
+      "label": "kgV"
+    },
+    {
+      "id": "outline-entry-be43c51f7b19760b",
+      "parent": "outline-entry-b299a1b702ef0b3a",
+      "position": 3,
+      "label": "einfache Zahlenfolgen und Zahlenreihen"
+    },
+    {
+      "id": "outline-entry-da4b903cbbda2105",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 1,
+      "label": "Körper und Figuren"
+    },
+    {
+      "id": "outline-entry-314dd56983fd4450",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 0,
+      "label": "Formen in Raum und Ebene erkunden"
+    },
+    {
+      "id": "outline-entry-83f7c7f13104725c",
+      "parent": "outline-entry-314dd56983fd4450",
+      "position": 0,
+      "label": "Grundformen geometrischer Körper und Figuren beschreiben, charakterisieren und in der Umwelt identifizieren"
+    },
+    {
+      "id": "outline-entry-1e064d8c182e10a1",
+      "parent": "outline-entry-314dd56983fd4450",
+      "position": 1,
+      "label": "Kantenmodelle von Körpern und Figuren"
+    },
+    {
+      "id": "outline-entry-8d2e0831b620d22b",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 1,
+      "label": "zueinander parallele und zueinander senkrechte Geraden identifizieren und darstellen"
+    },
+    {
+      "id": "outline-entry-f68c50aae829d836",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 2,
+      "label": "räumliche Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-6ce18459668ff7a0",
+      "parent": "outline-entry-f68c50aae829d836",
+      "position": 0,
+      "label": "Schrägbilder und Modelle von Würfeln und Quadern"
+    },
+    {
+      "id": "outline-entry-42acded9eabf8521",
+      "parent": "outline-entry-f68c50aae829d836",
+      "position": 1,
+      "label": "Raumanschauung durch Netze"
+    },
+    {
+      "id": "outline-entry-e86977243c106d42",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 3,
+      "label": "Längen, Flächen- und Rauminhalte ermitteln"
+    },
+    {
+      "id": "outline-entry-6d05e74e429edf1b",
+      "parent": "outline-entry-e86977243c106d42",
+      "position": 0,
+      "label": "Vergleichen, schätzen, berechnen"
+    },
+    {
+      "id": "outline-entry-90b1c32fe90ef7f9",
+      "parent": "outline-entry-e86977243c106d42",
+      "position": 1,
+      "label": "Formeln entwickeln, anwenden und interpretieren"
+    },
+    {
+      "id": "outline-entry-dd1e1b9d92625e41",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 4,
+      "label": "Winkel erkunden"
+    },
+    {
+      "id": "outline-entry-3b5ea66a3841c648",
+      "parent": "outline-entry-dd1e1b9d92625e41",
+      "position": 0,
+      "label": "Winkel in der Umwelt entdecken"
+    },
+    {
+      "id": "outline-entry-ff3757d265eeaeae",
+      "parent": "outline-entry-dd1e1b9d92625e41",
+      "position": 1,
+      "label": "Winkel schätzen, messen und zeichnen"
+    },
+    {
+      "id": "outline-entry-98b589eb31defda3",
+      "parent": "outline-entry-dd1e1b9d92625e41",
+      "position": 2,
+      "label": "Neben-, Scheitel- und Stufenwinkel"
+    },
+    {
+      "id": "outline-entry-50c4a54cbda2ba9f",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 5,
+      "label": "Winkelsummensatz für Innenwinkel in Drei- und Vierecken begründen und anwenden"
+    },
+    {
+      "id": "outline-entry-7cc843b9224431d0",
+      "parent": "outline-entry-da4b903cbbda2105",
+      "position": 6,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-eb56540e98c549b5",
+      "parent": "outline-entry-7cc843b9224431d0",
+      "position": 0,
+      "label": "Schrägbilder und Modelle weiterer Körper"
+    },
+    {
+      "id": "outline-entry-4a9092e10c728e94",
+      "parent": "outline-entry-7cc843b9224431d0",
+      "position": 1,
+      "label": "Parkettierung"
+    },
+    {
+      "id": "outline-entry-ccc878269b263a15",
+      "parent": "outline-entry-7cc843b9224431d0",
+      "position": 2,
+      "label": "Wechselwinkel"
+    },
+    {
+      "id": "outline-entry-e751b746d3923337",
+      "parent": "outline-entry-7cc843b9224431d0",
+      "position": 3,
+      "label": "Winkelsummensatz für Innenwinkel in n-Ecken"
+    },
+    {
+      "id": "outline-entry-1945de37c284b833",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 2,
+      "label": "Umgang mit Brüchen"
+    },
+    {
+      "id": "outline-entry-b11bc96303959806",
+      "parent": "outline-entry-1945de37c284b833",
+      "position": 0,
+      "label": "Brüche im Alltag erkunden"
+    },
+    {
+      "id": "outline-entry-71487c76666c2689",
+      "parent": "outline-entry-b11bc96303959806",
+      "position": 0,
+      "label": "Anteile, Maßstäbe, Prozente, Verhältnisse"
+    },
+    {
+      "id": "outline-entry-b7fa12aff299b9e8",
+      "parent": "outline-entry-1945de37c284b833",
+      "position": 1,
+      "label": "Bruchdarstellungen verwenden"
+    },
+    {
+      "id": "outline-entry-71af0308e5ea73b4",
+      "parent": "outline-entry-b7fa12aff299b9e8",
+      "position": 0,
+      "label": "Bildliche, verbale, geometrische und algebraische Bruchdarstellungen"
+    },
+    {
+      "id": "outline-entry-07fab0dd660c0d97",
+      "parent": "outline-entry-b7fa12aff299b9e8",
+      "position": 1,
+      "label": "Brüche vergleichen, kürzen und erweitern"
+    },
+    {
+      "id": "outline-entry-c76a0b2b7dfb9e6a",
+      "parent": "outline-entry-1945de37c284b833",
+      "position": 2,
+      "label": "mit Brüchen rechnen"
+    },
+    {
+      "id": "outline-entry-b3545a38aac31db2",
+      "parent": "outline-entry-c76a0b2b7dfb9e6a",
+      "position": 0,
+      "label": "Grundrechenarten mit einfachen Brüchen"
+    },
+    {
+      "id": "outline-entry-72bd75246bec5d86",
+      "parent": "outline-entry-c76a0b2b7dfb9e6a",
+      "position": 1,
+      "label": "Rechenregeln zum vorteilhaften Rechnen verwenden"
+    },
+    {
+      "id": "outline-entry-c7c26863de6ac15c",
+      "parent": "outline-entry-c76a0b2b7dfb9e6a",
+      "position": 2,
+      "label": "Bruchvorstellungen in Sachzusammenhängen anwenden"
+    },
+    {
+      "id": "outline-entry-45904e53d23aa27f",
+      "parent": "outline-entry-c76a0b2b7dfb9e6a",
+      "position": 3,
+      "label": "Grundrechenarten umkehren, um einfache Gleichungen zu lösen"
+    },
+    {
+      "id": "outline-entry-3ebf3ec5e6994354",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 3,
+      "label": "Planung und Durchführung statistischer Erhebungen"
+    },
+    {
+      "id": "outline-entry-7ce067d4ad71941a",
+      "parent": "outline-entry-3ebf3ec5e6994354",
+      "position": 0,
+      "label": "eine Befragung oder eine Beobachtung planen und durchführen"
+    },
+    {
+      "id": "outline-entry-195ef76860d584c2",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 0,
+      "label": "Erkenntnisinteresse formulieren"
+    },
+    {
+      "id": "outline-entry-9953e2bb243985a2",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 1,
+      "label": "das zu ermittelnde Merkmal identifizieren"
+    },
+    {
+      "id": "outline-entry-8225a4d36e430d14",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 2,
+      "label": "die ggf. vorliegende Nichteindeutigkeit des Merkmals diskutieren"
+    },
+    {
+      "id": "outline-entry-d103bccc21e47233",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 3,
+      "label": "vorab Hypothesen aufstellen"
+    },
+    {
+      "id": "outline-entry-4a172205a99793a0",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 4,
+      "label": "die zu befragende bzw. zu beobachtende Stichprobe planen"
+    },
+    {
+      "id": "outline-entry-d7187c0ac7c4737c",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 5,
+      "label": "Strichlisten zur Aufbereitung der Daten anlegen und nutzen"
+    },
+    {
+      "id": "outline-entry-daabef0aa8707dd8",
+      "parent": "outline-entry-7ce067d4ad71941a",
+      "position": 6,
+      "label": "Hypothesen prüfen"
+    },
+    {
+      "id": "outline-entry-f991baf700e05a44",
+      "parent": "outline-entry-3ebf3ec5e6994354",
+      "position": 1,
+      "label": "ein Experiment planen und durchführen"
+    },
+    {
+      "id": "outline-entry-a32ab2f4905e3d15",
+      "parent": "outline-entry-f991baf700e05a44",
+      "position": 0,
+      "label": "Erkenntnisinteresse formulieren"
+    },
+    {
+      "id": "outline-entry-0558137f41c930f4",
+      "parent": "outline-entry-f991baf700e05a44",
+      "position": 1,
+      "label": "das zu ermittelnde Merkmal identifizieren"
+    },
+    {
+      "id": "outline-entry-7299ca2eddcfdd61",
+      "parent": "outline-entry-f991baf700e05a44",
+      "position": 2,
+      "label": "vorab Hypothesen aufstellen"
+    },
+    {
+      "id": "outline-entry-606b60fd15e94ed8",
+      "parent": "outline-entry-f991baf700e05a44",
+      "position": 3,
+      "label": "die Durchführung planen"
+    },
+    {
+      "id": "outline-entry-970950b665e5aa7a",
+      "parent": "outline-entry-f991baf700e05a44",
+      "position": 4,
+      "label": "Tabellen zur Aufbereitung der Daten anlegen und nutzen"
+    },
+    {
+      "id": "outline-entry-36a020120f134ba2",
+      "parent": "outline-entry-f991baf700e05a44",
+      "position": 5,
+      "label": "Hypothesen prüfen"
+    },
+    {
+      "id": "outline-entry-3b14f503476b04c8",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 4,
+      "label": "Umgang mit Dezimalzahlen"
+    },
+    {
+      "id": "outline-entry-bb1566171e9dfba9",
+      "parent": "outline-entry-3b14f503476b04c8",
+      "position": 0,
+      "label": "Dezimalzahlen auf der Zahlengeraden, im Stellenwertsystem und als Bruch darstellen"
+    },
+    {
+      "id": "outline-entry-a4876079b11dca5d",
+      "parent": "outline-entry-3b14f503476b04c8",
+      "position": 1,
+      "label": "mit Dezimalzahlen rechnen"
+    },
+    {
+      "id": "outline-entry-e387e6a8c2d59038",
+      "parent": "outline-entry-a4876079b11dca5d",
+      "position": 0,
+      "label": "Grundrechenarten in alltagsrelevanten Zahlenräumen anwenden und mit dem Wissen über das Rechnen mit Brüchen verknüpfen"
+    },
+    {
+      "id": "outline-entry-250bd152ff6af8da",
+      "parent": "outline-entry-a4876079b11dca5d",
+      "position": 1,
+      "label": "Grundrechenarten umkehren, um einfache Gleichungen zu lösen"
+    },
+    {
+      "id": "outline-entry-91e4d9235a8eb5a7",
+      "parent": "outline-entry-a4876079b11dca5d",
+      "position": 2,
+      "label": "Rechenregeln in Sachzusammenhängen erläutern und zum vorteilhaften Rechnen verwenden"
+    },
+    {
+      "id": "outline-entry-a0791e521ec9df79",
+      "parent": "outline-entry-a4876079b11dca5d",
+      "position": 3,
+      "label": "Zusammenhänge zwischen den Grundrechenarten auch bei Sachproblemen nutzen"
+    },
+    {
+      "id": "outline-entry-be65b064b306f324",
+      "parent": "outline-entry-3b14f503476b04c8",
+      "position": 2,
+      "label": "runden und schätzen"
+    },
+    {
+      "id": "outline-entry-3e3130e108c1e874",
+      "parent": "outline-entry-3b14f503476b04c8",
+      "position": 3,
+      "label": "Größen umrechnen"
+    },
+    {
+      "id": "outline-entry-822718ccb4a2b9c9",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 5,
+      "label": "Symmetrien"
+    },
+    {
+      "id": "outline-entry-9bace5a2911b0776",
+      "parent": "outline-entry-822718ccb4a2b9c9",
+      "position": 0,
+      "label": "Ebenensymmetrie, Achsensymmetrie, Punktsymmetrie, Drehsymmetrie beschreiben, auch im Raum"
+    },
+    {
+      "id": "outline-entry-e24ecfe4ae48e44e",
+      "parent": "outline-entry-822718ccb4a2b9c9",
+      "position": 1,
+      "label": "Verschiebungen, Spiegelungen und Drehungen in der Ebene durchführen"
+    },
+    {
+      "id": "outline-entry-e71b45033879c071",
+      "parent": "outline-entry-822718ccb4a2b9c9",
+      "position": 2,
+      "label": "Dreiecke und Vierecke nach Symmetrien lokal ordnen"
+    },
+    {
+      "id": "outline-entry-f21e74bbbb5df1e9",
+      "parent": "outline-entry-e71b45033879c071",
+      "position": 0,
+      "label": "Gleichschenkliges und gleichseitiges Dreieck"
+    },
+    {
+      "id": "outline-entry-00b8eea1643556dd",
+      "parent": "outline-entry-e71b45033879c071",
+      "position": 1,
+      "label": "Haus der Vierecke"
+    },
+    {
+      "id": "outline-entry-e9e981cf51ada0eb",
+      "parent": "outline-entry-822718ccb4a2b9c9",
+      "position": 3,
+      "label": "Kreise beschreiben und nutzen"
+    },
+    {
+      "id": "outline-entry-9488c61c90fc1bca",
+      "parent": "outline-entry-e9e981cf51ada0eb",
+      "position": 0,
+      "label": "Symmetrie des Kreises"
+    },
+    {
+      "id": "outline-entry-9ad5ec9d5b3a76d8",
+      "parent": "outline-entry-e9e981cf51ada0eb",
+      "position": 1,
+      "label": "Kreis als Ortslinie"
+    },
+    {
+      "id": "outline-entry-b6f2750e09928c27",
+      "parent": "outline-entry-e9e981cf51ada0eb",
+      "position": 2,
+      "label": "Mittelsenkrechte und Winkelhalbierende als Symmetrieachsen"
+    },
+    {
+      "id": "outline-entry-2c045f57bba34e4e",
+      "parent": "outline-entry-822718ccb4a2b9c9",
+      "position": 4,
+      "label": "Muster beschreiben und erzeugen"
+    },
+    {
+      "id": "outline-entry-af94d7d6de9813f9",
+      "parent": "outline-entry-822718ccb4a2b9c9",
+      "position": 5,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-bb7f6517ea7a442a",
+      "parent": "outline-entry-af94d7d6de9813f9",
+      "position": 0,
+      "label": "Kugeln und Mittelebenen als Ortsflächen"
+    },
+    {
+      "id": "outline-entry-ed72a258d6b41a49",
+      "parent": "outline-entry-af94d7d6de9813f9",
+      "position": 1,
+      "label": "Parkettierung"
+    },
+    {
+      "id": "outline-entry-f88f12971ba8aea5",
+      "parent": "outline-entry-15183613fb7dbee8",
+      "position": 6,
+      "label": "Maßzahlen statistischer Erhebungen"
+    },
+    {
+      "id": "outline-entry-9e435e51e806884d",
+      "parent": "outline-entry-f88f12971ba8aea5",
+      "position": 0,
+      "label": "Häufigkeitsverteilungen grafisch darstellen"
+    },
+    {
+      "id": "outline-entry-22afbe4ca3452068",
+      "parent": "outline-entry-9e435e51e806884d",
+      "position": 0,
+      "label": "Säulendiagramme erstellen; Einfluss der Klassenbreite beschreiben"
+    },
+    {
+      "id": "outline-entry-bfc17ef3ccc56cec",
+      "parent": "outline-entry-9e435e51e806884d",
+      "position": 1,
+      "label": "Informationsreduktion beim Übergang von Rohdaten zum Säulendiagramm begründen"
+    },
+    {
+      "id": "outline-entry-9e5b7aa6422a90f8",
+      "parent": "outline-entry-9e435e51e806884d",
+      "position": 2,
+      "label": "aus Säulendiagrammen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-b025acc7591de23f",
+      "parent": "outline-entry-9e435e51e806884d",
+      "position": 3,
+      "label": "Säulendiagramme kritisch bewerten"
+    },
+    {
+      "id": "outline-entry-572e9d050803afa6",
+      "parent": "outline-entry-9e435e51e806884d",
+      "position": 4,
+      "label": "Kreisdiagramme lesen"
+    },
+    {
+      "id": "outline-entry-ea312cde04ed9d7c",
+      "parent": "outline-entry-f88f12971ba8aea5",
+      "position": 1,
+      "label": "zwei Häufigkeitsverteilungen vergleichen"
+    },
+    {
+      "id": "outline-entry-5b3af6f2882e04b4",
+      "parent": "outline-entry-ea312cde04ed9d7c",
+      "position": 0,
+      "label": "relative Häufigkeit"
+    },
+    {
+      "id": "outline-entry-277762020532668a",
+      "parent": "outline-entry-ea312cde04ed9d7c",
+      "position": 1,
+      "label": "die Lageparameter arithmetisches Mittel und Modalwert interpretieren und gegeneinander abgrenzen, insbesondere bei selbst erhobenen Daten"
+    },
+    {
+      "id": "outline-entry-87f15cb1f2bf6512",
+      "parent": "outline-entry-ea312cde04ed9d7c",
+      "position": 2,
+      "label": "Lageparameter bestimmten Fragestellungen zuordnen"
+    },
+    {
+      "id": "outline-entry-ea829e22fbfd6e56",
+      "parent": "outline-entry-ea312cde04ed9d7c",
+      "position": 3,
+      "label": "Spannweite als Streumaß"
+    },
+    {
+      "id": "outline-entry-60c85fd379d5bab3",
+      "parent": "outline-entry-ea312cde04ed9d7c",
+      "position": 4,
+      "label": "Informationsreduktion beim Übergang vom Säulendiagramm zu den Lageparametern und Streumaßen"
+    },
+    {
+      "id": "outline-entry-e3cd8512928beb10",
+      "parent": "outline-entry-ea312cde04ed9d7c",
+      "position": 5,
+      "label": "Umkehrung der Fragestellung: fiktive Rohdaten mit vorgegebenen Lageparametern und Streumaßen erstellen"
+    },
+    {
+      "id": "outline-entry-d3b743f47a5acd56",
+      "parent": null,
+      "position": 1,
+      "label": "Doppelschuljahrgang 7/8"
+    },
+    {
+      "id": "outline-entry-aa0914746e91f922",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 0,
+      "label": "Umgang mit negativen Zahlen"
+    },
+    {
+      "id": "outline-entry-c64d76e8b6ab1202",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 0,
+      "label": "positive und negative Zahlen an der Zahlengeraden veranschaulichen"
+    },
+    {
+      "id": "outline-entry-20335d73dcdb2a8e",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 1,
+      "label": "positive und negative Zahlen addieren und subtrahieren"
+    },
+    {
+      "id": "outline-entry-2d6958dc1d6b6ab9",
+      "parent": "outline-entry-20335d73dcdb2a8e",
+      "position": 0,
+      "label": "realitätsnahe Einführung, etwa am Temperaturmodell"
+    },
+    {
+      "id": "outline-entry-8017afb40e4ddc18",
+      "parent": "outline-entry-20335d73dcdb2a8e",
+      "position": 1,
+      "label": "Muster in Rechenreihen beschreiben und fortführen"
+    },
+    {
+      "id": "outline-entry-018b9dd385718cf9",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 2,
+      "label": "positive Zahlen mit negativen Zahlen multiplizieren und umgekehrt"
+    },
+    {
+      "id": "outline-entry-6df88fe50a4b93f4",
+      "parent": "outline-entry-018b9dd385718cf9",
+      "position": 0,
+      "label": "realitätsnahe Einführung, etwa am Schuldenmodell"
+    },
+    {
+      "id": "outline-entry-aea61c68a014acb4",
+      "parent": "outline-entry-018b9dd385718cf9",
+      "position": 1,
+      "label": "Muster in Rechenreihen beschreiben und fortführen"
+    },
+    {
+      "id": "outline-entry-d91c6875bb2c6705",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 3,
+      "label": "negative Zahlen mit negativen Zahlen multiplizieren"
+    },
+    {
+      "id": "outline-entry-2bcf8e936df1eb04",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 4,
+      "label": "Vorzeichenregeln bei der Division"
+    },
+    {
+      "id": "outline-entry-acbfed6afa16730b",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 5,
+      "label": "Klammerschreibweise; Umgang mit Vor- und Rechenzeichen"
+    },
+    {
+      "id": "outline-entry-b0850743f8191736",
+      "parent": "outline-entry-aa0914746e91f922",
+      "position": 6,
+      "label": "Rechenregeln zum vorteilhaften Rechnen verwenden"
+    },
+    {
+      "id": "outline-entry-87532a0dd4620144",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 1,
+      "label": "Wahrscheinlichkeit"
+    },
+    {
+      "id": "outline-entry-d5841da198b3b5c8",
+      "parent": "outline-entry-87532a0dd4620144",
+      "position": 0,
+      "label": "Versuchsreihen mit teilsymmetrischen Objekten durchführen"
+    },
+    {
+      "id": "outline-entry-b700ac0e8bc86357",
+      "parent": "outline-entry-d5841da198b3b5c8",
+      "position": 0,
+      "label": "Vermutungen über Häufigkeiten aufstellen"
+    },
+    {
+      "id": "outline-entry-7ff5c995d4443f00",
+      "parent": "outline-entry-d5841da198b3b5c8",
+      "position": 1,
+      "label": "Wahrscheinlichkeit gegen relative Häufigkeit abgrenzen"
+    },
+    {
+      "id": "outline-entry-35af057a1882918c",
+      "parent": "outline-entry-d5841da198b3b5c8",
+      "position": 2,
+      "label": "Gesetz der großen Zahlen qualitativ erfahren"
+    },
+    {
+      "id": "outline-entry-1efdb0222762bd64",
+      "parent": "outline-entry-d5841da198b3b5c8",
+      "position": 3,
+      "label": "Wahrscheinlichkeit als Prognose"
+    },
+    {
+      "id": "outline-entry-c669d8cf16b2b72c",
+      "parent": "outline-entry-87532a0dd4620144",
+      "position": 1,
+      "label": "eine Versuchsreihe mit unsymmetrischen Objekten durchführen"
+    },
+    {
+      "id": "outline-entry-abbd53fe633cc163",
+      "parent": "outline-entry-c669d8cf16b2b72c",
+      "position": 0,
+      "label": "Gesetz der großen Zahlen qualitativ erfahren"
+    },
+    {
+      "id": "outline-entry-04fb9cc5a7972878",
+      "parent": "outline-entry-c669d8cf16b2b72c",
+      "position": 1,
+      "label": "Wahrscheinlichkeit als Prognose"
+    },
+    {
+      "id": "outline-entry-1dd9e2e639a3cc0e",
+      "parent": "outline-entry-87532a0dd4620144",
+      "position": 2,
+      "label": "eine Versuchsreihe mit vollsymmetrischen Objekten durchführen"
+    },
+    {
+      "id": "outline-entry-564ef288ebb50c0c",
+      "parent": "outline-entry-1dd9e2e639a3cc0e",
+      "position": 0,
+      "label": "Laplace-Wahrscheinlichkeit"
+    },
+    {
+      "id": "outline-entry-94e5d7b6b6f5212d",
+      "parent": "outline-entry-1dd9e2e639a3cc0e",
+      "position": 1,
+      "label": "Wahrscheinlichkeit gegen relative Häufigkeit abgrenzen"
+    },
+    {
+      "id": "outline-entry-4943c0015287a8ac",
+      "parent": "outline-entry-1dd9e2e639a3cc0e",
+      "position": 2,
+      "label": "Gesetz der großen Zahlen qualitativ erfahren"
+    },
+    {
+      "id": "outline-entry-9698620a86f2a6fe",
+      "parent": "outline-entry-87532a0dd4620144",
+      "position": 3,
+      "label": "Additions- und Komplementärregel begründen und anwenden"
+    },
+    {
+      "id": "outline-entry-b7ed75980f708ae0",
+      "parent": "outline-entry-87532a0dd4620144",
+      "position": 4,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-b4354f7a3dd9062b",
+      "parent": "outline-entry-b7ed75980f708ae0",
+      "position": 0,
+      "label": "Erwartungswert eines Gewinns"
+    },
+    {
+      "id": "outline-entry-3e452292187870e6",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 2,
+      "label": "Proportionale und antiproportionale Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-4624efee4431e67e",
+      "parent": "outline-entry-3e452292187870e6",
+      "position": 0,
+      "label": "Zuordnungen erfassen"
+    },
+    {
+      "id": "outline-entry-2d09159d8d873229",
+      "parent": "outline-entry-4624efee4431e67e",
+      "position": 0,
+      "label": "Beschreibung durch Worte, Tabellen und Graphen"
+    },
+    {
+      "id": "outline-entry-747672f44ab430e8",
+      "parent": "outline-entry-4624efee4431e67e",
+      "position": 1,
+      "label": "zwischen Darstellungsformen wechseln"
+    },
+    {
+      "id": "outline-entry-d1464972805fb18c",
+      "parent": "outline-entry-3e452292187870e6",
+      "position": 1,
+      "label": "proportionale Zusammenhänge erfassen"
+    },
+    {
+      "id": "outline-entry-ea8b1f4bc2f8b595",
+      "parent": "outline-entry-d1464972805fb18c",
+      "position": 0,
+      "label": "grafisches und tabellarisches Identifizieren"
+    },
+    {
+      "id": "outline-entry-c94e18514a80ab27",
+      "parent": "outline-entry-d1464972805fb18c",
+      "position": 1,
+      "label": "Abgrenzung zu anderen „Je-mehr-desto-mehr“-Zusammenhängen"
+    },
+    {
+      "id": "outline-entry-4f12273cd1d057c9",
+      "parent": "outline-entry-d1464972805fb18c",
+      "position": 2,
+      "label": "Dreisatz zur Berechnung"
+    },
+    {
+      "id": "outline-entry-c6ae24411bfae65f",
+      "parent": "outline-entry-d1464972805fb18c",
+      "position": 3,
+      "label": "Quotient als „Betrag pro Einheit“"
+    },
+    {
+      "id": "outline-entry-14cb090f1d4fd99b",
+      "parent": "outline-entry-d1464972805fb18c",
+      "position": 4,
+      "label": "Zuordnungsvorschrift"
+    },
+    {
+      "id": "outline-entry-f45263f43450dba1",
+      "parent": "outline-entry-3e452292187870e6",
+      "position": 2,
+      "label": "antiproportionale Zusammenhänge erfassen"
+    },
+    {
+      "id": "outline-entry-4dbbd43a3dc40045",
+      "parent": "outline-entry-f45263f43450dba1",
+      "position": 0,
+      "label": "grafisches und tabellarisches Identifizieren"
+    },
+    {
+      "id": "outline-entry-f878f497b6d523c5",
+      "parent": "outline-entry-f45263f43450dba1",
+      "position": 1,
+      "label": "Abgrenzung zu anderen „Je-mehr-desto-weniger“-Zusammenhängen"
+    },
+    {
+      "id": "outline-entry-6fc590878a10ed70",
+      "parent": "outline-entry-f45263f43450dba1",
+      "position": 2,
+      "label": "Dreisatz zur Berechnung"
+    },
+    {
+      "id": "outline-entry-1b973b5b0e702084",
+      "parent": "outline-entry-f45263f43450dba1",
+      "position": 3,
+      "label": "Produkt als „Gesamtgröße“"
+    },
+    {
+      "id": "outline-entry-9a6b4aa79d399f91",
+      "parent": "outline-entry-f45263f43450dba1",
+      "position": 4,
+      "label": "Zuordnungsvorschrift"
+    },
+    {
+      "id": "outline-entry-a7242c75b3cd42f7",
+      "parent": "outline-entry-3e452292187870e6",
+      "position": 3,
+      "label": "Prozent- und Zinsrechnung mithilfe des Dreisatzes"
+    },
+    {
+      "id": "outline-entry-d921e5475e3fd840",
+      "parent": "outline-entry-3e452292187870e6",
+      "position": 4,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-a8a3c4496b348afb",
+      "parent": "outline-entry-d921e5475e3fd840",
+      "position": 0,
+      "label": "Zinseszinsen"
+    },
+    {
+      "id": "outline-entry-3a0912b80badc9c4",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 3,
+      "label": "Längen, Flächen- und Rauminhalte und deren Terme"
+    },
+    {
+      "id": "outline-entry-4001c728f69cf6db",
+      "parent": "outline-entry-3a0912b80badc9c4",
+      "position": 0,
+      "label": "Umfang und Flächeninhalt von Dreieck, Parallelogramm, Trapez"
+    },
+    {
+      "id": "outline-entry-cebe250407c67303",
+      "parent": "outline-entry-4001c728f69cf6db",
+      "position": 0,
+      "label": "vergleichen, schätzen, berechnen"
+    },
+    {
+      "id": "outline-entry-4bcf974824f8b58e",
+      "parent": "outline-entry-4001c728f69cf6db",
+      "position": 1,
+      "label": "Formeln begründen, anwenden und interpretieren"
+    },
+    {
+      "id": "outline-entry-f299e9d704ed4380",
+      "parent": "outline-entry-3a0912b80badc9c4",
+      "position": 1,
+      "label": "Oberflächen- und Rauminhalt des Prismas"
+    },
+    {
+      "id": "outline-entry-31902f28db38864f",
+      "parent": "outline-entry-f299e9d704ed4380",
+      "position": 0,
+      "label": "vergleichen, schätzen, berechnen"
+    },
+    {
+      "id": "outline-entry-78f70f7b563704aa",
+      "parent": "outline-entry-f299e9d704ed4380",
+      "position": 1,
+      "label": "Formeln begründen, anwenden und interpretieren"
+    },
+    {
+      "id": "outline-entry-4fc402ac80df0d2f",
+      "parent": "outline-entry-3a0912b80badc9c4",
+      "position": 2,
+      "label": "mit Schrägbildern und Netzen umgehen"
+    },
+    {
+      "id": "outline-entry-03b74b6f22d984ca",
+      "parent": "outline-entry-4fc402ac80df0d2f",
+      "position": 0,
+      "label": "vergleichen und interpretieren"
+    },
+    {
+      "id": "outline-entry-48596fe23e6e6873",
+      "parent": "outline-entry-4fc402ac80df0d2f",
+      "position": 1,
+      "label": "zwischen verschiedenen Darstellungen wechseln"
+    },
+    {
+      "id": "outline-entry-3ffca00ef637b056",
+      "parent": "outline-entry-3a0912b80badc9c4",
+      "position": 3,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-b9e28038a5ae9509",
+      "parent": "outline-entry-3ffca00ef637b056",
+      "position": 0,
+      "label": "Raute"
+    },
+    {
+      "id": "outline-entry-f861e6c8bb691971",
+      "parent": "outline-entry-3ffca00ef637b056",
+      "position": 1,
+      "label": "Drachenviereck"
+    },
+    {
+      "id": "outline-entry-fc0e4d573e685ec8",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 4,
+      "label": "Elementare Termumformungen"
+    },
+    {
+      "id": "outline-entry-d00691159a528f8c",
+      "parent": "outline-entry-fc0e4d573e685ec8",
+      "position": 0,
+      "label": "einfache Termumformungen durchführen"
+    },
+    {
+      "id": "outline-entry-f81ba13296cd86c5",
+      "parent": "outline-entry-d00691159a528f8c",
+      "position": 0,
+      "label": "gleichartige Terme zusammenfassen"
+    },
+    {
+      "id": "outline-entry-c119969f6934027a",
+      "parent": "outline-entry-d00691159a528f8c",
+      "position": 1,
+      "label": "ausmultiplizieren"
+    },
+    {
+      "id": "outline-entry-42ef10445d879c12",
+      "parent": "outline-entry-d00691159a528f8c",
+      "position": 2,
+      "label": "ausklammern"
+    },
+    {
+      "id": "outline-entry-59bef2307b116097",
+      "parent": "outline-entry-fc0e4d573e685ec8",
+      "position": 1,
+      "label": "Summen multiplizieren"
+    },
+    {
+      "id": "outline-entry-52b4a6d426ccee29",
+      "parent": "outline-entry-59bef2307b116097",
+      "position": 0,
+      "label": "unterschiedliche Summen ausmultiplizieren"
+    },
+    {
+      "id": "outline-entry-ca94bddf0d5fbff8",
+      "parent": "outline-entry-59bef2307b116097",
+      "position": 1,
+      "label": "Binomische Formeln als Spezialfall anwenden"
+    },
+    {
+      "id": "outline-entry-3119e425acb8de43",
+      "parent": "outline-entry-fc0e4d573e685ec8",
+      "position": 2,
+      "label": "einfache lineare Gleichungen lösen"
+    },
+    {
+      "id": "outline-entry-c5480b7d3afaed82",
+      "parent": "outline-entry-fc0e4d573e685ec8",
+      "position": 3,
+      "label": "einfache Verhältnisgleichungen lösen"
+    },
+    {
+      "id": "outline-entry-6c599453a1eb565c",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 5,
+      "label": "Entdeckungen an Dreiecken – Konstruktionen und besondere Linien"
+    },
+    {
+      "id": "outline-entry-f21d05c163a99b6b",
+      "parent": "outline-entry-6c599453a1eb565c",
+      "position": 0,
+      "label": "Dreiecke konstruieren"
+    },
+    {
+      "id": "outline-entry-84e97f1ca25d7ee4",
+      "parent": "outline-entry-f21d05c163a99b6b",
+      "position": 0,
+      "label": "vier Grundkonstruktionen"
+    },
+    {
+      "id": "outline-entry-cf857863befabced",
+      "parent": "outline-entry-f21d05c163a99b6b",
+      "position": 1,
+      "label": "Kongruenz"
+    },
+    {
+      "id": "outline-entry-2453e9c44c1d14b8",
+      "parent": "outline-entry-6c599453a1eb565c",
+      "position": 1,
+      "label": "Satz des Thales begründen und anwenden"
+    },
+    {
+      "id": "outline-entry-8ec5a92f38ec0bbc",
+      "parent": "outline-entry-6c599453a1eb565c",
+      "position": 2,
+      "label": "Transversalen erkunden"
+    },
+    {
+      "id": "outline-entry-18451ddc5567e066",
+      "parent": "outline-entry-8ec5a92f38ec0bbc",
+      "position": 0,
+      "label": "Mittelsenkrechten, Winkelhalbierenden, Seitenhalbierenden, Höhen identifizieren und konstruieren"
+    },
+    {
+      "id": "outline-entry-ccfcb74c350da4ef",
+      "parent": "outline-entry-8ec5a92f38ec0bbc",
+      "position": 1,
+      "label": "Parallelen, Mittelsenkrechten und Winkelhalbierenden als Ortslinien identifizieren"
+    },
+    {
+      "id": "outline-entry-59e747ddecd54b71",
+      "parent": "outline-entry-8ec5a92f38ec0bbc",
+      "position": 2,
+      "label": "Schnittpunkte von Mittelsenkrechten und Winkelhalbierenden begründen"
+    },
+    {
+      "id": "outline-entry-57f2c981fdb9db62",
+      "parent": "outline-entry-8ec5a92f38ec0bbc",
+      "position": 3,
+      "label": "ausgewählte komplexere Dreieckskonstruktionen durchführen"
+    },
+    {
+      "id": "outline-entry-ea5ea675df30dbf9",
+      "parent": "outline-entry-6c599453a1eb565c",
+      "position": 3,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-2ac256ca23142276",
+      "parent": "outline-entry-ea5ea675df30dbf9",
+      "position": 0,
+      "label": "Umkreis"
+    },
+    {
+      "id": "outline-entry-3eb14403db2d5aae",
+      "parent": "outline-entry-ea5ea675df30dbf9",
+      "position": 1,
+      "label": "Inkreis"
+    },
+    {
+      "id": "outline-entry-b48822f764468719",
+      "parent": "outline-entry-ea5ea675df30dbf9",
+      "position": 2,
+      "label": "Begründungen mit Kongruenzsätzen"
+    },
+    {
+      "id": "outline-entry-df8f523c9a9f73d8",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 6,
+      "label": "Ein- und mehrstufige Zufallsversuche"
+    },
+    {
+      "id": "outline-entry-84c650fbd366559e",
+      "parent": "outline-entry-df8f523c9a9f73d8",
+      "position": 0,
+      "label": "einstufige Zufallsexperimente mit bekannten Pfad-Wahrscheinlichkeiten prognostizieren, durchführen und simulieren"
+    },
+    {
+      "id": "outline-entry-2198c6f94f7c1579",
+      "parent": "outline-entry-84c650fbd366559e",
+      "position": 0,
+      "label": "Prognose absoluter Häufigkeiten"
+    },
+    {
+      "id": "outline-entry-22c216364130c836",
+      "parent": "outline-entry-84c650fbd366559e",
+      "position": 1,
+      "label": "die Prognose mit dem Ausgang eines mehrfach durchgeführten Zufallsexperiments vergleichen"
+    },
+    {
+      "id": "outline-entry-bf93498492ada84c",
+      "parent": "outline-entry-84c650fbd366559e",
+      "position": 2,
+      "label": "qualitative Beurteilung der Prognose in Abhängigkeit von der Anzahl der Versuchsdurchführungen; Zusammenhang zum Gesetz der großen Zahlen"
+    },
+    {
+      "id": "outline-entry-7572f1230643de26",
+      "parent": "outline-entry-df8f523c9a9f73d8",
+      "position": 1,
+      "label": "zwei- und mehrstufige Zufallsexperimente mit bekannten Pfad-Wahrscheinlichkeiten prognostizieren, durchführen und simulieren"
+    },
+    {
+      "id": "outline-entry-cedd09a6b9a682bc",
+      "parent": "outline-entry-7572f1230643de26",
+      "position": 0,
+      "label": "Darstellung im Baumdiagramm"
+    },
+    {
+      "id": "outline-entry-00242d7f8edd66c9",
+      "parent": "outline-entry-7572f1230643de26",
+      "position": 1,
+      "label": "Prognose absoluter Häufigkeiten"
+    },
+    {
+      "id": "outline-entry-5484b7350062563a",
+      "parent": "outline-entry-7572f1230643de26",
+      "position": 2,
+      "label": "die Prognose mit dem Ausgang eines mehrfach durchgeführten Zufallsexperiments vergleichen"
+    },
+    {
+      "id": "outline-entry-2b09ed3212085556",
+      "parent": "outline-entry-7572f1230643de26",
+      "position": 3,
+      "label": "Variabilität der erzielten absoluten Häufigkeiten"
+    },
+    {
+      "id": "outline-entry-792530d8458fd2f5",
+      "parent": "outline-entry-7572f1230643de26",
+      "position": 4,
+      "label": "die Pfadregeln mithilfe von absoluten Häufigkeiten begründen"
+    },
+    {
+      "id": "outline-entry-4ad848ae303510d1",
+      "parent": "outline-entry-7572f1230643de26",
+      "position": 5,
+      "label": "die Pfadregeln anwenden"
+    },
+    {
+      "id": "outline-entry-e79986b0619e4ee5",
+      "parent": "outline-entry-df8f523c9a9f73d8",
+      "position": 2,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-7ad84f2276b19af0",
+      "parent": "outline-entry-e79986b0619e4ee5",
+      "position": 0,
+      "label": "Summenverteilung beim zweimaligen Würfeln"
+    },
+    {
+      "id": "outline-entry-7f66da8dcdc9f433",
+      "parent": "outline-entry-e79986b0619e4ee5",
+      "position": 1,
+      "label": "Erwartungswerte"
+    },
+    {
+      "id": "outline-entry-22b307ebb7dfe50c",
+      "parent": "outline-entry-d3b743f47a5acd56",
+      "position": 7,
+      "label": "Lineare Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-cd674f1384cf5001",
+      "parent": "outline-entry-22b307ebb7dfe50c",
+      "position": 0,
+      "label": "lineare Zusammenhänge identifizieren und darstellen"
+    },
+    {
+      "id": "outline-entry-dbc3b3a6a44c984e",
+      "parent": "outline-entry-cd674f1384cf5001",
+      "position": 0,
+      "label": "Sachtext, Diagramm, Tabelle, Koordinatensystem, Gleichung"
+    },
+    {
+      "id": "outline-entry-3162ce196c645c65",
+      "parent": "outline-entry-cd674f1384cf5001",
+      "position": 1,
+      "label": "Wechsel und Beziehungen der Darstellungsformen"
+    },
+    {
+      "id": "outline-entry-0cec2ac0bcb58880",
+      "parent": "outline-entry-cd674f1384cf5001",
+      "position": 2,
+      "label": "hilfsmittelfreies Zeichnen von Geraden"
+    },
+    {
+      "id": "outline-entry-20dfe4d2df26522e",
+      "parent": "outline-entry-cd674f1384cf5001",
+      "position": 3,
+      "label": "Abgrenzung gegen nicht-lineare Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-0c51540afaf7c8f5",
+      "parent": "outline-entry-22b307ebb7dfe50c",
+      "position": 1,
+      "label": "lineare Funktionen und lineare Gleichungen analysieren und vergleichen"
+    },
+    {
+      "id": "outline-entry-8f7077894be5b5da",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 0,
+      "label": "Bezug Funktionsterm, Funktionsgleichung und Funktionsgraph"
+    },
+    {
+      "id": "outline-entry-d6e3c68e287ba05a",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 1,
+      "label": "Steigungsdreieck, y-Achsenabschnitt und Nullstelle"
+    },
+    {
+      "id": "outline-entry-f910d64607c7064f",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 2,
+      "label": "Steigung als konstante Änderungsrate"
+    },
+    {
+      "id": "outline-entry-fb12f2ace427db59",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 3,
+      "label": "Parametervariationen in Funktionsgleichung und Funktionsgraph"
+    },
+    {
+      "id": "outline-entry-4cff545585fd6c76",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 4,
+      "label": "Modellierung von Sachproblemen"
+    },
+    {
+      "id": "outline-entry-d4074796afadd6fe",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 5,
+      "label": "Geradengleichungen aus zwei Punkten bestimmen, in einfachen Fällen hilfsmittelfrei"
+    },
+    {
+      "id": "outline-entry-c955947bde7205a8",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 6,
+      "label": "Ausgleichsgeraden zeichnerisch finden"
+    },
+    {
+      "id": "outline-entry-d2824b22fbe043f9",
+      "parent": "outline-entry-0c51540afaf7c8f5",
+      "position": 7,
+      "label": "Ausgleichsgeraden mithilfe des Regressionsmoduls oder Parametervariation bestimmen"
+    },
+    {
+      "id": "outline-entry-cbf6503eaafa25a4",
+      "parent": "outline-entry-22b307ebb7dfe50c",
+      "position": 2,
+      "label": "lineare Gleichungen lösen"
+    },
+    {
+      "id": "outline-entry-cdbb59c396baac14",
+      "parent": "outline-entry-cbf6503eaafa25a4",
+      "position": 0,
+      "label": "Lösen durch Probieren und Rückwärtsarbeiten"
+    },
+    {
+      "id": "outline-entry-c7978f271138d664",
+      "parent": "outline-entry-cbf6503eaafa25a4",
+      "position": 1,
+      "label": "Lösen einfacher linearer Gleichungen hilfsmittelfrei"
+    },
+    {
+      "id": "outline-entry-90bd617ed916c261",
+      "parent": "outline-entry-cbf6503eaafa25a4",
+      "position": 2,
+      "label": "Lösen linearer Gleichungen mit digitalen Mathematikwerkzeugen"
+    },
+    {
+      "id": "outline-entry-f86f3fa932e70c10",
+      "parent": "outline-entry-22b307ebb7dfe50c",
+      "position": 3,
+      "label": "lineare Gleichungssysteme mit zwei Variablen aufstellen und lösen"
+    },
+    {
+      "id": "outline-entry-be0f4976f2330796",
+      "parent": "outline-entry-f86f3fa932e70c10",
+      "position": 0,
+      "label": "Sachprobleme modellieren"
+    },
+    {
+      "id": "outline-entry-56a241b73f903c86",
+      "parent": "outline-entry-f86f3fa932e70c10",
+      "position": 1,
+      "label": "Bezug LGS und Graph, auch im Hinblick auf die Lösbarkeit"
+    },
+    {
+      "id": "outline-entry-c9710dcdb9e59f33",
+      "parent": "outline-entry-f86f3fa932e70c10",
+      "position": 2,
+      "label": "Lösen einfacher LGS grafisch und mit Einsetzungs- und Gleichsetzungsverfahren"
+    },
+    {
+      "id": "outline-entry-29e60c1d733d109e",
+      "parent": "outline-entry-f86f3fa932e70c10",
+      "position": 3,
+      "label": "Lösen komplexer LGS mit digitalen Mathematikwerkzeugen"
+    },
+    {
+      "id": "outline-entry-c533592d71f7143f",
+      "parent": null,
+      "position": 2,
+      "label": "Doppelschuljahrgang 9/10"
+    },
+    {
+      "id": "outline-entry-7054ee19f20f3b90",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 0,
+      "label": "Baumdiagramme und Vierfeldertafeln"
+    },
+    {
+      "id": "outline-entry-85acd8d5fea658fe",
+      "parent": "outline-entry-7054ee19f20f3b90",
+      "position": 0,
+      "label": "Daten mit zwei unterschiedlichen Merkmalen darstellen und analysieren"
+    },
+    {
+      "id": "outline-entry-008fe1d16b0d1f9d",
+      "parent": "outline-entry-85acd8d5fea658fe",
+      "position": 0,
+      "label": "Einträge in Baumdiagramm und Vierfeldertafel vervollständigen"
+    },
+    {
+      "id": "outline-entry-fd17ba9948ef28d6",
+      "parent": "outline-entry-85acd8d5fea658fe",
+      "position": 1,
+      "label": "zwischen diesen Darstellungen wechseln"
+    },
+    {
+      "id": "outline-entry-a40251493de83c46",
+      "parent": "outline-entry-7054ee19f20f3b90",
+      "position": 1,
+      "label": "zweistufige Zufallsexperimente darstellen und analysieren"
+    },
+    {
+      "id": "outline-entry-054fc8143340aa9e",
+      "parent": "outline-entry-a40251493de83c46",
+      "position": 0,
+      "label": "Einträge in Baumdiagramm und Vierfeldertafel vervollständigen"
+    },
+    {
+      "id": "outline-entry-c473767d3d35ccc4",
+      "parent": "outline-entry-a40251493de83c46",
+      "position": 1,
+      "label": "zwischen diesen Darstellungen wechseln"
+    },
+    {
+      "id": "outline-entry-e43f4a2b2aad4653",
+      "parent": "outline-entry-7054ee19f20f3b90",
+      "position": 2,
+      "label": "unbekannte Wahrscheinlichkeiten ermitteln und interpretieren"
+    },
+    {
+      "id": "outline-entry-b15d60fb56a767fa",
+      "parent": "outline-entry-7054ee19f20f3b90",
+      "position": 3,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-cc8887da931eb7c9",
+      "parent": "outline-entry-b15d60fb56a767fa",
+      "position": 0,
+      "label": "Einheitsquadrat zur Visualisierung"
+    },
+    {
+      "id": "outline-entry-09c582392975c76f",
+      "parent": "outline-entry-b15d60fb56a767fa",
+      "position": 1,
+      "label": "iteratives Lernen aus Erfahrung"
+    },
+    {
+      "id": "outline-entry-6c338191e3447cd4",
+      "parent": "outline-entry-b15d60fb56a767fa",
+      "position": 2,
+      "label": "ausgewählte funktionale Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-2f3412161dbe7102",
+      "parent": "outline-entry-b15d60fb56a767fa",
+      "position": 3,
+      "label": "Veranschaulichung der Variabilität durch Simulationen"
+    },
+    {
+      "id": "outline-entry-c816d646d4d93765",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 1,
+      "label": "Entdeckungen an rechtwinkligen Dreiecken und Ähnlichkeit"
+    },
+    {
+      "id": "outline-entry-392be2fa9816cc64",
+      "parent": "outline-entry-c816d646d4d93765",
+      "position": 0,
+      "label": "Ähnlichkeit beschreiben und nutzen"
+    },
+    {
+      "id": "outline-entry-4f767184db019493",
+      "parent": "outline-entry-392be2fa9816cc64",
+      "position": 0,
+      "label": "zueinander ähnliche Dreiecke identifizieren"
+    },
+    {
+      "id": "outline-entry-84b7782a7dc2f047",
+      "parent": "outline-entry-392be2fa9816cc64",
+      "position": 1,
+      "label": "Ähnlichkeitssätze für Dreiecke"
+    },
+    {
+      "id": "outline-entry-264651a8c95e33da",
+      "parent": "outline-entry-392be2fa9816cc64",
+      "position": 2,
+      "label": "Streckenlängen berechnen"
+    },
+    {
+      "id": "outline-entry-25cda79ee12c17b2",
+      "parent": "outline-entry-c816d646d4d93765",
+      "position": 1,
+      "label": "Satzgruppe des Pythagoras begründen und anwenden"
+    },
+    {
+      "id": "outline-entry-9e89c99a7a9cacce",
+      "parent": "outline-entry-c816d646d4d93765",
+      "position": 2,
+      "label": "mit Wurzeln umgehen"
+    },
+    {
+      "id": "outline-entry-fd105ac1d4b7ceb8",
+      "parent": "outline-entry-9e89c99a7a9cacce",
+      "position": 0,
+      "label": "Wurzelziehen als Umkehroperation"
+    },
+    {
+      "id": "outline-entry-0bf8dcd62db2d26a",
+      "parent": "outline-entry-9e89c99a7a9cacce",
+      "position": 1,
+      "label": "Rechengesetze exemplarisch begründen"
+    },
+    {
+      "id": "outline-entry-bda9293fb0b63363",
+      "parent": "outline-entry-9e89c99a7a9cacce",
+      "position": 2,
+      "label": "Anwendung zur Streckenberechnung"
+    },
+    {
+      "id": "outline-entry-2ebffb761e37602a",
+      "parent": "outline-entry-c816d646d4d93765",
+      "position": 3,
+      "label": "trigonometrische Beziehungen identifizieren und nutzen"
+    },
+    {
+      "id": "outline-entry-52caa979fd8f1564",
+      "parent": "outline-entry-2ebffb761e37602a",
+      "position": 0,
+      "label": "Berechnungen in rechtwinkligen Dreiecken mit Sinus, Kosinus, Tangens"
+    },
+    {
+      "id": "outline-entry-ced2a37cdfe60080",
+      "parent": "outline-entry-2ebffb761e37602a",
+      "position": 1,
+      "label": "Tangens als Steigungsmaß"
+    },
+    {
+      "id": "outline-entry-86c9ba9434495733",
+      "parent": "outline-entry-c816d646d4d93765",
+      "position": 4,
+      "label": "Berechnungen an allgemeinen Dreiecken"
+    },
+    {
+      "id": "outline-entry-009785067c866a22",
+      "parent": "outline-entry-86c9ba9434495733",
+      "position": 0,
+      "label": "Sinussatz, Kosinussatz"
+    },
+    {
+      "id": "outline-entry-7cd5b2f3c88135ff",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 2,
+      "label": "Quadratische Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-024b4307d304ce44",
+      "parent": "outline-entry-7cd5b2f3c88135ff",
+      "position": 0,
+      "label": "quadratische Funktionen untersuchen – Parametervariation"
+    },
+    {
+      "id": "outline-entry-a8c8d9b066f6a5c0",
+      "parent": "outline-entry-024b4307d304ce44",
+      "position": 0,
+      "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · x² + b · x + c"
+    },
+    {
+      "id": "outline-entry-5497f15a1785bf60",
+      "parent": "outline-entry-024b4307d304ce44",
+      "position": 1,
+      "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · (x − m) · (x − n)"
+    },
+    {
+      "id": "outline-entry-655992ba66dcb65a",
+      "parent": "outline-entry-024b4307d304ce44",
+      "position": 2,
+      "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · (x − d)² + e"
+    },
+    {
+      "id": "outline-entry-fc49f52feba64b34",
+      "parent": "outline-entry-024b4307d304ce44",
+      "position": 3,
+      "label": "Wechsel zwischen den Formen"
+    },
+    {
+      "id": "outline-entry-c14df9c3e75440ad",
+      "parent": "outline-entry-024b4307d304ce44",
+      "position": 4,
+      "label": "hilfsmittelfreies Skizzieren von Parabeln"
+    },
+    {
+      "id": "outline-entry-fb26cb6959cc37ff",
+      "parent": "outline-entry-7cd5b2f3c88135ff",
+      "position": 1,
+      "label": "quadratische Gleichungen"
+    },
+    {
+      "id": "outline-entry-7f7f2a1b9be25dc2",
+      "parent": "outline-entry-fb26cb6959cc37ff",
+      "position": 0,
+      "label": "Verknüpfung der Lösung mit den Eigenschaften des Graphen und der Struktur des Terms"
+    },
+    {
+      "id": "outline-entry-47872643a91c915f",
+      "parent": "outline-entry-fb26cb6959cc37ff",
+      "position": 1,
+      "label": "x² + p · x = 0 und x² + q = 0 hilfsmittelfrei lösen"
+    },
+    {
+      "id": "outline-entry-a8d1930ebedef8ab",
+      "parent": "outline-entry-fb26cb6959cc37ff",
+      "position": 2,
+      "label": "x² + p · x + q = 0, a · x² + b · x = 0, a · x² + c = 0 und a · (x − d)² + e = 0 lösen, in einfachen Fällen auch hilfsmittelfrei"
+    },
+    {
+      "id": "outline-entry-8d0fc3e2b0e692a8",
+      "parent": "outline-entry-7cd5b2f3c88135ff",
+      "position": 2,
+      "label": "quadratische Zusammenhänge modellieren"
+    },
+    {
+      "id": "outline-entry-8c6a0fe47e83ffa9",
+      "parent": "outline-entry-8d0fc3e2b0e692a8",
+      "position": 0,
+      "label": "Optimierungsprobleme und Nullstellensuche"
+    },
+    {
+      "id": "outline-entry-2fd916abbfd14443",
+      "parent": "outline-entry-8d0fc3e2b0e692a8",
+      "position": 1,
+      "label": "Ausgleichsparabeln mithilfe der Parametervariation oder des Regressionsmoduls bestimmen"
+    },
+    {
+      "id": "outline-entry-84606289f6547d81",
+      "parent": "outline-entry-7cd5b2f3c88135ff",
+      "position": 3,
+      "label": "Parabel als Ort aller Punkte, die zu einem Punkt und zu einer Geraden gleichen Abstand haben"
+    },
+    {
+      "id": "outline-entry-89075dd4fb019e66",
+      "parent": "outline-entry-7cd5b2f3c88135ff",
+      "position": 4,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-0243dfb54f0039eb",
+      "parent": "outline-entry-89075dd4fb019e66",
+      "position": 0,
+      "label": "Deutung des Graphen einer quadratischen Funktion als Überlagerung von Gerade und Parabel"
+    },
+    {
+      "id": "outline-entry-7fbe77c5f3b5b392",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 3,
+      "label": "Kreis- und Körperberechnungen"
+    },
+    {
+      "id": "outline-entry-c3164f43853c874a",
+      "parent": "outline-entry-7fbe77c5f3b5b392",
+      "position": 0,
+      "label": "Flächeninhalt und Umfang des Kreises ermitteln"
+    },
+    {
+      "id": "outline-entry-a119d4b4a2609d3a",
+      "parent": "outline-entry-c3164f43853c874a",
+      "position": 0,
+      "label": "Weg zur Kreiszahl π"
+    },
+    {
+      "id": "outline-entry-29c981abb2ee13b0",
+      "parent": "outline-entry-c3164f43853c874a",
+      "position": 1,
+      "label": "Flächeninhalt und Umfang schätzen und berechnen"
+    },
+    {
+      "id": "outline-entry-3df178f2398232b1",
+      "parent": "outline-entry-c3164f43853c874a",
+      "position": 2,
+      "label": "Bogenlänge und Kreisausschnitt"
+    },
+    {
+      "id": "outline-entry-25cd1c575b2a019e",
+      "parent": "outline-entry-c3164f43853c874a",
+      "position": 3,
+      "label": "Bogenmaß"
+    },
+    {
+      "id": "outline-entry-06e02aba87dd0a43",
+      "parent": "outline-entry-7fbe77c5f3b5b392",
+      "position": 1,
+      "label": "Maßzahlen ausgewählter Körper schätzen und berechnen"
+    },
+    {
+      "id": "outline-entry-f0cee3182398f1a5",
+      "parent": "outline-entry-06e02aba87dd0a43",
+      "position": 0,
+      "label": "Oberflächeninhalt und Volumen des Zylinders"
+    },
+    {
+      "id": "outline-entry-6559171d957478a1",
+      "parent": "outline-entry-06e02aba87dd0a43",
+      "position": 1,
+      "label": "Oberflächeninhalt und Volumen der Pyramide und des Kegels"
+    },
+    {
+      "id": "outline-entry-037b1283b2e596c9",
+      "parent": "outline-entry-06e02aba87dd0a43",
+      "position": 2,
+      "label": "Oberflächeninhalt und Volumen der Kugel"
+    },
+    {
+      "id": "outline-entry-2ef45259f2cde918",
+      "parent": "outline-entry-7fbe77c5f3b5b392",
+      "position": 2,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-277e6d3c921f3865",
+      "parent": "outline-entry-2ef45259f2cde918",
+      "position": 0,
+      "label": "Weg zum Volumen von Pyramide, Kegel und Kugel"
+    },
+    {
+      "id": "outline-entry-d5220faf34215e07",
+      "parent": "outline-entry-2ef45259f2cde918",
+      "position": 1,
+      "label": "Weg zum Oberflächeninhalt von Kegel und Kugel"
+    },
+    {
+      "id": "outline-entry-3fa69c5826fd089f",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 4,
+      "label": "Exponentielle Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-360fe7160cae8505",
+      "parent": "outline-entry-3fa69c5826fd089f",
+      "position": 0,
+      "label": "exponentielle Wachstums- und Abnahmeprozesse modellieren"
+    },
+    {
+      "id": "outline-entry-63b99a66da75fbb8",
+      "parent": "outline-entry-360fe7160cae8505",
+      "position": 0,
+      "label": "Sachsituationen iterativ und explizit modellieren"
+    },
+    {
+      "id": "outline-entry-7d7db5cb0923b3c8",
+      "parent": "outline-entry-360fe7160cae8505",
+      "position": 1,
+      "label": "lineare und exponentielle Prozesse voneinander abgrenzen"
+    },
+    {
+      "id": "outline-entry-51c476011c272db3",
+      "parent": "outline-entry-360fe7160cae8505",
+      "position": 2,
+      "label": "Überlagerung von linearem und exponentiellem Wachstum untersuchen"
+    },
+    {
+      "id": "outline-entry-6a87345a36185b87",
+      "parent": "outline-entry-360fe7160cae8505",
+      "position": 3,
+      "label": "Bestimmen der Grenze G beim begrenzten Wachstum"
+    },
+    {
+      "id": "outline-entry-e23949f1730f618a",
+      "parent": "outline-entry-360fe7160cae8505",
+      "position": 4,
+      "label": "Vergleich der expliziten und iterativen Darstellung"
+    },
+    {
+      "id": "outline-entry-f52a1504f527effd",
+      "parent": "outline-entry-3fa69c5826fd089f",
+      "position": 1,
+      "label": "Exponentialfunktionen untersuchen – Parametervariation"
+    },
+    {
+      "id": "outline-entry-59a351674f719761",
+      "parent": "outline-entry-f52a1504f527effd",
+      "position": 0,
+      "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · bˣ + c"
+    },
+    {
+      "id": "outline-entry-f4e2a06a6c9e6df7",
+      "parent": "outline-entry-f52a1504f527effd",
+      "position": 1,
+      "label": "hilfsmittelfreies Skizzieren der Graphen f(x) = a · bˣ für b > 0"
+    },
+    {
+      "id": "outline-entry-95c54f52c36b4c8c",
+      "parent": "outline-entry-f52a1504f527effd",
+      "position": 2,
+      "label": "Funktionsgleichungen aus zwei Punkten bestimmen, in einfachen Fällen hilfsmittelfrei"
+    },
+    {
+      "id": "outline-entry-cf5ee7e035bc13dc",
+      "parent": "outline-entry-f52a1504f527effd",
+      "position": 3,
+      "label": "Ausgleichsfunktionen mithilfe des Regressionsmoduls oder Parametervariation bestimmen"
+    },
+    {
+      "id": "outline-entry-b2b658e572b1f546",
+      "parent": "outline-entry-3fa69c5826fd089f",
+      "position": 2,
+      "label": "mit Potenzen rechnen"
+    },
+    {
+      "id": "outline-entry-91d258045197b3a6",
+      "parent": "outline-entry-b2b658e572b1f546",
+      "position": 0,
+      "label": "Rechengesetze exemplarisch begründen"
+    },
+    {
+      "id": "outline-entry-a182410dd09b7042",
+      "parent": "outline-entry-b2b658e572b1f546",
+      "position": 1,
+      "label": "Gleichungen umformen und lösen, in einfachen Fällen auch hilfsmittelfrei"
+    },
+    {
+      "id": "outline-entry-d8781ef4574e3cca",
+      "parent": "outline-entry-3fa69c5826fd089f",
+      "position": 3,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-ddd19296e0169bd1",
+      "parent": "outline-entry-d8781ef4574e3cca",
+      "position": 0,
+      "label": "Spinnweb-Diagramme"
+    },
+    {
+      "id": "outline-entry-cb4407c144f55bb2",
+      "parent": "outline-entry-d8781ef4574e3cca",
+      "position": 1,
+      "label": "iterative Modellierung des logistischen Wachstums"
+    },
+    {
+      "id": "outline-entry-b3fda4e36370a3bf",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 5,
+      "label": "Periodische Zusammenhänge"
+    },
+    {
+      "id": "outline-entry-0c5e88f7795329e7",
+      "parent": "outline-entry-b3fda4e36370a3bf",
+      "position": 0,
+      "label": "Sinus- und Kosinusfunktion als periodische Funktion"
+    },
+    {
+      "id": "outline-entry-a61aa6b2ad7d8d7b",
+      "parent": "outline-entry-0c5e88f7795329e7",
+      "position": 0,
+      "label": "Definition am Einheitskreis"
+    },
+    {
+      "id": "outline-entry-d584bdd40757560b",
+      "parent": "outline-entry-0c5e88f7795329e7",
+      "position": 1,
+      "label": "Verschiebung des Graphen der Sinusfunktion zum Graphen der Kosinusfunktion"
+    },
+    {
+      "id": "outline-entry-6eb01a1f0bacf1f8",
+      "parent": "outline-entry-0c5e88f7795329e7",
+      "position": 2,
+      "label": "Darstellung im Grad- und Bogenmaß"
+    },
+    {
+      "id": "outline-entry-27f815562c690c06",
+      "parent": "outline-entry-b3fda4e36370a3bf",
+      "position": 1,
+      "label": "Sinusfunktion untersuchen – Parametervariation"
+    },
+    {
+      "id": "outline-entry-a6e2ad951df8a65b",
+      "parent": "outline-entry-27f815562c690c06",
+      "position": 0,
+      "label": "Zusammenhang von Funktionsgleichung und -graph für f(x) = a · sin(b · (x − c)) + d"
+    },
+    {
+      "id": "outline-entry-1200df8cd0a568a3",
+      "parent": "outline-entry-27f815562c690c06",
+      "position": 1,
+      "label": "einfache Funktionsgraphen hilfsmittelfrei skizzieren"
+    },
+    {
+      "id": "outline-entry-586c4d6eeb081552",
+      "parent": "outline-entry-b3fda4e36370a3bf",
+      "position": 2,
+      "label": "periodische Zusammenhänge modellieren"
+    },
+    {
+      "id": "outline-entry-2ee58e577922465a",
+      "parent": "outline-entry-b3fda4e36370a3bf",
+      "position": 3,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-a79659d20b6f5396",
+      "parent": "outline-entry-2ee58e577922465a",
+      "position": 0,
+      "label": "Modellierung mithilfe des Regressionsmoduls"
+    },
+    {
+      "id": "outline-entry-0a1aa4cd770bc9ac",
+      "parent": "outline-entry-c533592d71f7143f",
+      "position": 6,
+      "label": "Näherungsverfahren als Grenzprozesse – Zahlbereichserweiterungen"
+    },
+    {
+      "id": "outline-entry-31e9f13b9070298e",
+      "parent": "outline-entry-0a1aa4cd770bc9ac",
+      "position": 0,
+      "label": "Gemeinsamkeiten und Unterschiede ausgewählter Grenzprozesse beschreiben"
+    },
+    {
+      "id": "outline-entry-7adbb2f18b85f5d2",
+      "parent": "outline-entry-31e9f13b9070298e",
+      "position": 0,
+      "label": "ein Verfahren zur Annäherung an irrationale Quadratwurzeln"
+    },
+    {
+      "id": "outline-entry-1827ffc79b54081d",
+      "parent": "outline-entry-31e9f13b9070298e",
+      "position": 1,
+      "label": "die Identität 0,9̅ = 1 als Grenzprozess"
+    },
+    {
+      "id": "outline-entry-abd65b2afddc3bb2",
+      "parent": "outline-entry-31e9f13b9070298e",
+      "position": 2,
+      "label": "die Kreiszahl π als Ergebnis eines Grenzprozesses"
+    },
+    {
+      "id": "outline-entry-21b1e44925d58efc",
+      "parent": "outline-entry-31e9f13b9070298e",
+      "position": 3,
+      "label": "exponentieller Zerfall und begrenztes Wachstum als Grenzprozesse"
+    },
+    {
+      "id": "outline-entry-223d64159a41e754",
+      "parent": "outline-entry-31e9f13b9070298e",
+      "position": 4,
+      "label": "Grenzverhalten des Graphen von f mit f(x) = 1/x"
+    },
+    {
+      "id": "outline-entry-439bfec8c91f3c5c",
+      "parent": "outline-entry-0a1aa4cd770bc9ac",
+      "position": 1,
+      "label": "Zahlbereichserweiterungen erläutern"
+    },
+    {
+      "id": "outline-entry-f7e6206e16dbee38",
+      "parent": "outline-entry-439bfec8c91f3c5c",
+      "position": 0,
+      "label": "eine exemplarische Irrationalitätsbegründung"
+    },
+    {
+      "id": "outline-entry-3778b8a2abf95d4f",
+      "parent": "outline-entry-439bfec8c91f3c5c",
+      "position": 1,
+      "label": "Erweiterung der Zahlbereiche zu den reellen Zahlen"
+    },
+    {
+      "id": "outline-entry-2a5a0bc19eaa401f",
+      "parent": "outline-entry-439bfec8c91f3c5c",
+      "position": 2,
+      "label": "Rückblick auf frühere Zahlbereichserweiterungen"
+    },
+    {
+      "id": "outline-entry-4599bebeb4552902",
+      "parent": "outline-entry-0a1aa4cd770bc9ac",
+      "position": 2,
+      "label": "Fakultative Erweiterungen"
+    },
+    {
+      "id": "outline-entry-9445a2372fbb2d79",
+      "parent": "outline-entry-4599bebeb4552902",
+      "position": 0,
+      "label": "Grenzverhalten der Graphen von f und g mit f(x) = a ± b/x und g(x) = a · bˣ; b > 0"
+    },
+    {
+      "id": "outline-entry-fc29b74fdd532fe0",
+      "parent": "outline-entry-4599bebeb4552902",
+      "position": 1,
+      "label": "Grenzprozesse beim Pyramidenvolumen, bei der Kegelmantelfläche und bei der Kugel"
+    }
+  ]
+}

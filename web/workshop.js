@@ -9,10 +9,12 @@ let previewVersion;
 let timeout;
 let previewReady = false;
 let busy = false;
-const topics = new Map();
-const roots = [];
 let selectedTopics = new Set();
 let pendingSaves = 0;
+
+// Curriculum reference data: editions (one per subject) and their topic trees.
+const editions = new Map();
+const topics = new Map();
 
 function element(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -20,66 +22,99 @@ function element(tag, props = {}, ...children) {
   return node;
 }
 
-const gradeOf = id => {
+const gradeShort = label => label.replace(/^Doppelschuljahrgang\s*/, "");
+const rootOf = id => {
   while (topics.get(id).parent) id = topics.get(id).parent;
-  return topics.get(id).short;
+  return id;
 };
-const topicName = id => topics.get(id).parent ? gradeOf(id) + " · " + topics.get(id).label : topics.get(id).label;
-
-function topicOptions(container, ids, selected, onChange) {
-  container.replaceChildren(...ids.map(id => {
-    const checkbox = element("input", { type: "checkbox", value: id, checked: selected.has(id) });
-    if (onChange) checkbox.onchange = () => onChange(id, checkbox.checked);
-    return element("label", { title: topics.get(id).path }, checkbox, " " + topicName(id));
-  }));
+const subjectOf = id => editions.get(topics.get(id).edition).subject;
+/** "Physik · 5/6 · Dauermagnete" — subject and grade give context to a leaf label. */
+function topicName(id) {
+  const topic = topics.get(id);
+  const root = rootOf(id);
+  const parts = [subjectOf(id), gradeShort(topics.get(root).label)];
+  if (root !== id) parts.push(topic.label);
+  return parts.join(" · ");
 }
+/** True if an entry lies within a scope: an edition id, an entry id, or "" for everything. */
+function within(entry, scope) {
+  if (!scope) return true;
+  for (let id = entry; id; id = topics.get(id)?.parent) {
+    if (id === scope || topics.get(id)?.edition === scope) return true;
+  }
+  return false;
+}
+const ordered = ids => [...topics.keys()].filter(id => ids.has(id));
 
-function loadCurriculum({ label, entries, public: counts }) {
-  get("curriculum-label").textContent = label;
+function loadCurriculum({ curricula, entries, public: counts }) {
+  for (const edition of curricula) editions.set(edition.id, { ...edition, roots: [], count: counts[edition.id] || 0 });
   for (const entry of entries) {
     const parent = topics.get(entry.parent);
     topics.set(entry.id, {
       ...entry,
-      short: entry.label.replace(/^Doppelschuljahrgang\s*/, ""),
-      path: parent ? parent.path + " › " + entry.label : entry.label,
+      path: (parent ? parent.path : editions.get(entry.edition).subject) + " › " + entry.label,
       children: [],
       count: counts[entry.id] || 0,
     });
     if (parent) parent.children.push(entry.id);
-    else roots.push(entry.id);
+    else editions.get(entry.edition).roots.push(entry.id);
   }
-  buildGradeFilter();
+  buildFilter();
   buildPicker();
 }
 
-// Sidebar filter: pick a Doppeljahrgang, then optionally one of its Themenfelder.
-function buildGradeFilter() {
-  const grades = get("grade-filter");
-  const press = id => {
-    for (const button of grades.children) button.setAttribute("aria-pressed", String(button.value === id));
-    const select = get("topic-filter");
-    select.hidden = !id;
-    if (id) select.replaceChildren(
-      new Option("Ganzer Jahrgang", id),
-      ...topics.get(id).children.map(child => new Option(topics.get(child).label, child)),
-    );
-    refresh().catch(showError);
-  };
-  grades.replaceChildren(...["", ...roots].map(id => {
-    const button = element("button", { type: "button", className: "quiet", value: id, textContent: id ? topics.get(id).short : "Alle" });
-    button.setAttribute("aria-pressed", String(!id));
-    button.onclick = () => press(id);
+// Sidebar filter: subject → Doppeljahrgang → Themenbereich, each step optional.
+const filter = { subject: "", grade: "", topic: "" };
+const filterScope = () => filter.topic || filter.grade || filter.subject;
+
+function segments(container, options, value, onPick) {
+  container.replaceChildren(...options.map(([id, label]) => {
+    const button = element("button", { type: "button", className: "segment", value: id, textContent: label });
+    button.setAttribute("aria-pressed", String(id === value));
+    button.onclick = () => onPick(id);
     return button;
   }));
 }
 
-const filterTopic = () => get("topic-filter").hidden ? "" : get("topic-filter").value;
+function buildFilter() {
+  segments(get("subject-filter"), [["", "Alle"], ...[...editions.values()].map(e => [e.id, e.subject])], filter.subject, id => {
+    Object.assign(filter, { subject: id, grade: "", topic: "" });
+    buildFilter();
+    refresh().catch(showError);
+  });
+  const grades = get("grade-filter");
+  grades.hidden = !filter.subject;
+  if (filter.subject) {
+    const roots = editions.get(filter.subject).roots;
+    segments(grades, [["", "Alle"], ...roots.map(id => [id, gradeShort(topics.get(id).label)])], filter.grade, id => {
+      Object.assign(filter, { grade: id, topic: "" });
+      buildFilter();
+      refresh().catch(showError);
+    });
+  }
+  const select = get("topic-filter");
+  select.hidden = !filter.grade;
+  if (filter.grade) {
+    select.replaceChildren(
+      new Option("Alle Themenbereiche", ""),
+      ...topics.get(filter.grade).children.map(id => new Option(topics.get(id).label, id)),
+    );
+    select.value = filter.topic;
+  }
+}
 
-// Tagging: a collapsible tree. Branches with public exercises start open.
+get("topic-filter").onchange = event => {
+  filter.topic = event.currentTarget.value;
+  refresh().catch(showError);
+};
+
+// Topic picker: one tab per curriculum, a searchable tree inside each.
 const pickerNodes = new Map();
+const panels = new Map();
+let activeEdition;
 
 function buildPicker() {
-  const branch = ids => element("ul", {}, ...ids.map(id => {
+  const branch = ids => element("ul", { role: "group" }, ...ids.map(id => {
     const topic = topics.get(id);
     const text = element("span", { className: "label", textContent: topic.label });
     const parts = [text];
@@ -101,7 +136,42 @@ function buildPicker() {
     pickerNodes.set(id, { item, details, checkbox, text });
     return item;
   }));
-  get("topic-picker").replaceChildren(branch(roots));
+  const tabs = [];
+  for (const edition of editions.values()) {
+    const tab = element("button", { type: "button", className: "tab", id: "tab-" + edition.id },
+      element("span", { textContent: edition.subject }), element("span", { className: "count" }));
+    tab.setAttribute("role", "tab");
+    tab.onclick = () => showEdition(edition.id);
+    const panel = element("div", { className: "tab-panel" }, branch(edition.roots));
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panels.set(edition.id, { tab, panel });
+    tabs.push(tab);
+  }
+  get("curriculum-tabs").replaceChildren(...tabs);
+  get("topic-picker").replaceChildren(...[...panels.values()].map(({ panel }) => panel));
+  get("curriculum-tabs").onkeydown = event => {
+    const ids = [...editions.keys()];
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+    if (!step) return;
+    const next = ids[(ids.indexOf(activeEdition) + step + ids.length) % ids.length];
+    showEdition(next);
+    panels.get(next).tab.focus();
+  };
+  showEdition(editions.keys().next().value);
+  filterPicker();
+}
+
+function showEdition(id) {
+  activeEdition = id;
+  for (const [edition, { tab, panel }] of panels) {
+    const active = edition === id;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    panel.hidden = !active;
+  }
+  const { label, source } = editions.get(id);
+  get("curriculum-label").replaceChildren(element("a", { href: source, rel: "noopener", target: "_blank", textContent: label }));
   filterPicker();
 }
 
@@ -110,18 +180,24 @@ function filterPicker() {
   const visible = id => {
     const topic = topics.get(id);
     const node = pickerNodes.get(id);
-    const path = topic.path.toLocaleLowerCase("de");
-    const own = words.every(word => path.includes(word));
+    const own = words.every(word => topic.path.toLocaleLowerCase("de").includes(word));
     let below = false;
     for (const child of topic.children) below = visible(child) || below;
     node.item.hidden = words.length > 0 && !own && !below;
-    if (node.details) node.details.open = words.length ? below : topic.count > 0;
+    // Open branches with matches while searching, otherwise those holding chosen topics.
+    if (node.details) node.details.open = words.length ? below : [...selectedTopics].some(t => t !== id && within(t, id));
     highlight(node.text, topic.label, words);
     return own || below;
   };
-  let any = false;
-  for (const id of roots) any = visible(id) || any;
-  get("topic-none").hidden = any;
+  const hits = new Map();
+  for (const [id, edition] of editions) hits.set(id, edition.roots.map(visible).some(Boolean));
+  // While searching, jump to a curriculum that has matches.
+  if (words.length && !hits.get(activeEdition)) {
+    const other = [...hits].find(([, hit]) => hit);
+    if (other) return showEdition(other[0]);
+  }
+  for (const [id, { tab }] of panels) tab.classList.toggle("muted", words.length > 0 && !hits.get(id));
+  get("topic-none").hidden = hits.get(activeEdition);
 }
 
 function highlight(target, label, words) {
@@ -143,16 +219,40 @@ function highlight(target, label, words) {
   target.replaceChildren(...parts);
 }
 
+/** Subject tags plus "5/6 · Themenbereich" tags for a draft's placements. */
+function placementTags(ids) {
+  const tags = new Map();
+  for (const id of ordered(new Set(ids))) {
+    const subject = subjectOf(id);
+    if (!tags.has(subject)) tags.set(subject, element("span", { className: "tag subject", textContent: subject }));
+    tags.get(subject).dataset.subject = subject;
+    let chain = [];
+    for (let at = id; at; at = topics.get(at).parent) chain.unshift(at);
+    const text = chain.slice(0, 2).map((at, i) => i ? topics.get(at).label : gradeShort(topics.get(at).label)).join(" · ");
+    if (!tags.has(text)) tags.set(text, element("span", { className: "tag", textContent: text, title: topics.get(id).path }));
+  }
+  return [...tags.values()];
+}
+
 function syncPicker() {
   for (const [id, { checkbox }] of pickerNodes) if (checkbox) checkbox.checked = selectedTopics.has(id);
-  const chosenTopics = [...topics.keys()].filter(id => selectedTopics.has(id));
+  for (const [id, { tab }] of panels) {
+    const count = [...selectedTopics].filter(topic => within(topic, id)).length;
+    tab.lastChild.textContent = count || "";
+    tab.lastChild.hidden = !count;
+  }
+  const chosenTopics = ordered(selectedTopics);
   get("topic-chips").replaceChildren(...(chosenTopics.length ? chosenTopics.map(id => {
-    const remove = element("button", { type: "button", className: "chip", title: topics.get(id).path + " entfernen" },
-      topicName(id), element("span", { ariaHidden: "true", textContent: " ×" }));
+    const remove = element("button", { type: "button", className: "chip", title: topics.get(id).path },
+      topicName(id), element("span", { ariaHidden: "true", className: "remove", textContent: "×" }));
+    remove.dataset.subject = subjectOf(id);
     remove.setAttribute("aria-label", topicName(id) + " entfernen");
     remove.onclick = () => toggleTopic(id, false);
     return remove;
   }) : [element("span", { className: "hint", textContent: "Noch keine Lehrplanthemen zugeordnet." })]));
+  get("draft-tags").replaceChildren(...placementTags(chosenTopics));
+  get("catalog-needs-topics").hidden = chosenTopics.length > 0;
+  get("catalog-publish").hidden = !chosenTopics.length;
 }
 
 let saving = Promise.resolve();
@@ -170,12 +270,11 @@ function toggleTopic(id, checked) {
     .finally(() => { pendingSaves -= 1; if (!pendingSaves) refresh().catch(showError); });
 }
 
-function includesTopic(entry, topic) {
-  while (entry) {
-    if (entry === topic) return true;
-    entry = topics.get(entry)?.parent;
-  }
-  return false;
+function topicOptions(container, ids, selected) {
+  container.replaceChildren(...ordered(new Set(ids)).map(id => {
+    const checkbox = element("input", { type: "checkbox", value: id, checked: selected.has(id) });
+    return element("label", { className: "check", title: topics.get(id).path }, checkbox, " " + topicName(id));
+  }));
 }
 
 async function api(path, method = "GET", data) {
@@ -306,21 +405,27 @@ async function refresh() {
   if (generation !== epoch || call !== refreshSequence) return;
   if (chosen && !list.some(draft => draft.id === chosen)) return openDraft(null);
   const nav = get("drafts");
-  const topic = filterTopic();
-  const visible = topic ? list.filter(draft => draft.placements.some(id => includesTopic(id, topic))) : list;
-  const listKey = JSON.stringify(visible.map(draft => [draft.id, draft.title, draft.id === chosen]));
+  const scope = filterScope();
+  const visible = scope ? list.filter(draft => draft.placements.some(id => topics.has(id) && within(id, scope))) : list;
+  const listKey = JSON.stringify(visible.map(draft => [draft.id, draft.title, draft.placements, draft.id === chosen]));
   if (nav.dataset.list !== listKey) {
     nav.dataset.list = listKey;
     nav.replaceChildren(...visible.map(draft => {
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "draft";
-      item.textContent = draft.title;
+      const known = draft.placements.filter(id => topics.has(id));
+      const subjects = [...new Set(known.map(subjectOf))];
+      const grades = [...new Set(known.map(id => gradeShort(topics.get(rootOf(id)).label)))];
+      const meta = subjects.length ? subjects.join(", ") + " · " + grades.join(", ") : "Ohne Lehrplanthema";
+      const item = element("button", { type: "button", className: "draft" },
+        element("span", { className: "draft-title", textContent: draft.title }),
+        element("span", { className: "draft-meta", textContent: meta }));
+      if (subjects.length === 1) item.dataset.subject = subjects[0];
       if (draft.id === chosen) item.setAttribute("aria-current", "true");
       item.onclick = () => openDraft(draft.id).catch(showError);
       return item;
     }));
   }
+  get("drafts-empty").hidden = visible.length > 0;
+  get("drafts-empty").textContent = list.length ? "Keine Entwürfe zu diesem Filter." : "Noch keine Entwürfe.";
   get("empty").hidden = !!chosen;
   if (!chosen) return;
   const detail = await api("/api/drafts/" + chosen);
@@ -334,7 +439,7 @@ async function refresh() {
   const { curriculum } = detail;
   if (fresh) {
     get("topic-search").value = "";
-    filterPicker();
+    get("topic-editor").open = !curriculum.placements.length;
     get("catalog-publish").reset();
   }
   if (fresh || (!pendingSaves && JSON.stringify(curriculum.placements) !== JSON.stringify(current.curriculum.placements))) {
@@ -342,6 +447,10 @@ async function refresh() {
     syncPicker();
     const visibleTopics = fresh ? selectedTopics : new Set([...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value));
     topicOptions(get("catalog-topics"), curriculum.placements, visibleTopics);
+    if (fresh) {
+      const first = curriculum.placements.find(id => topics.has(id));
+      showEdition(first ? topics.get(first).edition : editions.keys().next().value);
+    }
   }
   get("catalog-actions").hidden = !curriculum.listing;
   if (curriculum.listing) get("catalog-link").href = "/catalog/" + curriculum.listing;
@@ -440,7 +549,6 @@ async function connections() {
 api("/api/connector").then(({ url }) => { get("endpoint").value = url; }).catch(showError);
 connections().catch(showError);
 get("topic-search").oninput = filterPicker;
-get("topic-filter").onchange = () => refresh().catch(showError);
 get("catalog-publish").onsubmit = event => {
   event.preventDefault();
   const { id, version } = current.draft;

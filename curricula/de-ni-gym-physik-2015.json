@@ -1,0 +1,547 @@
+{
+  "id": "de-ni-gym-physik-2015",
+  "curriculum": "de-ni-gym-physik",
+  "title": "Kerncurriculum Naturwissenschaften",
+  "issuer": "Niedersächsisches Kultusministerium",
+  "region": "DE-NI",
+  "subject": "Physik",
+  "schoolType": "Gymnasium",
+  "label": "Niedersachsen · Physik · Gymnasium 5–10 · 2015 · Zusammenführung der Kompetenzbereiche (Kapitel 2.3.3)",
+  "source": "https://cuvo.nibis.de/index.php?p=detail_view&docid=1061",
+  "entries": [
+    {
+      "id": "outline-entry-7d23560a18fbd28f",
+      "parent": null,
+      "position": 0,
+      "label": "Doppelschuljahrgang 5/6"
+    },
+    {
+      "id": "outline-entry-84fe2565d6f00265",
+      "parent": "outline-entry-7d23560a18fbd28f",
+      "position": 0,
+      "label": "Dauermagnete"
+    },
+    {
+      "id": "outline-entry-1a37a8dba703667c",
+      "parent": "outline-entry-84fe2565d6f00265",
+      "position": 0,
+      "label": "unterscheiden die Wirkungen eines Magneten auf unterschiedliche Gegenstände und klassifizieren die Stoffe entsprechend; wenden diese Kenntnisse an, indem sie ausgewählte Erscheinungen aus dem Alltag auf magnetische Phänomene zurückführen"
+    },
+    {
+      "id": "outline-entry-0e09ed57b4b9f2d5",
+      "parent": "outline-entry-84fe2565d6f00265",
+      "position": 1,
+      "label": "beschreiben Dauermagnete durch Nord- und Südpol und deuten damit die Kraftwirkung; wenden diese Kenntnisse zur Darstellung der magnetischen Wirkung der Erde an"
+    },
+    {
+      "id": "outline-entry-563ba9c7b3656906",
+      "parent": "outline-entry-84fe2565d6f00265",
+      "position": 2,
+      "label": "geben an, dass Nord- und Südpol nicht getrennt werden können"
+    },
+    {
+      "id": "outline-entry-e666f5ca6266809e",
+      "parent": "outline-entry-84fe2565d6f00265",
+      "position": 3,
+      "label": "beschreiben das Modell der Elementarmagnete"
+    },
+    {
+      "id": "outline-entry-a6553cf0922769c8",
+      "parent": "outline-entry-84fe2565d6f00265",
+      "position": 4,
+      "label": "beschreiben den Aufbau und deuten die Wirkungsweise eines Kompasses"
+    },
+    {
+      "id": "outline-entry-6997fed093746c4b",
+      "parent": "outline-entry-7d23560a18fbd28f",
+      "position": 1,
+      "label": "Stromkreise"
+    },
+    {
+      "id": "outline-entry-5051226492a37ec8",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 0,
+      "label": "erkennen einfache elektrische Stromkreise und beschreiben deren Aufbau und Bestandteile; wenden diese Kenntnisse auf ausgewählte Beispiele im Alltag an"
+    },
+    {
+      "id": "outline-entry-829c3b9feaee2347",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 1,
+      "label": "verwenden Schaltbilder in einfachen Situationen sachgerecht"
+    },
+    {
+      "id": "outline-entry-1db9829498814a6a",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 2,
+      "label": "unterscheiden Reihen- und Parallelschaltung; wenden diese Kenntnisse in verschiedenen Situationen aus dem Alltag an"
+    },
+    {
+      "id": "outline-entry-0ff11d8c6afa7b89",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 3,
+      "label": "unterscheiden zwischen elektrischen Leitern und Isolatoren und benennen Beispiele dafür"
+    },
+    {
+      "id": "outline-entry-f7d8ecbaf03354fe",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 4,
+      "label": "charakterisieren elektrische Quellen anhand ihrer Spannungsangabe"
+    },
+    {
+      "id": "outline-entry-75fd757a3940485d",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 5,
+      "label": "wissen um die Gefährdung durch Elektrizität und wenden geeignete Verhaltensregeln zu deren Vermeidung an"
+    },
+    {
+      "id": "outline-entry-75be7ac85d2e4719",
+      "parent": "outline-entry-6997fed093746c4b",
+      "position": 6,
+      "label": "beschreiben die Wirkungsweise eines Elektromagneten"
+    },
+    {
+      "id": "outline-entry-c84ff35bd5285df4",
+      "parent": "outline-entry-7d23560a18fbd28f",
+      "position": 2,
+      "label": "Phänomenorientierte Optik"
+    },
+    {
+      "id": "outline-entry-0c1a6693760ff8e3",
+      "parent": "outline-entry-c84ff35bd5285df4",
+      "position": 0,
+      "label": "wenden die Sender-Empfänger-Vorstellung des Sehens in einfachen Situationen an"
+    },
+    {
+      "id": "outline-entry-99c8171bb3afed3e",
+      "parent": "outline-entry-c84ff35bd5285df4",
+      "position": 1,
+      "label": "nutzen die Kenntnis über Lichtbündel und die geradlinige Ausbreitung des Lichtes zur Beschreibung von Sehen und Gesehenwerden; beschreiben und erläutern damit Schattenphänomene, Finsternisse und Mondphasen"
+    },
+    {
+      "id": "outline-entry-092b282851747540",
+      "parent": "outline-entry-c84ff35bd5285df4",
+      "position": 2,
+      "label": "beschreiben Reflexion, Streuung und Brechung von Lichtbündeln an ebenen Grenzflächen"
+    },
+    {
+      "id": "outline-entry-ad7025a203e0b304",
+      "parent": "outline-entry-c84ff35bd5285df4",
+      "position": 3,
+      "label": "beschreiben die Eigenschaften der Bilder an ebenen Spiegeln, Lochblenden und Sammellinsen"
+    },
+    {
+      "id": "outline-entry-5051e9605a9d7b4e",
+      "parent": "outline-entry-c84ff35bd5285df4",
+      "position": 4,
+      "label": "unterscheiden Sammel- und Zerstreuungslinsen; wenden diese Kenntnisse im Kontext Fotoapparat oder Auge an"
+    },
+    {
+      "id": "outline-entry-2fff1a67b234fb0c",
+      "parent": "outline-entry-c84ff35bd5285df4",
+      "position": 5,
+      "label": "beschreiben weißes Licht als Gemisch von farbigem Licht"
+    },
+    {
+      "id": "outline-entry-5f00623bc59eab5b",
+      "parent": null,
+      "position": 1,
+      "label": "Doppelschuljahrgang 7/8"
+    },
+    {
+      "id": "outline-entry-dd234c4bc5215d12",
+      "parent": "outline-entry-5f00623bc59eab5b",
+      "position": 0,
+      "label": "Einführung des Energiebegriffs"
+    },
+    {
+      "id": "outline-entry-941087ae01673cf8",
+      "parent": "outline-entry-dd234c4bc5215d12",
+      "position": 0,
+      "label": "verfügen über einen altersgemäß ausgeschärften Energiebegriff"
+    },
+    {
+      "id": "outline-entry-abf70ded6a90c675",
+      "parent": "outline-entry-dd234c4bc5215d12",
+      "position": 1,
+      "label": "beschreiben verschiedene geeignete Vorgänge mithilfe von Energieübertragungsketten"
+    },
+    {
+      "id": "outline-entry-cf42b32d8e49badf",
+      "parent": "outline-entry-dd234c4bc5215d12",
+      "position": 2,
+      "label": "ordnen der Energie die Einheit 1 J zu und geben einige typische Größenordnungen an"
+    },
+    {
+      "id": "outline-entry-c89d10cb4376018d",
+      "parent": "outline-entry-dd234c4bc5215d12",
+      "position": 3,
+      "label": "stellen qualitative Energiebilanzen für einfache Übertragungs- bzw. Wandlungsvorgänge auf"
+    },
+    {
+      "id": "outline-entry-3a2953ff910aa79b",
+      "parent": "outline-entry-dd234c4bc5215d12",
+      "position": 4,
+      "label": "erläutern das Prinzip der Energieerhaltung unter Berücksichtigung des Energiestroms in die Umgebung"
+    },
+    {
+      "id": "outline-entry-9c7565a359797b66",
+      "parent": "outline-entry-5f00623bc59eab5b",
+      "position": 1,
+      "label": "Elektrik I"
+    },
+    {
+      "id": "outline-entry-896fec721abb1c27",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 0,
+      "label": "beschreiben elektrische Stromkreise in verschiedenen Alltagssituationen anhand ihrer Energie übertragenden Funktion"
+    },
+    {
+      "id": "outline-entry-25e8c5140bce8da0",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 1,
+      "label": "deuten die Vorgänge im elektrischen Stromkreis mithilfe der Vorstellung von bewegten Elektronen in Metallen"
+    },
+    {
+      "id": "outline-entry-973853919e2a83e1",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 2,
+      "label": "nennen Anziehung bzw. Abstoßung als Wirkung von Kräften zwischen geladenen Körpern"
+    },
+    {
+      "id": "outline-entry-871ce1940da0a8b0",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 3,
+      "label": "identifizieren in einfachen vorgelegten Stromkreisen den Elektronenstrom und den Energiestrom"
+    },
+    {
+      "id": "outline-entry-3f055d015af1d526",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 4,
+      "label": "verwenden für die elektrische Stromstärke die Größenbezeichnung I und für die Energiestromstärke die Größenbezeichnung P sowie deren Einheiten und geben typische Größenordnungen an"
+    },
+    {
+      "id": "outline-entry-eab0342b531a00e0",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 5,
+      "label": "kennzeichnen die elektrische Spannung als Maß für die je Elektron übertragbare Energie"
+    },
+    {
+      "id": "outline-entry-6d6ba8f9652a5807",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 6,
+      "label": "verwenden die Größenbezeichnung U und deren Einheit und geben typische Größenordnungen an"
+    },
+    {
+      "id": "outline-entry-363bcd536cc98e48",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 7,
+      "label": "unterscheiden die Spannung der Quelle von der Spannung zwischen zwei Punkten eines Leiters"
+    },
+    {
+      "id": "outline-entry-86b7b4387d995dba",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 8,
+      "label": "erläutern Knoten- und Maschenregel und wenden beide auf einfache Beispiele aus dem Alltag an"
+    },
+    {
+      "id": "outline-entry-f8f1fad3b8faec0c",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 9,
+      "label": "unterscheiden die Definition des elektrischen Widerstands vom ohmschen Gesetz"
+    },
+    {
+      "id": "outline-entry-5b830e6a7cdbebcf",
+      "parent": "outline-entry-9c7565a359797b66",
+      "position": 10,
+      "label": "verwenden für den Widerstand die Größenbezeichnung R und dessen Einheit"
+    },
+    {
+      "id": "outline-entry-06e2aaf7d5a04733",
+      "parent": "outline-entry-5f00623bc59eab5b",
+      "position": 2,
+      "label": "Bewegung, Masse und Kraft"
+    },
+    {
+      "id": "outline-entry-ebf2eaccf274fdc0",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 0,
+      "label": "verwenden lineare t-s- und t-v-Diagramme zur Beschreibung geradliniger Bewegungen; erläutern die zugehörigen Gleichungen"
+    },
+    {
+      "id": "outline-entry-57db136df5b900f1",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 1,
+      "label": "erläutern die Trägheit von Körpern und beschreiben deren Masse als gemeinsames Maß für ihre Trägheit und Schwere"
+    },
+    {
+      "id": "outline-entry-eca4986c040a7e61",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 2,
+      "label": "verwenden als Maßeinheit der Masse 1 kg und schätzen typische Größenordnungen ab"
+    },
+    {
+      "id": "outline-entry-a913477f4e430337",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 3,
+      "label": "identifizieren Kräfte als Ursache von Bewegungsänderungen/Verformungen oder von Energieänderungen"
+    },
+    {
+      "id": "outline-entry-5d8e2594f8450172",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 4,
+      "label": "unterscheiden zwischen Kraft und Energie"
+    },
+    {
+      "id": "outline-entry-03e7fb1c710a02b6",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 5,
+      "label": "verwenden als Maßeinheit der Kraft 1 N und schätzen typische Größenordnungen ab"
+    },
+    {
+      "id": "outline-entry-882ae8245296825a",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 6,
+      "label": "geben das hookesche Gesetz an"
+    },
+    {
+      "id": "outline-entry-e84765bdc9bd33f2",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 7,
+      "label": "unterscheiden zwischen Gewichtskraft und Masse"
+    },
+    {
+      "id": "outline-entry-aec6adedafb574d1",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 8,
+      "label": "stellen Kräfte als gerichtete Größen mithilfe von Pfeilen dar"
+    },
+    {
+      "id": "outline-entry-6def9986ee1c82b1",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 9,
+      "label": "bestimmen die Ersatzkraft zweier Kräfte zeichnerisch"
+    },
+    {
+      "id": "outline-entry-0027f1d589b9389f",
+      "parent": "outline-entry-06e2aaf7d5a04733",
+      "position": 10,
+      "label": "unterscheiden zwischen Kräftepaaren bei der Wechselwirkung zwischen zwei Körpern und Kräftepaaren beim Kräftegleichgewicht an einem Körper"
+    },
+    {
+      "id": "outline-entry-a0c7dc9b2807bf7c",
+      "parent": null,
+      "position": 2,
+      "label": "Doppelschuljahrgang 9/10"
+    },
+    {
+      "id": "outline-entry-472f3b742609405f",
+      "parent": "outline-entry-a0c7dc9b2807bf7c",
+      "position": 0,
+      "label": "Energieübertragung quantitativ"
+    },
+    {
+      "id": "outline-entry-b0a8ac6c9f6998e7",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 0,
+      "label": "unterscheiden Temperatur und innere Energie eines Körpers"
+    },
+    {
+      "id": "outline-entry-b1bcd3cac238d320",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 1,
+      "label": "beschreiben einen Phasenübergang energetisch"
+    },
+    {
+      "id": "outline-entry-0fbc5067b3838cde",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 2,
+      "label": "geben Beispiele dafür an, dass Energie, die infolge von Temperaturunterschieden übertragen wird, nur vom Gegenstand höherer Temperatur zum Gegenstand niedrigerer Temperatur fließt"
+    },
+    {
+      "id": "outline-entry-a16b24214669eebd",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 3,
+      "label": "erläutern, dass Vorgänge in der Regel nicht umkehrbar sind, weil ein Energiestrom in die Umgebung auftritt; verwenden in diesem Zusammenhang den Begriff Energieentwertung"
+    },
+    {
+      "id": "outline-entry-58edd594a73ab76e",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 4,
+      "label": "benutzen die Energiestromstärke/Leistung P als Maß dafür, wie schnell Energie übertragen wird"
+    },
+    {
+      "id": "outline-entry-d5f589c21e72527b",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 5,
+      "label": "bestimmen die in elektrischen Systemen umgesetzte Energie"
+    },
+    {
+      "id": "outline-entry-bcfd980de6bf9e00",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 6,
+      "label": "unterscheiden mechanische Energieübertragung (Arbeit) von thermischer (Wärme) an ausgewählten Beispielen; bestimmen die auf diese Weise übertragene Energie quantitativ"
+    },
+    {
+      "id": "outline-entry-10ea2a6b9c369320",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 7,
+      "label": "nutzen die Gleichung für die kinetische Energie zur Lösung einfacher Aufgaben"
+    },
+    {
+      "id": "outline-entry-1b11f9e0fad13eac",
+      "parent": "outline-entry-472f3b742609405f",
+      "position": 8,
+      "label": "formulieren den Energieerhaltungssatz in der Mechanik und nutzen ihn zur Lösung einfacher Aufgaben und Probleme"
+    },
+    {
+      "id": "outline-entry-231f2b038535fef2",
+      "parent": "outline-entry-a0c7dc9b2807bf7c",
+      "position": 1,
+      "label": "Elektrik II"
+    },
+    {
+      "id": "outline-entry-dd5448b8750e5c41",
+      "parent": "outline-entry-231f2b038535fef2",
+      "position": 0,
+      "label": "beschreiben das unterschiedliche Leitungsverhalten von Leitern und Halbleitern mit geeigneten Modellen"
+    },
+    {
+      "id": "outline-entry-9f0176ca6e050841",
+      "parent": "outline-entry-231f2b038535fef2",
+      "position": 1,
+      "label": "beschreiben die Vorgänge am pn-Übergang mithilfe geeigneter energetischer Betrachtungen"
+    },
+    {
+      "id": "outline-entry-3a4aa5068e4f968f",
+      "parent": "outline-entry-231f2b038535fef2",
+      "position": 2,
+      "label": "erläutern die Vorgänge in Leuchtdioden und Solarzellen energetisch"
+    },
+    {
+      "id": "outline-entry-e58c8a24ce06a71f",
+      "parent": "outline-entry-231f2b038535fef2",
+      "position": 3,
+      "label": "beschreiben Motor und Generator sowie Transformator als black boxes anhand ihrer Energie wandelnden bzw. übertragenden Funktion"
+    },
+    {
+      "id": "outline-entry-dbe428eee466664e",
+      "parent": "outline-entry-231f2b038535fef2",
+      "position": 4,
+      "label": "nennen alltagsbedeutsame Unterschiede von Gleich- und Wechselstrom"
+    },
+    {
+      "id": "outline-entry-d66d1be47f247b80",
+      "parent": "outline-entry-a0c7dc9b2807bf7c",
+      "position": 2,
+      "label": "Atom- und Kernphysik"
+    },
+    {
+      "id": "outline-entry-29929efd06111464",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 0,
+      "label": "beschreiben das Kern-Hülle-Modell des Atoms und erläutern den Begriff Isotop"
+    },
+    {
+      "id": "outline-entry-81b422b35fd92620",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 1,
+      "label": "deuten die Stabilität von Kernen mithilfe der Kernkraft"
+    },
+    {
+      "id": "outline-entry-7d33a7a451affc1f",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 2,
+      "label": "beschreiben die ionisierende Wirkung von Kernstrahlung und deren stochastischen Charakter"
+    },
+    {
+      "id": "outline-entry-48d6b477eadda5be",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 3,
+      "label": "geben ihre Kenntnisse über natürliche und künstliche Strahlungsquellen wieder"
+    },
+    {
+      "id": "outline-entry-1ec8d7811c1e361d",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 4,
+      "label": "beschreiben den Aufbau und die Wirkungsweise eines Geiger-Müller-Zählrohrs"
+    },
+    {
+      "id": "outline-entry-d362d9dad83c0f89",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 5,
+      "label": "unterscheiden Strahlung anhand ihres Durchdringungsvermögens und beschreiben ihre Entstehung modellhaft; erläutern Strahlenschutzmaßnahmen mithilfe dieser Kenntnisse"
+    },
+    {
+      "id": "outline-entry-5343ff79b6a1aed4",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 6,
+      "label": "unterscheiden Energiedosis und Äquivalentdosis"
+    },
+    {
+      "id": "outline-entry-24d7c8fe1641e00e",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 7,
+      "label": "geben die Einheit der Äquivalentdosis an"
+    },
+    {
+      "id": "outline-entry-90450602ca4cd2d5",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 8,
+      "label": "beschreiben den radioaktiven Zerfall eines Stoffes unter Verwendung des Begriffes Halbwertszeit"
+    },
+    {
+      "id": "outline-entry-876f1b396bd2f8e9",
+      "parent": "outline-entry-d66d1be47f247b80",
+      "position": 9,
+      "label": "beschreiben die Kernspaltung und die Kettenreaktion"
+    },
+    {
+      "id": "outline-entry-fd72401ec79c2402",
+      "parent": "outline-entry-a0c7dc9b2807bf7c",
+      "position": 3,
+      "label": "Energieübertragung in Kreisprozessen"
+    },
+    {
+      "id": "outline-entry-9ad3c9a424fe558d",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 0,
+      "label": "beschreiben den Gasdruck als Zustandsgröße modellhaft und geben die Definitionsgleichung des Drucks an"
+    },
+    {
+      "id": "outline-entry-b6649caf00b89e8d",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 1,
+      "label": "verwenden für den Druck das Größensymbol p und die Einheit 1 Pa und geben typische Größenordnungen an"
+    },
+    {
+      "id": "outline-entry-e0a709de6437f056",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 2,
+      "label": "beschreiben das Verhalten idealer Gase mit den Gesetzen von Boyle-Mariotte und Gay-Lussac; erläutern auf dieser Grundlage die Zweckmäßigkeit der Kelvin-Skala"
+    },
+    {
+      "id": "outline-entry-bcb4448623c8f464",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 3,
+      "label": "beschreiben die Funktionsweise eines Stirlingmotors"
+    },
+    {
+      "id": "outline-entry-d5263f728c3196f6",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 4,
+      "label": "beschreiben den idealen stirlingschen Kreisprozess im V-p-Diagramm"
+    },
+    {
+      "id": "outline-entry-3e7a4fce86d031e0",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 5,
+      "label": "erläutern die Existenz und die Größenordnung eines maximal möglichen Wirkungsgrades auf der Grundlage der Kenntnisse über den stirlingschen Kreisprozess"
+    },
+    {
+      "id": "outline-entry-59bc757d78869d71",
+      "parent": "outline-entry-fd72401ec79c2402",
+      "position": 6,
+      "label": "geben die Gleichung für den maximal möglichen Wirkungsgrad einer thermodynamischen Maschine an"
+    }
+  ]
+}

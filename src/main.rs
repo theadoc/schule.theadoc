@@ -1,5 +1,6 @@
 mod auth;
 mod catalog;
+mod curriculum;
 mod db;
 mod lesson;
 mod mcp;

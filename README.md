@@ -56,13 +56,24 @@ Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporär
 
 ## Übungskatalog und Demos
 
-Die Werkstatt kann Entwürfe anhand der Lernbereiche aus dem niedersächsischen
-Kerncurriculum Mathematik von 2015 (Gymnasium 5–10, Kapitel 3.3) ablegen und filtern.
-Die mitgelieferte Baumstruktur stammt aus der Gestalts-Aufbereitung von CuVo
-(Quelle und Umfang sind im Katalog angegeben). Eine Katalogfreigabe enthält eine
-Auswahl der gespeicherten Themen sowie einen öffentlichen Namen. Lehrkräfte
-übernehmen den veröffentlichten Stand in ihre Werkstatt und erstellen dort
-bei Bedarf einen eigenen Link für Lernende.
+Die Werkstatt ordnet Entwürfe Themen aus den niedersächsischen Kerncurricula für
+das Gymnasium (Schuljahrgänge 5–10) zu und filtert danach:
+
+| Fach | Kerncurriculum | Gliederung |
+| --- | --- | --- |
+| Mathematik | [Kerncurriculum Mathematik 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1779) | Lernbereiche (Kapitel 3.3), Aufbereitung aus Gestalts |
+| Physik | [Kerncurriculum Naturwissenschaften 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1061) | Doppeljahrgang › Themenbereich › Fachwissen (Kapitel 2.3.3) |
+
+Jedes Kerncurriculum liegt als eigenständige Datei in `curricula/`, mit Metadaten
+(Fach, Quelle, Bezeichnung) und Themenbaum. `src/curriculum.rs` bettet die Dateien
+ein und gleicht sie beim Start mit der Datenbank ab. Ein weiteres Fach braucht nur
+eine neue Datei und einen Eintrag in `SOURCES`. Die Physik-Datei erzeugt
+`curricula/tools/de-ni-gym-physik-2015.py` aus dem PDF des Kerncurriculums. Die IDs
+der Einträge bleiben dabei stabil.
+
+Eine Katalogfreigabe enthält eine Auswahl der gespeicherten Themen sowie einen
+öffentlichen Namen. Lehrkräfte übernehmen den veröffentlichten Stand in ihre
+Werkstatt und erstellen dort bei Bedarf einen eigenen Link für Lernende.
 
 Die Demos unter `demos/` sind ins Binärprogramm eingebettet. Lege zuerst ein
 reguläres Konto mit dem `teacher`-Kommando an und veröffentliche die Demos dann
