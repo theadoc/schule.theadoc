@@ -387,7 +387,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
             &teacher,
             &cookie_a,
             "/api/drafts",
-            json!({"title": "Brüche vergleichen", "brief": "Klasse 5. Vergleiche 1/2 und 1/4."}),
+            json!({"title": "Brüche vergleichen"}),
         )
         .await,
         StatusCode::CREATED,
@@ -399,7 +399,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
     let opened = tool(&teacher, access, "open_draft", draft.clone())
         .await
         .unwrap();
-    assert_eq!(opened["brief"], "Klasse 5. Vergleiche 1/2 und 1/4.");
+    assert_eq!(opened["brief"], "");
     assert_eq!(opened["files"], json!([]));
     assert_eq!(
         tool(&teacher, access, "check", draft.clone())

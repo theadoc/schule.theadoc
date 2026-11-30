@@ -16,7 +16,7 @@ const PROTOCOLS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
 const VIEW_URI: &str = "ui://thia/vorschau";
 const VIEW_MIME: &str = "text/html;profile=mcp-app";
 const VIEW_HTML: &str = include_str!("../web/chat.html");
-const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien und rufe preview auf: Du siehst die Übung, kannst sie mit actions ausprobieren und erfährst Laufzeitfehler. Zeige sie der Lehrkraft danach mit show_preview. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
+const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Die Lehrkraft beschreibt die Übung im Chat. Finde den Entwurf mit list_drafts und lies mit open_draft die Schnittstelle. Schreibe die Projektdateien und rufe preview auf: Du siehst die Übung, kannst sie mit actions ausprobieren und erfährst Laufzeitfehler. Zeige sie der Lehrkraft danach mit show_preview. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
 
 fn tool(name: &str, description: &str, read_only: bool, fields: &[(&str, &str)]) -> Value {
     let mut properties = serde_json::Map::new();
@@ -122,15 +122,16 @@ fn tools() -> Value {
     let version = ("version", "integer");
     json!([
         tool("list_drafts", "Eigene Entwürfe auflisten.", true, &[]),
-        tool(
+        described(
             "new_draft",
-            "Einen leeren Entwurf mit Titel und Auftrag anlegen.",
+            "Einen leeren Entwurf anlegen. Optional hält brief fest, was die Lehrkraft im Chat beschrieben hat.",
             false,
-            &[("title", text), ("brief", text)]
+            json!({"title": {"type": text}, "brief": {"type": text}}),
+            json!(["title"])
         ),
         tool(
             "open_draft",
-            "Auftrag, Dateiliste, aktuelle Versionsnummer und Übungsvertrag lesen.",
+            "Dateiliste, aktuelle Versionsnummer, Übungsvertrag und einen eventuell hinterlegten Auftrag lesen.",
             true,
             &[draft]
         ),
@@ -236,7 +237,7 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
         "list_drafts" => return Ok(json!(app.db.list(owner)?)),
         "new_draft" => {
             return Ok(
-                json!({"id": app.db.create(owner, field("title")?, field("brief")?)?, "version": 1}),
+                json!({"id": app.db.create(owner, field("title")?, args["brief"].as_str().unwrap_or(""))?, "version": 1}),
             );
         }
         "find_topics" => return find_topics(args),

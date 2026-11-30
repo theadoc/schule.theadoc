@@ -339,7 +339,6 @@ async fn place(
 #[derive(Deserialize)]
 struct Publish {
     version: i64,
-    entries: Vec<String>,
     byline: String,
     consent: bool,
 }
@@ -353,10 +352,9 @@ async fn publish(
 ) -> Result<Json<Value>> {
     auth::cookie_mutation(&app, &headers)?;
     let byline = data.byline.trim();
-    if !data.consent || data.entries.is_empty() || byline.is_empty() || byline.chars().count() > 100
-    {
+    if !data.consent || byline.is_empty() || byline.chars().count() > 100 {
         return Err(Error::bad(
-            "Wähle Themen, gib einen öffentlichen Namen an und bestätige die Weiterverwendung.",
+            "Gib einen öffentlichen Namen an und bestätige die Weiterverwendung.",
         ));
     }
     let draft = app.db.draft(&teacher, &id)?;
@@ -382,15 +380,15 @@ async fn publish(
     let revision = token();
     tx.execute("INSERT INTO catalog_revisions SELECT ?1,id,title,brief,files,?2,?3 FROM drafts WHERE id=?4",
         params![revision,package,byline,id])?;
-    for entry in data
-        .entries
-        .into_iter()
-        .collect::<std::collections::BTreeSet<_>>()
+    // The listing is found under the draft's Lehrplanthemen.
+    if tx.execute(
+        "INSERT INTO catalog_revision_entries SELECT ?1,entry,relevance FROM draft_curriculum_entries WHERE draft=?2",
+        params![revision, id],
+    )? == 0
     {
-        if tx.execute("INSERT INTO catalog_revision_entries SELECT ?1,entry,relevance FROM draft_curriculum_entries WHERE draft=?2 AND entry=?3",
-            params![revision,id,entry])? == 0 {
-            return Err(Error::bad("Speichere die ausgewählten Themen zuerst im Entwurf."));
-        }
+        return Err(Error::bad(
+            "Ordne zuerst Lehrplanthemen zu, um die Übung im Katalog zu veröffentlichen.",
+        ));
     }
     let listing: String = tx.query_row(
         "INSERT INTO catalog_listings VALUES (?1,?2,?3,1)

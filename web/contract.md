@@ -1,6 +1,6 @@
 # Kleine Übungen für Thia Interaktiv
 
-Schreibe Arbeitsanweisungen, Beschriftungen und Rückmeldungen auf Deutsch. Der Auftrag in `open_draft` gibt Thema, Zielgruppe und Aufgabe vor. Arbeite mit den MCP-Dateiwerkzeugen und rufe anschließend `preview` auf. Die Lehrkraft sieht die Vorschau im Workshop und entscheidet, wann sie veröffentlicht.
+Schreibe Arbeitsanweisungen, Beschriftungen und Rückmeldungen auf Deutsch. Die Lehrkraft beschreibt Thema, Zielgruppe und Aufgabe im Chat; ältere Entwürfe enthalten dazu einen Auftrag in `open_draft`. Arbeite mit den MCP-Dateiwerkzeugen und rufe anschließend `preview` auf. Die Lehrkraft sieht die Vorschau im Workshop und entscheidet, wann sie veröffentlicht.
 
 ## Dateien
 

@@ -15,7 +15,6 @@
       <summary class="button">Neuer Entwurf</summary>
       <form id="create">
         <label>Titel <input name="title" maxlength="120" required></label>
-        <label>Auftrag <textarea name="brief" rows="5" maxlength="5000" required placeholder="Beschreibe Thema, Klassenstufe und Lernziel."></textarea></label>
         <button>Entwurf anlegen</button>
       </form>
     </details>
@@ -50,14 +49,7 @@
 
       <section class="panel" aria-labelledby="brief-title">
         <h3 id="brief-title">Web-Agent</h3>
-        <form id="brief">
-          <label>Auftrag für den Web-Agenten <textarea name="brief" rows="3" maxlength="5000" required></textarea></label>
-          <div class="actions">
-            <button class="quiet">Auftrag speichern</button>
-            <button id="copy-prompt" type="button" class="quiet">Auftrag für den Agenten kopieren</button>
-          </div>
-        </form>
-        <p class="hint">Bitte deinen verbundenen Agenten, den Entwurf anhand des Auftrags zu bearbeiten. Die Vorschau aktualisiert sich automatisch.</p>
+        <p class="hint">Beschreibe deinem verbundenen Web-Agenten im Chat, was die Übung leisten soll, und nenne den Titel des Entwurfs. Die Vorschau aktualisiert sich automatisch.</p>
       </section>
 
       <section class="panel preview" aria-labelledby="preview-title">
@@ -97,7 +89,6 @@
           <button id="withdraw" type="button" class="quiet small">Eintrag zurückziehen</button></p>
         <p id="catalog-needs-topics" class="hint">Ordne zuerst Lehrplanthemen zu, um die Übung im Katalog zu veröffentlichen.</p>
         <form id="catalog-publish">
-          <fieldset><legend>Öffentliche Lehrplanthemen</legend><div id="catalog-topics" class="checklist"></div></fieldset>
           <label>Öffentlicher Name <input name="byline" maxlength="100" required></label>
           <label class="check"><input name="consent" type="checkbox" required> Andere Lehrkräfte dürfen diese Übung samt Auftrag und bearbeitbaren Dateien übernehmen, anpassen und mit Lernenden teilen.</label>
           <button id="list-exercise">Im Katalog veröffentlichen</button>

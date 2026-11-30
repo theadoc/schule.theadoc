@@ -197,14 +197,12 @@ test("teacher publishes, revises and disables a German exercise written only ove
     await workshop.goto(teacher + "/workshop");
     await workshop.getByText("Neuer Entwurf", { exact: true }).click();
     await workshop.getByLabel("Titel", { exact: true }).fill("Brüche vergleichen");
-    const brief = "Klasse 5: Vergleiche ein Halb und ein Viertel. Gib Rückmeldung auf Deutsch.";
-    await workshop.getByLabel("Auftrag", { exact: true }).fill(brief);
     await workshop.getByRole("button", { name: "Entwurf anlegen" }).click();
     await workshop.getByText("Entwurf angelegt.", { exact: true }).waitFor();
 
     [{ id: draft, version }] = await tool(access, "list_drafts");
     const opened = await tool(access, "open_draft", { draft });
-    assert.equal(opened.brief, brief);
+    assert.equal(opened.brief, "");
     assert.match(opened.contract, /thia.save/);
     assert.deepEqual(opened.files, []);
     assert.equal((await check()).ok, false);
@@ -430,7 +428,7 @@ addEventListener("message", async event => {
     await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry: "unknown" }] } }), 400);
     await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry, relevance: 4 }] } }), 400);
     const listing = async () => (await (await response(workshop.request.post(endpoint + "/catalog", {
-      headers: origin, data: { version, entries: [entry], byline: "Thia Interaktiv", consent: true },
+      headers: origin, data: { version, byline: "Thia Interaktiv", consent: true },
     }), 200)).json()).id;
     const id = await listing();
     const url = teacher + "/catalog/" + id;

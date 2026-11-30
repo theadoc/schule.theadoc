@@ -284,13 +284,6 @@ function savePlacements() {
     .finally(() => { pendingSaves -= 1; if (!pendingSaves) refresh().catch(showError); });
 }
 
-function topicOptions(container, ids, selected) {
-  container.replaceChildren(...ordered(new Set(ids)).map(id => {
-    const checkbox = element("input", { type: "checkbox", value: id, checked: selected.has(id) });
-    return element("label", { className: "check", title: topics.get(id).path }, checkbox, " " + topicName(id));
-  }));
-}
-
 async function api(path, method = "GET", data) {
   const response = await fetch(path, {
     method,
@@ -446,9 +439,6 @@ async function refresh() {
   if (generation !== epoch || call !== refreshSequence) return;
   const { draft } = detail;
   const fresh = !current || current.draft.id !== draft.id;
-  // Preserve an unsaved brief while polling.
-  const input = get("brief").elements.brief;
-  if (fresh || input.value === current.draft.brief) input.value = draft.brief;
   if (current?.draft.version === draft.version && !draft.diagnostics) draft.diagnostics = current.draft.diagnostics;
   const { curriculum } = detail;
   if (fresh) {
@@ -460,8 +450,6 @@ async function refresh() {
   if (fresh || (!pendingSaves && placed(curriculum) !== placed(current.curriculum))) {
     selectedTopics = new Map(curriculum.placements.map(id => [id, curriculum.relevance[id] ?? DEFAULT_RELEVANCE]));
     syncPicker();
-    const visibleTopics = fresh ? new Set(curriculum.placements) : new Set([...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value));
-    topicOptions(get("catalog-topics"), curriculum.placements, visibleTopics);
     if (fresh) {
       const first = curriculum.placements.find(id => topics.has(id));
       showEdition(first ? topics.get(first).edition : editions.keys().next().value);
@@ -506,12 +494,6 @@ get("create").onsubmit = event => {
     await openDraft(draft.id);
   }, "Entwurf angelegt.");
 };
-get("brief").onsubmit = event => {
-  event.preventDefault();
-  const { id } = current.draft;
-  const data = Object.fromEntries(new FormData(event.currentTarget));
-  mutate(() => api(`/api/drafts/${id}/brief`, "PUT", data), "Auftrag gespeichert.");
-};
 get("publish").onclick = () => {
   const { id, version } = current.draft;
   mutate(() => api(`/api/drafts/${id}/publish`, "POST", { version }), "Übung veröffentlicht.");
@@ -533,10 +515,6 @@ get("preview-again").onclick = async () => {
   }
 };
 get("copy-link").onclick = () => copy(current.link.url, "Link kopiert.");
-get("copy-prompt").onclick = () => {
-  const { id, title, brief } = current.draft;
-  copy(`Bearbeite meinen Thia-Entwurf „${title}“ (${id}) über den Connector. Auftrag: ${brief}`, "Auftrag kopiert.");
-};
 get("copy-endpoint").onclick = () => copy(get("endpoint").value, "Adresse kopiert.");
 
 async function connections() {
@@ -567,9 +545,8 @@ get("topic-search").oninput = filterPicker;
 get("catalog-publish").onsubmit = event => {
   event.preventDefault();
   const { id, version } = current.draft;
-  const entries = [...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value);
   const { byline, consent } = event.currentTarget.elements;
-  mutate(() => api(`/api/drafts/${id}/catalog`, "POST", { version, entries, byline: byline.value, consent: consent.checked }), "Im Katalog veröffentlicht.");
+  mutate(() => api(`/api/drafts/${id}/catalog`, "POST", { version, byline: byline.value, consent: consent.checked }), "Im Katalog veröffentlicht.");
 };
 get("withdraw").onclick = () => mutate(() => api(`/api/drafts/${chosen}/catalog`, "DELETE"), "Eintrag zurückgezogen.");
 

@@ -3,7 +3,7 @@ use axum::{
     extract::{Path, State},
     http::{HeaderMap, HeaderValue, StatusCode, header},
     response::{Html, IntoResponse, Redirect, Response},
-    routing::{get, post, put},
+    routing::{get, post},
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -79,14 +79,8 @@ async fn drafts(State(app): State<App>, Teacher(teacher): Teacher) -> Result<Jso
 }
 
 #[derive(Deserialize)]
-struct Brief {
-    brief: String,
-}
-
-#[derive(Deserialize)]
 struct NewDraft {
     title: String,
-    brief: String,
 }
 
 async fn create(
@@ -98,20 +92,8 @@ async fn create(
     auth::cookie_mutation(&app, &headers)?;
     Ok((
         StatusCode::CREATED,
-        Json(json!({"id": app.db.create(&teacher, &data.title, &data.brief)?})),
+        Json(json!({"id": app.db.create(&teacher, &data.title, "")?})),
     ))
-}
-
-async fn update_brief(
-    State(app): State<App>,
-    Teacher(teacher): Teacher,
-    headers: HeaderMap,
-    Path(id): Path<String>,
-    Json(data): Json<Brief>,
-) -> Result<StatusCode> {
-    auth::cookie_mutation(&app, &headers)?;
-    app.db.brief(&teacher, &id, &data.brief)?;
-    Ok(StatusCode::NO_CONTENT)
 }
 
 async fn details(
@@ -228,7 +210,6 @@ pub fn routes() -> Router<App> {
         )
         .route("/api/drafts", get(drafts).post(create))
         .route("/api/drafts/{id}", get(details))
-        .route("/api/drafts/{id}/brief", put(update_brief))
         .route("/api/drafts/{id}/publish", post(publish))
         .route("/api/drafts/{id}/disable", post(disable))
         .route("/api/drafts/{id}/diagnostics", post(diagnostics))

@@ -110,7 +110,7 @@ impl Db {
         let brief = brief.trim();
         if title.is_empty() || title.chars().count() > 120 || brief.len() > 20_000 {
             return Err(Error::bad(
-                "Titel (1–120 Zeichen) und Auftrag (bis 20.000 Byte) prüfen.",
+                "Der Titel braucht 1 bis 120 Zeichen, ein Auftrag höchstens 20.000 Byte.",
             ));
         }
         let id = token();
@@ -136,20 +136,6 @@ impl Db {
             return Err(stale());
         }
         Ok(version + 1)
-    }
-
-    pub fn brief(&self, teacher: &str, id: &str, brief: &str) -> Result<()> {
-        if brief.len() > 20_000 {
-            return Err(Error::bad("Der Auftrag darf bis zu 20.000 Byte enthalten."));
-        }
-        if self.conn().execute(
-            "UPDATE drafts SET brief = ?1 WHERE teacher = ?2 AND id = ?3",
-            params![brief.trim(), teacher, id],
-        )? == 0
-        {
-            return Err(Error::missing());
-        }
-        Ok(())
     }
 
     pub fn link(&self, teacher: &str, id: &str) -> Result<Option<Link>> {
