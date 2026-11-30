@@ -65,7 +65,17 @@ async fn csp(
 }
 
 async fn drafts(State(app): State<App>, Teacher(teacher): Teacher) -> Result<Json<Value>> {
-    Ok(Json(json!(app.db.list(&teacher)?)))
+    let drafts = app.db.list(&teacher)?;
+    let db = app.db.conn();
+    let summaries = drafts
+        .iter()
+        .map(|draft| {
+            let mut summary = json!(draft);
+            summary["placements"] = json!(crate::catalog::draft_placements(&db, &draft.id)?);
+            Ok(summary)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    Ok(Json(json!(summaries)))
 }
 
 #[derive(Deserialize)]
@@ -114,6 +124,7 @@ async fn details(
     let checked = project::bundle(&draft.files);
     Ok(Json(json!({
         "draft": draft,
+        "curriculum": crate::catalog::draft_metadata(&app.db.conn(), &id)?,
         "link": link.map(|link| json!({
             "url": format!("{}/l/{}", app.lesson, link.id),
             "enabled": link.enabled,

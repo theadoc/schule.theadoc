@@ -78,7 +78,7 @@ async fn preview(
     Ok(frame(&app.teacher, &draft.0, &package, true))
 }
 
-fn frame(parent: &str, title: &str, package: &Package, preview: bool) -> Response {
+pub(crate) fn frame(parent: &str, title: &str, package: &Package, preview: bool) -> Response {
     let nonce = token();
     let config = json!({
         "parent": parent, "css": package.css, "source": package.script,
@@ -195,6 +195,10 @@ pub fn routes() -> Router<App> {
         .route("/l/{id}", get(player))
         .route("/l/{id}/{revision}/frame", get(published_frame))
         .route("/preview/{id}", get(preview))
+        .route(
+            "/catalog/{id}/{revision}/frame",
+            get(crate::catalog::preview),
+        )
         .route(
             "/player.js",
             get(|| async {

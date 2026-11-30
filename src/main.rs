@@ -1,4 +1,5 @@
 mod auth;
+mod catalog;
 mod db;
 mod lesson;
 mod mcp;
@@ -131,15 +132,23 @@ fn origin(setting: &str, default: &str) -> std::result::Result<Url, Box<dyn std:
 }
 
 async fn headers(request: Request, next: Next) -> Response {
+    let path = request.uri().path();
+    let catalog_page = path == "/catalog"
+        || path
+            .strip_prefix("/catalog/")
+            .is_some_and(|id| !id.contains('/'));
     let mut response = next.run(request).await;
+    let indexable = catalog_page && response.status() == StatusCode::OK;
     let h = response.headers_mut();
     h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
     h.entry(header::REFERRER_POLICY)
         .or_insert(HeaderValue::from_static("no-referrer"));
-    h.insert(
-        "x-robots-tag",
-        HeaderValue::from_static("noindex, nofollow"),
-    );
+    if !indexable {
+        h.insert(
+            "x-robots-tag",
+            HeaderValue::from_static("noindex, nofollow"),
+        );
+    }
     h.insert(
         "x-content-type-options",
         HeaderValue::from_static("nosniff"),
@@ -218,6 +227,7 @@ fn routers(app: &App) -> (Router, Router) {
     let teacher_router = workshop::with_csp(
         Router::new()
             .merge(workshop::routes())
+            .merge(catalog::routes())
             .merge(auth::routes())
             .merge(oauth::routes())
             .merge(mcp::routes()),

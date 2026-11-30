@@ -164,7 +164,13 @@ fn next_query(next: &str) -> String {
 }
 
 fn login_next(next: &str) -> &str {
-    if next.starts_with("/oauth/authorize?") && !next.chars().any(char::is_control) {
+    let catalog = next.strip_prefix("/catalog/").is_some_and(|id| {
+        !id.is_empty()
+            && id
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+    });
+    if catalog || (next.starts_with("/oauth/authorize?") && !next.chars().any(char::is_control)) {
         next
     } else {
         "/workshop"

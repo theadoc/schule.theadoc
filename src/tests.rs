@@ -764,3 +764,36 @@ async fn email_signup_creates_account_and_session() {
     .await;
     assert_eq!(res.status(), StatusCode::SEE_OTHER);
 }
+
+#[test]
+fn demo_projects_bundle_and_reference_seeded_topics() {
+    let db = db::Db::open(":memory:").unwrap();
+    catalog::initialize(&mut db.conn()).unwrap();
+    let db = db.conn();
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("demos");
+    for slug in ["runden", "brueche", "symmetrie"] {
+        let dir = root.join(slug);
+        let metadata: Value =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("draft.json")).unwrap())
+                .unwrap();
+        let entry = metadata["entry"].as_str().unwrap();
+        assert!(
+            db.query_row(
+                "SELECT EXISTS(SELECT 1 FROM curriculum_entries WHERE id=?1)",
+                [entry],
+                |r| r.get::<_, bool>(0)
+            )
+            .unwrap()
+        );
+        let files = ["index.html", "exercise.js", "lesson.json"]
+            .into_iter()
+            .map(|name| {
+                (
+                    name.to_string(),
+                    std::fs::read_to_string(dir.join(name)).unwrap(),
+                )
+            })
+            .collect();
+        project::bundle(&files).unwrap_or_else(|error| panic!("{slug}: {error}"));
+    }
+}

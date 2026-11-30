@@ -69,7 +69,7 @@ async function eventually(assertion) {
 
 async function response(request, status) {
   const result = await request;
-  assert.equal(result.status, status, await result.clone().text());
+  assert.equal(typeof result.status === "function" ? result.status() : result.status, status, await (result.clone?.() ?? result).text());
   return result;
 }
 
@@ -333,6 +333,47 @@ fetch(${JSON.stringify(teacher + "/network-check")})
     await pupil.reload();
     await ready(pupil);
     assert.equal(await activity(pupil).getByLabel("Deine Antwort").inputValue(), "");
+  });
+
+  await t.test("catalog preview, stale copy, and independent student link", async catalogTest => {
+    const endpoint = teacher + "/api/drafts/" + draft;
+    const entry = "outline-entry-07fab0dd660c0d97";
+    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { entries: [entry] } }), 204);
+    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { entries: ["unknown"] } }), 400);
+    const listing = async () => (await (await response(workshop.request.post(endpoint + "/catalog", {
+      headers: origin, data: { version, entries: [entry], byline: "Thia Interaktiv", consent: true },
+    }), 200)).json()).id;
+    const id = await listing();
+    const url = teacher + "/catalog/" + id;
+    const visitor = await browser.newContext();
+    catalogTest.after(() => visitor.close());
+    const demo = await visitor.newPage();
+    await demo.goto(url);
+    await ready(demo);
+    await activity(demo).getByLabel("Deine Antwort").fill("1/2");
+    await activity(demo).getByRole("button", { name: "Antwort prüfen" }).click();
+    await activity(demo).getByText("Richtig!", { exact: false }).waitFor();
+    const oldFrame = await demo.locator("iframe").getAttribute("src");
+    await otherWorkshop.goto(url);
+    const stale = await otherWorkshop.locator('input[name="revision"]').getAttribute("value");
+    assert.equal(await listing(), id);
+    await response(fetch(oldFrame), 404);
+    await response(otherWorkshop.request.post(url + "/copy", {
+      headers: origin, form: { revision: stale },
+    }), 409);
+    await otherWorkshop.reload();
+    await otherWorkshop.getByRole("button", { name: "In meine Werkstatt übernehmen" }).click();
+    await otherWorkshop.getByText("Übernommen von Thia Interaktiv").waitFor();
+    await ready(otherWorkshop);
+    await otherWorkshop.getByRole("button", { name: "Veröffentlichen", exact: true }).click();
+    const link = otherWorkshop.getByRole("link", { name: "Übung öffnen" });
+    await link.waitFor();
+    const copied = await link.getAttribute("href");
+    assert.notEqual(copied, share);
+    await response(workshop.request.delete(endpoint + "/catalog", { headers: origin }), 204);
+    await response(fetch(url), 404);
+    await response(fetch(copied), 200);
+    await demo.close();
   });
 
   await t.test("disable public revision URLs and revoke connector access", async () => {

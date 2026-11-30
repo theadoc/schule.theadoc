@@ -9,6 +9,39 @@ let previewVersion;
 let timeout;
 let previewReady = false;
 let busy = false;
+const topics = new Map();
+let selectedTopics = new Set();
+
+function topicOptions(container, ids, selected, onChange) {
+  container.replaceChildren(...ids.map(id => {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = id;
+    checkbox.checked = selected.has(id);
+    if (onChange) checkbox.onchange = () => onChange(id, checkbox.checked);
+    label.append(checkbox, " " + topics.get(id).path);
+    return label;
+  }));
+}
+
+function renderPicker() {
+  const search = get("topic-search").value.trim().toLocaleLowerCase("de");
+  const ids = [...topics.keys()].filter(id => selectedTopics.has(id) || topics.get(id).path.toLocaleLowerCase("de").includes(search));
+  topicOptions(get("topic-picker"), ids, selectedTopics, (id, checked) => {
+    if (checked) selectedTopics.add(id);
+    else selectedTopics.delete(id);
+  });
+}
+
+function includesTopic(entry, topic) {
+  while (entry) {
+    if (entry === topic) return true;
+    entry = topics.get(entry)?.parent;
+  }
+  return false;
+}
+
 
 async function api(path, method = "GET", data) {
   const response = await fetch(path, {
@@ -61,7 +94,9 @@ function openDraft(id) {
 
 function updateSharing() {
   if (!current) return;
-  const { draft, link } = current;
+  const { draft, link, curriculum } = current;
+  get("list-exercise").disabled = busy || !previewReady || !!draft.diagnostics || !curriculum.placements.length;
+  get("withdraw").disabled = busy;
   get("publish").disabled = busy || !previewReady || !!draft.diagnostics || (link?.enabled && link.version === draft.version);
   get("disable").disabled = busy;
   get("publish").textContent = link ? "Erneut veröffentlichen" : "Veröffentlichen";
@@ -136,10 +171,12 @@ async function refresh() {
   if (generation !== epoch || call !== refreshSequence) return;
   if (chosen && !list.some(draft => draft.id === chosen)) return openDraft(null);
   const nav = get("drafts");
-  const listKey = JSON.stringify(list.map(draft => [draft.id, draft.title, draft.id === chosen]));
+  const topic = get("topic-filter").value;
+  const visible = topic ? list.filter(draft => draft.placements.some(id => includesTopic(id, topic))) : list;
+  const listKey = JSON.stringify(visible.map(draft => [draft.id, draft.title, draft.id === chosen]));
   if (nav.dataset.list !== listKey) {
     nav.dataset.list = listKey;
-    nav.replaceChildren(...list.map(draft => {
+    nav.replaceChildren(...visible.map(draft => {
       const item = document.createElement("button");
       item.type = "button";
       item.className = "draft";
@@ -159,6 +196,21 @@ async function refresh() {
   const input = get("brief").elements.brief;
   if (fresh || input.value === current.draft.brief) input.value = draft.brief;
   if (current?.draft.version === draft.version && !draft.diagnostics) draft.diagnostics = current.draft.diagnostics;
+  const { curriculum } = detail;
+  if (fresh) {
+    get("topic-search").value = "";
+    get("catalog-publish").reset();
+  }
+  if (fresh || JSON.stringify(curriculum.placements) !== JSON.stringify(current.curriculum.placements)) {
+    selectedTopics = new Set(curriculum.placements);
+    renderPicker();
+    const visibleTopics = fresh ? selectedTopics : new Set([...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value));
+    topicOptions(get("catalog-topics"), curriculum.placements, visibleTopics);
+  }
+  get("catalog-actions").hidden = !curriculum.listing;
+  if (curriculum.listing) get("catalog-link").href = "/catalog/" + curriculum.listing;
+  get("source-byline").hidden = !curriculum.source;
+  get("source-byline").textContent = curriculum.source ? "Übernommen von " + curriculum.source : "";
   current = detail;
   get("selected").hidden = false;
   get("title").textContent = draft.title;
@@ -251,5 +303,29 @@ async function connections() {
 
 api("/api/connector").then(({ url }) => { get("endpoint").value = url; }).catch(showError);
 connections().catch(showError);
-refresh().catch(showError);
-setInterval(() => { if (!busy && !document.hidden) refresh().catch(showError); }, 2500);
+get("topic-search").oninput = renderPicker;
+get("topic-filter").onchange = () => refresh().catch(showError);
+get("placements").onsubmit = event => {
+  event.preventDefault();
+  mutate(() => api(`/api/drafts/${chosen}/placements`, "PUT", { entries: [...selectedTopics] }), "Lehrplanthemen gespeichert.");
+};
+get("catalog-publish").onsubmit = event => {
+  event.preventDefault();
+  const { id, version } = current.draft;
+  const entries = [...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value);
+  const { byline, consent } = event.currentTarget.elements;
+  mutate(() => api(`/api/drafts/${id}/catalog`, "POST", { version, entries, byline: byline.value, consent: consent.checked }), "Im Katalog veröffentlicht.");
+};
+get("withdraw").onclick = () => mutate(() => api(`/api/drafts/${chosen}/catalog`, "DELETE"), "Eintrag zurückgezogen.");
+
+api("/api/curriculum").then(({ label, entries }) => {
+  get("curriculum-label").textContent = label;
+  for (const entry of entries) {
+    const parent = topics.get(entry.parent);
+    const path = parent ? parent.path + " › " + entry.label : entry.label;
+    topics.set(entry.id, { parent: entry.parent, path });
+    get("topic-filter").add(new Option(path, entry.id));
+  }
+  return refresh();
+}).catch(showError);
+setInterval(() => { if (topics.size && !busy && !document.hidden) refresh().catch(showError); }, 2500);

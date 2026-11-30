@@ -33,3 +33,9 @@ label { display: block; margin: 0 0 .8rem; }
 .login { width: min(100% - 2rem, 29rem); margin: 10vh auto 2rem; }
 [hidden] { display: none !important; }
 @media (max-width: 740px) { .layout { grid-template-columns: 1fr; } }
+
+#topic-picker { max-height: 18rem; overflow: auto; }
+#topic-picker label, #catalog-topics label { display: flex; align-items: baseline; gap: .4rem; }
+#topic-picker input, #catalog-publish input[type="checkbox"] { width: auto; }
+select { display: block; max-width: 100%; font: inherit; }
+body > main.work { width: min(100% - 2rem, 60rem); margin: 2rem auto; }

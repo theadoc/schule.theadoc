@@ -54,3 +54,25 @@ npm test
 ```
 
 Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporären Lehrkraftkonten. Er verwendet standardmäßig `target/debug/thia-interaktiv`. `THIA_BINARY` und `THIA_BROWSER` können eigene Pfade für Dienst und Chromium angeben. Die durchgeführten Prüfungen stehen im [Implementierungsplan](implementation_plan.md).
+
+## Übungskatalog und Demos
+
+Die Werkstatt kann Entwürfe anhand der Lernbereiche aus dem niedersächsischen
+Kerncurriculum Mathematik von 2015 (Gymnasium 5–10, Kapitel 3.3) ablegen und filtern.
+Die mitgelieferte Baumstruktur stammt aus der Gestalts-Aufbereitung von CuVo
+(Quelle und Umfang sind im Katalog angegeben). Eine Katalogfreigabe enthält eine
+Auswahl der gespeicherten Themen sowie einen öffentlichen Namen. Lehrkräfte
+übernehmen den veröffentlichten Stand in ihre Werkstatt und erstellen dort
+bei Bedarf einen eigenen Link für Lernende.
+
+Für die Demos unter `demos/` zuerst ein reguläres Konto mit dem vorhandenen
+`teacher`-Kommando anlegen. Auf Staging und anschließend in Produktion pro Demo:
+
+1. Titel und Auftrag aus `draft.json` als Entwurf anlegen.
+2. Über den verbundenen Agenten `index.html`, `exercise.js` und `lesson.json`
+   unverändert schreiben lassen und `check` ausführen.
+3. Den in `draft.json` angegebenen Lehrplaneintrag auswählen und speichern.
+4. Vorschau ausprobieren und mit dem öffentlichen Namen **Thia Interaktiv**
+   im Katalog veröffentlichen.
+5. Die Katalogseite ausgeloggt öffnen und mit einem separaten Lehrkraftkonto
+   die Übernahme sowie den eigenen Link prüfen.

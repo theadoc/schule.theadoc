@@ -76,9 +76,10 @@ impl Db {
         {
             std::fs::create_dir_all(parent)?;
         }
-        let db = Connection::open(path)?;
+        let mut db = Connection::open(path)?;
         db.busy_timeout(std::time::Duration::from_secs(5))?;
         db.execute_batch(SCHEMA)?;
+        crate::catalog::initialize(&mut db)?;
         Ok(Self(Mutex::new(db)))
     }
 

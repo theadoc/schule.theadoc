@@ -1,11 +1,13 @@
 <header class="top">
   <a href="/workshop">Thia Interaktiv</a>
+  <a href="/catalog">Übungskatalog</a>
   <form action="/logout" method="post"><button class="quiet">Abmelden</button></form>
 </header>
 <main class="layout">
   <aside class="sidebar">
     <h1>Workshop</h1>
     <h2>Entwürfe</h2>
+    <label>Nach Thema filtern <select id="topic-filter"><option value="">Alle Themen</option></select></label>
     <nav id="drafts" aria-label="Entwürfe"></nav>
     <details id="new-draft">
       <summary>Neuer Entwurf</summary>
@@ -40,6 +42,15 @@
         <div id="frame-slot"></div>
         <button id="preview-again" type="button" class="quiet" hidden>Vorschau neu starten</button>
       </section>
+      <details>
+        <summary>Lehrplanthemen</summary>
+        <p id="curriculum-label"></p>
+        <form id="placements">
+          <label>Themen suchen <input id="topic-search" type="search"></label>
+          <div id="topic-picker"></div>
+          <button>Lehrplanthemen speichern</button>
+        </form>
+      </details>
       <section class="sharing" aria-labelledby="sharing-title">
         <h3 id="sharing-title">Freigabe</h3>
         <p id="link-status" role="status"></p>
@@ -49,6 +60,18 @@
           <button id="publish" type="button">Veröffentlichen</button>
           <button id="disable" type="button" class="quiet" hidden>Link deaktivieren</button>
         </div>
+      </section>
+      <section class="sharing">
+        <h3>Übungskatalog</h3>
+        <p id="source-byline" hidden></p>
+        <p id="catalog-actions" hidden><a id="catalog-link">Eintrag ansehen</a>
+          <button id="withdraw" type="button" class="quiet">Eintrag zurückziehen</button></p>
+        <form id="catalog-publish">
+          <label>Öffentlicher Name <input name="byline" maxlength="100" required></label>
+          <fieldset><legend>Öffentliche Lehrplanthemen</legend><div id="catalog-topics"></div></fieldset>
+          <label><input name="consent" type="checkbox" required> Andere Lehrkräfte dürfen diese Übung samt Auftrag und bearbeitbaren Dateien übernehmen, anpassen und mit Lernenden teilen.</label>
+          <button id="list-exercise">Im Katalog veröffentlichen</button>
+        </form>
       </section>
     </div>
   </section>

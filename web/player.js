@@ -28,7 +28,7 @@ addEventListener("message", event => {
     started = true;
     let progress = null;
     try {
-      const source = localStorage.getItem(key);
+      const source = key && localStorage.getItem(key);
       if (source) progress = JSON.parse(source);
     } catch {
       storageNotice();
@@ -46,7 +46,7 @@ addEventListener("message", event => {
   } else if (started && type === "thia:save" && typeof json === "string" && new TextEncoder().encode(json).length <= 16384) {
     try {
       JSON.parse(json);
-      localStorage.setItem(key, json);
+      if (key) localStorage.setItem(key, json);
     } catch {
       storageNotice();
     }
