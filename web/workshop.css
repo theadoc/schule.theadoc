@@ -83,13 +83,20 @@ legend { padding: 0; margin-bottom: .4rem; font-weight: 500; }
 }
 .tag.subject { background: var(--subject-tint); border-color: transparent; color: var(--subject); font-weight: 650; }
 .chip {
-  padding: .2rem .35rem .2rem .7rem; border-radius: 1rem; font-size: .875rem; font-weight: 450;
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .2rem .3rem .2rem .7rem; border-radius: 1rem; font-size: .875rem; font-weight: 450;
   background: var(--subject-tint); color: var(--ink); border: 1px solid transparent;
   border-left: 3px solid var(--subject); text-align: left;
 }
-.chip:hover { background: var(--subject-tint); border-color: var(--subject); border-left-width: 3px; }
-.chip .remove { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; color: var(--muted); }
-.chip:hover .remove { background: var(--surface); color: var(--danger); }
+.chip:hover, .chip:focus-within { border-color: var(--subject); border-left-width: 3px; }
+.chip select { display: inline-block; width: auto; margin: 0; padding: .05rem .3rem; font-size: .8rem; border-radius: 1rem; background: var(--surface); }
+.chip button.remove {
+  display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; padding: 0; border-radius: 50%;
+  background: transparent; border: 0; color: var(--muted); line-height: 1;
+}
+.chip button.remove:hover, .chip button.remove:focus-visible { background: var(--surface); color: var(--danger); }
+.tag.fit { background: var(--surface); }
+.tag.fit[data-level="3"] { background: var(--accent-tint); border-color: transparent; color: var(--accent-ink); font-weight: 600; }
 
 /* ---------- Page chrome ---------- */
 .top {

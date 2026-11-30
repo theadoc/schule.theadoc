@@ -156,6 +156,20 @@ pub fn breadcrumb(id: &str) -> Option<String> {
     Some(parts.join(" › "))
 }
 
+/// Entries whose breadcrumb contains every word of `query` (case-insensitive),
+/// optionally limited to a scope (edition or entry), in curriculum order.
+pub fn search(query: &str, scope: Option<&str>) -> Vec<&'static Entry> {
+    let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
+    all()
+        .into_iter()
+        .filter(|e| scope.is_none_or(|s| e.id != s && within(&e.id, s)))
+        .filter(|e| {
+            let path = breadcrumb(&e.id).unwrap_or_default().to_lowercase();
+            words.iter().all(|w| path.contains(w.as_str()))
+        })
+        .collect()
+}
+
 /// Mirrors the bundled curricula into SQLite. Labels and positions follow the
 /// bundled files; entries that disappeared from them stay so that existing
 /// placements remain valid.

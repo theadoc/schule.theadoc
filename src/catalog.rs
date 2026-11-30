@@ -24,7 +24,94 @@ use crate::{
 
 pub fn initialize(db: &mut Connection) -> std::result::Result<(), Box<dyn std::error::Error>> {
     db.execute_batch(include_str!("catalog.sql"))?;
+    for table in ["draft_curriculum_entries", "catalog_revision_entries"] {
+        let present: bool = db.query_row(
+            "SELECT EXISTS(SELECT 1 FROM pragma_table_info(?1) WHERE name='relevance')",
+            [table],
+            |r| r.get(0),
+        )?;
+        if !present {
+            db.execute_batch(&format!(
+                "ALTER TABLE {table} ADD COLUMN relevance INTEGER NOT NULL DEFAULT {DEFAULT_RELEVANCE} CHECK (relevance BETWEEN 1 AND 3)"
+            ))?;
+        }
+    }
     curriculum::sync(db)?;
+    Ok(())
+}
+
+/// How closely an exercise fits a curriculum entry it is placed on, as the
+/// author judges it. Stored as 1–3; new placements start in the middle. The
+/// author's level is meant to serve later as the prior of a Bayesian average
+/// over other teachers' ratings.
+pub const RELEVANCE: [(u8, &str, &str); 3] = [
+    (
+        3,
+        "Kernthema",
+        "Die Übung zielt genau auf diese Kompetenz; eine Lehrkraft würde sie gezielt dafür einsetzen.",
+    ),
+    (
+        2,
+        "Passt dazu",
+        "Die Übung trainiert die Kompetenz deutlich mit, aber nur teilweise oder nicht als Schwerpunkt.",
+    ),
+    (
+        1,
+        "Am Rande",
+        "Die Übung berührt das Thema nur nebenbei, etwa als Anwendung oder Kontext.",
+    ),
+];
+pub const DEFAULT_RELEVANCE: u8 = 2;
+
+pub fn relevance_label(level: u8) -> &'static str {
+    RELEVANCE
+        .iter()
+        .find(|(l, ..)| *l == level)
+        .map_or("", |(_, label, _)| label)
+}
+
+const fn default_relevance() -> u8 {
+    DEFAULT_RELEVANCE
+}
+
+#[derive(Deserialize)]
+pub struct Placement {
+    pub entry: String,
+    #[serde(default = "default_relevance")]
+    pub relevance: u8,
+}
+
+/// Replaces a draft's placements. Year-group roots cannot be chosen; a repeated
+/// entry keeps its last level.
+pub fn save_placements(
+    db: &mut Connection,
+    teacher: &str,
+    draft: &str,
+    placements: Vec<Placement>,
+) -> Result<()> {
+    let placements: std::collections::BTreeMap<_, _> = placements
+        .into_iter()
+        .map(|p| (p.entry, p.relevance))
+        .collect();
+    if placements.values().any(|level| !(1..=3).contains(level)) {
+        return Err(Error::bad("Die Passung muss 1, 2 oder 3 sein."));
+    }
+    let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    owned(&tx, teacher, draft)?;
+    tx.execute(
+        "DELETE FROM draft_curriculum_entries WHERE draft=?1",
+        [draft],
+    )?;
+    for (entry, relevance) in placements {
+        if tx.execute(
+            "INSERT INTO draft_curriculum_entries SELECT ?1,id,?3 FROM curriculum_entries WHERE id=?2 AND parent IS NOT NULL",
+            params![draft, entry, relevance],
+        )? == 0
+        {
+            return Err(Error::bad(format!("Unbekannter Lehrplaneintrag: {entry}")));
+        }
+    }
+    tx.commit()?;
     Ok(())
 }
 
@@ -58,6 +145,8 @@ struct Demo {
     title: String,
     brief: String,
     entry: String,
+    #[serde(default = "default_relevance")]
+    relevance: u8,
 }
 
 /// Creates or updates the bundled demo drafts for a teacher, tags them and
@@ -120,8 +209,8 @@ pub fn seed_demos(
             [&draft],
         )?;
         if tx.execute(
-            "INSERT INTO draft_curriculum_entries SELECT ?1,id FROM curriculum_entries WHERE id=?2",
-            params![draft, demo.entry],
+            "INSERT INTO draft_curriculum_entries SELECT ?1,id,?3 FROM curriculum_entries WHERE id=?2",
+            params![draft, demo.entry, demo.relevance],
         )? == 0
         {
             return Err(
@@ -134,8 +223,8 @@ pub fn seed_demos(
             params![revision, package, DEMO_BYLINE, draft],
         )?;
         tx.execute(
-            "INSERT INTO catalog_revision_entries VALUES (?1,?2)",
-            params![revision, demo.entry],
+            "INSERT INTO catalog_revision_entries VALUES (?1,?2,?3)",
+            params![revision, demo.entry, demo.relevance],
         )?;
         let listing: String = tx.query_row(
             "INSERT INTO catalog_listings VALUES (?1,?2,?3,1)
@@ -195,16 +284,30 @@ async fn topics(State(app): State<App>, Teacher(_): Teacher) -> Result<Json<Valu
     })))
 }
 
-pub fn draft_placements(db: &Connection, id: &str) -> Result<Vec<String>> {
-    let mut query =
-        db.prepare("SELECT entry FROM draft_curriculum_entries WHERE draft=?1 ORDER BY entry")?;
+/// A draft's placements with their relevance, ordered by entry id.
+pub fn draft_relevance(db: &Connection, id: &str) -> Result<Vec<(String, u8)>> {
+    let mut query = db.prepare(
+        "SELECT entry, relevance FROM draft_curriculum_entries WHERE draft=?1 ORDER BY entry",
+    )?;
     Ok(query
-        .query_map([id], |r| r.get::<_, String>(0))?
+        .query_map([id], |r| Ok((r.get(0)?, r.get(1)?)))?
         .collect::<rusqlite::Result<_>>()?)
 }
 
+pub fn draft_placements(db: &Connection, id: &str) -> Result<Vec<String>> {
+    Ok(draft_relevance(db, id)?
+        .into_iter()
+        .map(|(entry, _)| entry)
+        .collect())
+}
+
 pub fn draft_metadata(db: &Connection, id: &str) -> Result<Value> {
-    let placements = draft_placements(db, id)?;
+    let relevance = draft_relevance(db, id)?;
+    let placements: Vec<_> = relevance.iter().map(|(entry, _)| entry).collect();
+    let relevance: serde_json::Map<_, _> = relevance
+        .iter()
+        .map(|(entry, level)| (entry.clone(), json!(level)))
+        .collect();
     let listing = db
         .query_row(
             "SELECT id FROM catalog_listings WHERE draft=?1 AND enabled=1",
@@ -213,12 +316,12 @@ pub fn draft_metadata(db: &Connection, id: &str) -> Result<Value> {
         )
         .optional()?;
     let source = db.query_row("SELECT r.byline FROM catalog_copies c JOIN catalog_revisions r ON r.id=c.source WHERE c.draft=?1", [id], |r| r.get::<_,String>(0)).optional()?;
-    Ok(json!({"placements":placements,"listing":listing,"source":source}))
+    Ok(json!({"placements":placements,"relevance":relevance,"listing":listing,"source":source}))
 }
 
 #[derive(Deserialize)]
 struct Placements {
-    entries: Vec<String>,
+    placements: Vec<Placement>,
 }
 
 async fn place(
@@ -229,24 +332,7 @@ async fn place(
     Json(data): Json<Placements>,
 ) -> Result<StatusCode> {
     auth::cookie_mutation(&app, &headers)?;
-    let mut db = app.db.conn();
-    let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
-    owned(&tx, &teacher, &id)?;
-    tx.execute("DELETE FROM draft_curriculum_entries WHERE draft=?1", [&id])?;
-    for entry in data
-        .entries
-        .into_iter()
-        .collect::<std::collections::BTreeSet<_>>()
-    {
-        if tx.execute(
-            "INSERT INTO draft_curriculum_entries SELECT ?1,id FROM curriculum_entries WHERE id=?2",
-            params![id, entry],
-        )? == 0
-        {
-            return Err(Error::bad("Unbekannter Lehrplaneintrag."));
-        }
-    }
-    tx.commit()?;
+    save_placements(&mut app.db.conn(), &teacher, &id, data.placements)?;
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -301,7 +387,7 @@ async fn publish(
         .into_iter()
         .collect::<std::collections::BTreeSet<_>>()
     {
-        if tx.execute("INSERT INTO catalog_revision_entries SELECT ?1,entry FROM draft_curriculum_entries WHERE draft=?2 AND entry=?3",
+        if tx.execute("INSERT INTO catalog_revision_entries SELECT ?1,entry,relevance FROM draft_curriculum_entries WHERE draft=?2 AND entry=?3",
             params![revision,id,entry])? == 0 {
             return Err(Error::bad("Speichere die ausgewählten Themen zuerst im Entwurf."));
         }
@@ -504,20 +590,27 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         None => body.push_str("<h2>Alle Übungen</h2>"),
     }
 
-    let mut placements: HashMap<String, Vec<String>> = HashMap::new();
+    let mut placements: HashMap<String, Vec<(String, u8)>> = HashMap::new();
     let mut query = db.prepare(
-        "SELECT l.id, p.entry FROM catalog_listings l
+        "SELECT l.id, p.entry, p.relevance FROM catalog_listings l
         JOIN catalog_revision_entries p ON p.revision=l.revision WHERE l.enabled=1 ORDER BY p.entry",
     )?;
-    for row in query.query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)))? {
-        let (listing, entry) = row?;
-        placements.entry(listing).or_default().push(entry);
+    for row in query.query_map([], |r| {
+        Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?, r.get(2)?))
+    })? {
+        let (listing, entry, relevance) = row?;
+        placements
+            .entry(listing)
+            .or_default()
+            .push((entry, relevance));
     }
     let mut query = db.prepare(
         "SELECT l.id, r.title, r.byline FROM catalog_listings l
         JOIN catalog_revisions r ON r.id=l.revision WHERE l.enabled=1 ORDER BY r.title, l.id",
     )?;
-    let mut cards = String::new();
+    // Within a topic, exercises placed there with the closest fit come first;
+    // ties keep alphabetical order.
+    let mut listed = Vec::new();
     for row in query.query_map([], |r| {
         Ok((
             r.get::<_, String>(0)?,
@@ -526,13 +619,32 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         ))
     })? {
         let (id, title, byline) = row?;
-        let entries = placements.remove(&id).unwrap_or_default();
-        if selected.is_some_and(|scope| !entries.iter().any(|e| curriculum::within(e, scope))) {
-            continue;
-        }
+        let placed = placements.remove(&id).unwrap_or_default();
+        let best = placed
+            .iter()
+            .filter(|(e, _)| selected.is_none_or(|scope| curriculum::within(e, scope)))
+            .map(|&(_, level)| level)
+            .max();
+        let Some(best) = best else { continue };
+        let entries: Vec<String> = placed.into_iter().map(|(e, _)| e).collect();
+        listed.push((best, id, title, byline, entries));
+    }
+    if selected.is_some() {
+        listed.sort_by_key(|&(best, ..)| std::cmp::Reverse(best));
+    }
+    let mut cards = String::new();
+    for (best, id, title, byline, entries) in listed {
+        let fit = if selected.is_some() && best != DEFAULT_RELEVANCE {
+            format!(
+                r#" <span class="tag fit" data-level="{best}" title="Passung zu diesem Thema laut Autorin oder Autor">{}</span>"#,
+                relevance_label(best)
+            )
+        } else {
+            String::new()
+        };
         write!(
             cards,
-            r#"<li class="card"><a class="card-title" href="/catalog/{id}">{}</a><p class="byline">von {}</p><p class="tags">{}</p></li>"#,
+            r#"<li class="card"><a class="card-title" href="/catalog/{id}">{}</a><p class="byline">von {}</p><p class="tags">{}{fit}</p></li>"#,
             escape(&title),
             escape(&byline),
             placement_tags(&entries)
@@ -561,27 +673,32 @@ async fn detail(
         [&revision],
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
-    let mut query = db.prepare("SELECT entry FROM catalog_revision_entries WHERE revision=?1")?;
-    let mut entries = query
-        .query_map([&revision], |r| r.get::<_, String>(0))?
+    let mut query =
+        db.prepare("SELECT entry, relevance FROM catalog_revision_entries WHERE revision=?1")?;
+    let mut placed = query
+        .query_map([&revision], |r| {
+            Ok((r.get::<_, String>(0)?, r.get::<_, u8>(1)?))
+        })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let order: HashMap<&str, usize> = curriculum::all()
         .into_iter()
         .enumerate()
         .map(|(i, e)| (e.id.as_str(), i))
         .collect();
-    entries.sort_by_key(|e| order.get(e.as_str()).copied().unwrap_or(usize::MAX));
+    placed.sort_by_key(|(e, _)| order.get(e.as_str()).copied().unwrap_or(usize::MAX));
     let mut topics = String::new();
-    for entry in &entries {
+    for (entry, level) in &placed {
         if let Some(path) = curriculum::breadcrumb(entry) {
             write!(
                 topics,
-                r#"<li><a href="/catalog?topic={entry}">{}</a></li>"#,
-                escape(&path)
+                r#"<li><a href="/catalog?topic={entry}">{}</a> <span class="tag fit" data-level="{level}">{}</span></li>"#,
+                escape(&path),
+                relevance_label(*level)
             )
             .unwrap();
         }
     }
+    let entries: Vec<String> = placed.into_iter().map(|(e, _)| e).collect();
     let mut sources = String::new();
     for edition in curriculum::editions() {
         if entries.iter().any(|e| curriculum::within(e, &edition.id)) {
@@ -642,7 +759,7 @@ async fn copy(
     }
     let draft = token();
     tx.execute("INSERT INTO drafts (id,teacher,title,brief,files) SELECT ?1,?2,title,brief,files FROM catalog_revisions WHERE id=?3",params![draft,teacher,revision])?;
-    tx.execute("INSERT INTO draft_curriculum_entries SELECT ?1,entry FROM catalog_revision_entries WHERE revision=?2",params![draft,revision])?;
+    tx.execute("INSERT INTO draft_curriculum_entries SELECT ?1,entry,relevance FROM catalog_revision_entries WHERE revision=?2",params![draft,revision])?;
     tx.execute(
         "INSERT INTO catalog_copies VALUES (?1,?2)",
         params![draft, revision],

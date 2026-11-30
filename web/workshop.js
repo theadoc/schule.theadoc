@@ -9,7 +9,10 @@ let previewVersion;
 let timeout;
 let previewReady = false;
 let busy = false;
-let selectedTopics = new Set();
+// Chosen curriculum entries mapped to how closely the exercise fits them (1–3).
+let selectedTopics = new Map();
+const RELEVANCE = [[3, "Kernthema"], [2, "Passt dazu"], [1, "Am Rande"]];
+const DEFAULT_RELEVANCE = 2;
 let pendingSaves = 0;
 
 // Curriculum reference data: editions (one per subject) and their topic trees.
@@ -185,7 +188,7 @@ function filterPicker() {
     for (const child of topic.children) below = visible(child) || below;
     node.item.hidden = words.length > 0 && !own && !below;
     // Open branches with matches while searching, otherwise those holding chosen topics.
-    if (node.details) node.details.open = words.length ? below : [...selectedTopics].some(t => t !== id && within(t, id));
+    if (node.details) node.details.open = words.length ? below : [...selectedTopics.keys()].some(t => t !== id && within(t, id));
     highlight(node.text, topic.label, words);
     return own || below;
   };
@@ -237,18 +240,22 @@ function placementTags(ids) {
 function syncPicker() {
   for (const [id, { checkbox }] of pickerNodes) if (checkbox) checkbox.checked = selectedTopics.has(id);
   for (const [id, { tab }] of panels) {
-    const count = [...selectedTopics].filter(topic => within(topic, id)).length;
+    const count = [...selectedTopics.keys()].filter(topic => within(topic, id)).length;
     tab.lastChild.textContent = count || "";
     tab.lastChild.hidden = !count;
   }
   const chosenTopics = ordered(selectedTopics);
   get("topic-chips").replaceChildren(...(chosenTopics.length ? chosenTopics.map(id => {
-    const remove = element("button", { type: "button", className: "chip", title: topics.get(id).path },
-      topicName(id), element("span", { ariaHidden: "true", className: "remove", textContent: "×" }));
-    remove.dataset.subject = subjectOf(id);
+    const fit = element("select", { title: "Wie genau passt die Übung zu diesem Thema?" },
+      ...RELEVANCE.map(([level, label]) => new Option(label, level, false, level === selectedTopics.get(id))));
+    fit.setAttribute("aria-label", "Passung zu " + topicName(id));
+    fit.onchange = () => setRelevance(id, Number(fit.value));
+    const remove = element("button", { type: "button", className: "remove", textContent: "×" });
     remove.setAttribute("aria-label", topicName(id) + " entfernen");
     remove.onclick = () => toggleTopic(id, false);
-    return remove;
+    const chip = element("span", { className: "chip" }, element("span", { title: topics.get(id).path, textContent: topicName(id) }), fit, remove);
+    chip.dataset.subject = subjectOf(id);
+    return chip;
   }) : [element("span", { className: "hint", textContent: "Noch keine Lehrplanthemen zugeordnet." })]));
   get("draft-tags").replaceChildren(...placementTags(chosenTopics));
   get("catalog-needs-topics").hidden = chosenTopics.length > 0;
@@ -257,14 +264,21 @@ function syncPicker() {
 
 let saving = Promise.resolve();
 function toggleTopic(id, checked) {
-  if (checked) selectedTopics.add(id);
+  if (checked) selectedTopics.set(id, selectedTopics.get(id) ?? DEFAULT_RELEVANCE);
   else selectedTopics.delete(id);
+  savePlacements();
+}
+function setRelevance(id, level) {
+  selectedTopics.set(id, level);
+  savePlacements();
+}
+function savePlacements() {
   syncPicker();
   const draft = chosen;
-  const entries = [...selectedTopics];
+  const placements = [...selectedTopics].map(([entry, relevance]) => ({ entry, relevance }));
   pendingSaves += 1;
   saving = saving
-    .then(() => api(`/api/drafts/${draft}/placements`, "PUT", { entries }))
+    .then(() => api(`/api/drafts/${draft}/placements`, "PUT", { placements }))
     .then(() => { if (chosen === draft) notice("Lehrplanthemen gespeichert."); })
     .catch(showError)
     .finally(() => { pendingSaves -= 1; if (!pendingSaves) refresh().catch(showError); });
@@ -442,10 +456,11 @@ async function refresh() {
     get("topic-editor").open = !curriculum.placements.length;
     get("catalog-publish").reset();
   }
-  if (fresh || (!pendingSaves && JSON.stringify(curriculum.placements) !== JSON.stringify(current.curriculum.placements))) {
-    selectedTopics = new Set(curriculum.placements);
+  const placed = c => JSON.stringify([c.placements, c.relevance]);
+  if (fresh || (!pendingSaves && placed(curriculum) !== placed(current.curriculum))) {
+    selectedTopics = new Map(curriculum.placements.map(id => [id, curriculum.relevance[id] ?? DEFAULT_RELEVANCE]));
     syncPicker();
-    const visibleTopics = fresh ? selectedTopics : new Set([...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value));
+    const visibleTopics = fresh ? new Set(curriculum.placements) : new Set([...get("catalog-topics").querySelectorAll(":checked")].map(input => input.value));
     topicOptions(get("catalog-topics"), curriculum.placements, visibleTopics);
     if (fresh) {
       const first = curriculum.placements.find(id => topics.has(id));

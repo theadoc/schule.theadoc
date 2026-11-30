@@ -329,7 +329,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         StatusCode::OK,
     )
     .await;
-    assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 7);
+    assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 9);
 
     let created = data(
         teacher_mutation(
@@ -387,6 +387,84 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
                 .contains("nicht gefunden")
         );
     }
+
+    // Curriculum placement through the connector.
+    const GRADE: &str = "outline-entry-7d23560a18fbd28f";
+    const MAGNETS: &str = "outline-entry-84fe2565d6f00265";
+    const LEAF: &str = "outline-entry-1a37a8dba703667c";
+    let curricula = tool(&teacher, access, "find_topics", json!({}))
+        .await
+        .unwrap();
+    assert_eq!(curricula["curricula"].as_array().unwrap().len(), 2);
+    let browse = tool(&teacher, access, "find_topics", json!({"scope": MAGNETS}))
+        .await
+        .unwrap();
+    assert_eq!(browse["subtopics"][0]["id"], LEAF);
+    assert_eq!(browse["subtopics"][0]["selectable"], true);
+    let found = tool(
+        &teacher,
+        access,
+        "find_topics",
+        json!({"query": "DAUERMAGNETE nord", "scope": "de-ni-gym-physik-2015"}),
+    )
+    .await
+    .unwrap();
+    assert!(found["total"].as_u64().unwrap() >= 1);
+    assert!(found["matches"].as_array().unwrap().iter().all(|m| {
+        m["path"]
+            .as_str()
+            .unwrap()
+            .starts_with("Physik › 5/6 › Dauermagnete")
+    }));
+    assert!(
+        tool(&teacher, access, "find_topics", json!({"scope": "nope"}))
+            .await
+            .is_err()
+    );
+    let place = |placements: Value| json!({"draft": id, "placements": placements});
+    let placed = tool(
+        &teacher,
+        access,
+        "set_placements",
+        place(json!([{"entry": LEAF, "relevance": 3}, {"entry": MAGNETS, "relevance": 1}])),
+    )
+    .await
+    .unwrap();
+    assert_eq!(placed["placements"].as_array().unwrap().len(), 2);
+    for bad in [
+        json!([{"entry": LEAF, "relevance": 4}]),
+        json!([{"entry": GRADE, "relevance": 2}]),
+        json!([{"entry": "unknown", "relevance": 2}]),
+        json!(["not an object"]),
+    ] {
+        assert!(
+            tool(&teacher, access, "set_placements", place(bad))
+                .await
+                .is_err()
+        );
+    }
+    assert!(
+        tool(&teacher, other, "set_placements", place(json!([])))
+            .await
+            .unwrap_err()
+            .contains("nicht gefunden")
+    );
+    let opened = tool(&teacher, access, "open_draft", draft.clone())
+        .await
+        .unwrap();
+    assert_eq!(opened["placements"][0]["entry"], LEAF);
+    assert_eq!(opened["placements"][0]["relevance"], 3);
+    assert_eq!(opened["placements"][0]["relevanceLabel"], "Kernthema");
+    assert_eq!(opened["placements"][1]["relevance"], 1);
+    let detail = data(
+        request(&teacher, "GET", &path, &[("cookie", &cookie_a)], "").await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(detail["curriculum"]["relevance"][LEAF], 3);
+    tool(&teacher, access, "set_placements", place(json!([])))
+        .await
+        .unwrap();
     assert_eq!(
         request(&teacher, "GET", &path, &[("cookie", &cookie_b)], "")
             .await
@@ -802,13 +880,20 @@ fn demo_projects_bundle_and_reference_seeded_topics() {
 fn seeding_demos_lists_them_once_and_is_repeatable() {
     let db = db::Db::open(":memory:").unwrap();
     auth::create_teacher(&db, A, PASSWORD).unwrap();
-    let count = |sql: &str| db.conn().query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap();
+    let count = |sql: &str| {
+        db.conn()
+            .query_row(sql, [], |r| r.get::<_, i64>(0))
+            .unwrap()
+    };
     assert!(catalog::seed_demos(&mut db.conn(), "nobody@example.test").is_err());
     assert_eq!(catalog::seed_demos(&mut db.conn(), A).unwrap().len(), 3);
     let first = count("SELECT COUNT(*) FROM catalog_listings WHERE enabled=1");
     catalog::seed_demos(&mut db.conn(), &A.to_uppercase()).unwrap();
     assert_eq!(first, 3);
-    assert_eq!(count("SELECT COUNT(*) FROM catalog_listings WHERE enabled=1"), 3);
+    assert_eq!(
+        count("SELECT COUNT(*) FROM catalog_listings WHERE enabled=1"),
+        3
+    );
     assert_eq!(count("SELECT COUNT(*) FROM drafts"), 3);
     assert_eq!(count("SELECT COUNT(*) FROM draft_curriculum_entries"), 3);
     assert_eq!(count("SELECT MAX(version) FROM drafts"), 1);
@@ -862,4 +947,30 @@ fn bundled_curricula_index_and_sync() {
         0
     );
     assert_eq!(count("SELECT COUNT(*) FROM curriculum_editions"), 2);
+}
+
+#[test]
+fn relevance_column_is_added_to_existing_catalogs() {
+    let mut db = rusqlite::Connection::open_in_memory().unwrap();
+    db.execute_batch(
+        "CREATE TABLE draft_curriculum_entries (draft TEXT NOT NULL, entry TEXT NOT NULL, PRIMARY KEY (draft, entry));
+        CREATE TABLE catalog_revision_entries (revision TEXT NOT NULL, entry TEXT NOT NULL, PRIMARY KEY (revision, entry));
+        INSERT INTO catalog_revision_entries VALUES ('r', 'e');",
+    )
+    .unwrap();
+    catalog::initialize(&mut db).unwrap();
+    catalog::initialize(&mut db).unwrap();
+    let level: i64 = db
+        .query_row("SELECT relevance FROM catalog_revision_entries", [], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    assert_eq!(level, 2);
+    assert!(
+        db.execute(
+            "INSERT INTO draft_curriculum_entries VALUES ('d', 'e', 5)",
+            []
+        )
+        .is_err()
+    );
 }

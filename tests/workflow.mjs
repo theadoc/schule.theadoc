@@ -182,6 +182,7 @@ test("teacher publishes, revises and disables a German exercise written only ove
     const tools = await (await response(rpc(access, "tools/list"), 200)).json();
     assert.deepEqual(tools.result.tools.map(tool => tool.name), [
       "list_drafts", "new_draft", "open_draft", "read_file", "write_file", "delete_file", "check",
+      "find_topics", "set_placements",
     ]);
   });
 
@@ -338,8 +339,9 @@ fetch(${JSON.stringify(teacher + "/network-check")})
   await t.test("catalog preview, stale copy, and independent student link", async catalogTest => {
     const endpoint = teacher + "/api/drafts/" + draft;
     const entry = "outline-entry-07fab0dd660c0d97";
-    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { entries: [entry] } }), 204);
-    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { entries: ["unknown"] } }), 400);
+    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry, relevance: 3 }] } }), 204);
+    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry: "unknown" }] } }), 400);
+    await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry, relevance: 4 }] } }), 400);
     const listing = async () => (await (await response(workshop.request.post(endpoint + "/catalog", {
       headers: origin, data: { version, entries: [entry], byline: "Thia Interaktiv", consent: true },
     }), 200)).json()).id;
@@ -349,6 +351,7 @@ fetch(${JSON.stringify(teacher + "/network-check")})
     catalogTest.after(() => visitor.close());
     const demo = await visitor.newPage();
     await demo.goto(url);
+    await demo.locator(".topics .tag.fit", { hasText: "Kernthema" }).waitFor();
     await ready(demo);
     await activity(demo).getByLabel("Deine Antwort").fill("1/2");
     await activity(demo).getByRole("button", { name: "Antwort prüfen" }).click();

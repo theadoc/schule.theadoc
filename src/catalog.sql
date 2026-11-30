@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS curriculum_entries (
 );
 CREATE TABLE IF NOT EXISTS draft_curriculum_entries (
     draft TEXT NOT NULL REFERENCES drafts(id), entry TEXT NOT NULL REFERENCES curriculum_entries(id),
+    relevance INTEGER NOT NULL DEFAULT 2 CHECK (relevance BETWEEN 1 AND 3),
     PRIMARY KEY (draft, entry)
 );
 CREATE TABLE IF NOT EXISTS catalog_revisions (
@@ -20,6 +21,7 @@ CREATE TABLE IF NOT EXISTS catalog_revisions (
 );
 CREATE TABLE IF NOT EXISTS catalog_revision_entries (
     revision TEXT NOT NULL REFERENCES catalog_revisions(id), entry TEXT NOT NULL REFERENCES curriculum_entries(id),
+    relevance INTEGER NOT NULL DEFAULT 2 CHECK (relevance BETWEEN 1 AND 3),
     PRIMARY KEY (revision, entry)
 );
 CREATE TABLE IF NOT EXISTS catalog_listings (

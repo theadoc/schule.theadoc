@@ -9,23 +9,100 @@ use axum::{
 };
 use serde_json::{Value, json};
 
-use crate::{App, Error, Result, db, oauth::Bearer, project};
+use crate::{App, Error, Result, catalog, curriculum, db, oauth::Bearer, project};
 
 const PROTOCOLS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
-const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien, rufe check auf und bitte die Lehrkraft um eine Vorschau. Die Lehrkraft veröffentlicht im Workshop.";
+const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien, rufe check auf und bitte die Lehrkraft um eine Vorschau. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
 
 fn tool(name: &str, description: &str, read_only: bool, fields: &[(&str, &str)]) -> Value {
     let mut properties = serde_json::Map::new();
     for &(name, kind) in fields {
         properties.insert(name.into(), json!({"type": kind}));
     }
+    let required: Vec<_> = fields.iter().map(|(field, _)| field).collect();
+    described(
+        name,
+        description,
+        read_only,
+        properties.into(),
+        json!(required),
+    )
+}
+
+fn described(
+    name: &str,
+    description: &str,
+    read_only: bool,
+    properties: Value,
+    required: Value,
+) -> Value {
     json!({
         "name": name, "description": description,
         "inputSchema": {
             "type": "object", "properties": properties, "additionalProperties": false,
-            "required": fields.iter().map(|(field, _)| field).collect::<Vec<_>>()
+            "required": required
         },
         "annotations": {"readOnlyHint": read_only, "openWorldHint": false}
+    })
+}
+
+/// The relevance scale with guidance, shared by tool descriptions and results.
+fn scale() -> String {
+    catalog::RELEVANCE
+        .iter()
+        .map(|(level, label, meaning)| format!("{level} = {label}: {meaning}"))
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn placements(db: &rusqlite::Connection, draft: &str) -> Result<Value> {
+    Ok(catalog::draft_relevance(db, draft)?
+        .into_iter()
+        .map(|(entry, level)| {
+            json!({
+                "entry": entry,
+                "path": curriculum::breadcrumb(&entry),
+                "relevance": level,
+                "relevanceLabel": catalog::relevance_label(level),
+            })
+        })
+        .collect())
+}
+
+fn topic(entry: &curriculum::Entry) -> Value {
+    json!({
+        "id": entry.id,
+        "path": curriculum::breadcrumb(&entry.id),
+        "subtopics": curriculum::children(&entry.id).count(),
+        "selectable": entry.parent.is_some(),
+    })
+}
+
+fn find_topics(args: &Value) -> Result<Value> {
+    const LIMIT: usize = 40;
+    let scope = args["scope"].as_str().filter(|s| !s.is_empty());
+    if scope.is_some_and(|s| curriculum::edition(s).is_none()) {
+        return Err(Error::bad(
+            "Unbekannter Bereich. Lass scope weg, um die Lehrpläne zu sehen.",
+        ));
+    }
+    let query = args["query"].as_str().unwrap_or_default().trim();
+    if !query.is_empty() {
+        let hits = curriculum::search(query, scope);
+        return Ok(json!({
+            "matches": hits.iter().take(LIMIT).map(|e| topic(e)).collect::<Vec<_>>(),
+            "total": hits.len(),
+            "hint": "Die Suche vergleicht Wortteile im Pfad. Findest du nichts, probiere einen Wortstamm (z. B. „bruch“ statt „Brüche“) oder blättere mit scope durch den Baum."
+        }));
+    }
+    Ok(match scope {
+        None => json!({"curricula": curriculum::editions().iter().map(|e| json!({
+            "id": e.id, "subject": e.subject, "label": e.label, "source": e.source
+        })).collect::<Vec<_>>()}),
+        Some(scope) => json!({
+            "path": curriculum::breadcrumb(scope),
+            "subtopics": curriculum::children(scope).map(topic).collect::<Vec<_>>()
+        }),
     })
 }
 
@@ -66,6 +143,35 @@ fn tools() -> Value {
             "Dateien prüfen und Laufzeitdiagnosen der aktuellen Workshop-Vorschau lesen.",
             true,
             &[draft]
+        ),
+        described(
+            "find_topics",
+            "Einträge der Kerncurricula finden. Ohne Argumente: die verfügbaren Lehrpläne. Mit scope (Lehrplan- oder Eintrags-ID) ohne query: die direkten Untereinträge. Mit query: Einträge, deren Pfad alle Wörter enthält, optional innerhalb von scope. Lies die Geschwister eines Treffers, bevor du dich festlegst; sie zeigen, wie fein der Lehrplan unterscheidet.",
+            true,
+            json!({
+                "query": {"type": "string", "description": "Suchwörter, z. B. „bruch vergleich“."},
+                "scope": {"type": "string", "description": "ID eines Lehrplans oder Eintrags."}
+            }),
+            json!([])
+        ),
+        described(
+            "set_placements",
+            &format!(
+                "Die Lehrplanzuordnung eines Entwurfs vollständig ersetzen; eine leere Liste entfernt alle. Lege dich nicht allein fest: Schlage der Lehrkraft die Einträge mit Pfad, Passung und je einem Satz Begründung vor und rufe das Werkzeug erst nach ihrer Zustimmung auf, außer sie hat dich ausdrücklich gebeten, selbst zuzuordnen. Wähle die spezifischsten Einträge, die die Übung tatsächlich übt, meist ein bis drei; Jahrgangsstufen selbst sind nicht wählbar. Bloß vorausgesetztes Wissen ordnest du nicht zu. Passung: {} Im Zweifel 2. Die Lehrkraft sieht die Zuordnung im Workshop und wählt beim Veröffentlichen im Katalog selbst, welche Einträge öffentlich werden.",
+                scale()
+            ),
+            false,
+            json!({
+                "draft": {"type": "string"},
+                "placements": {"type": "array", "items": {
+                    "type": "object", "additionalProperties": false, "required": ["entry", "relevance"],
+                    "properties": {
+                        "entry": {"type": "string", "description": "Eintrags-ID aus find_topics."},
+                        "relevance": {"type": "integer", "enum": [1, 2, 3]}
+                    }
+                }}
+            }),
+            json!(["draft", "placements"])
         )
     ])
 }
@@ -85,7 +191,15 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
                 json!({"id": app.db.create(owner, field("title")?, field("brief")?)?, "version": 1}),
             );
         }
+        "find_topics" => return find_topics(args),
         "open_draft" | "read_file" | "write_file" | "delete_file" | "check" => {}
+        "set_placements" => {
+            let id = field("draft")?;
+            let list = serde_json::from_value(args["placements"].clone())
+                .map_err(|_| Error::bad("placements: Liste aus {entry, relevance} erwartet."))?;
+            catalog::save_placements(&mut app.db.conn(), owner, id, list)?;
+            return Ok(json!({"placements": placements(&app.db.conn(), id)?}));
+        }
         _ => return Err(Error::bad("Unbekanntes Werkzeug.")),
     }
     let id = field("draft")?;
@@ -93,7 +207,8 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
     match name {
         "open_draft" => Ok(json!({
             "id": draft.id, "title": draft.title, "brief": draft.brief, "version": draft.version,
-            "files": draft.files.keys().collect::<Vec<_>>(), "contract": project::CONTRACT, "previewError": draft.diagnostics
+            "files": draft.files.keys().collect::<Vec<_>>(), "contract": project::CONTRACT, "previewError": draft.diagnostics,
+            "placements": placements(&app.db.conn(), id)?, "relevanceScale": scale()
         })),
         "read_file" => {
             let path = field("path")?;
