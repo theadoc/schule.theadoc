@@ -31,3 +31,7 @@ CREATE TABLE IF NOT EXISTS catalog_listings (
 CREATE TABLE IF NOT EXISTS catalog_copies (
     draft TEXT PRIMARY KEY REFERENCES drafts(id), source TEXT NOT NULL REFERENCES catalog_revisions(id)
 );
+CREATE TABLE IF NOT EXISTS teacher_editions (
+    teacher TEXT NOT NULL REFERENCES teachers(id), edition TEXT NOT NULL REFERENCES curriculum_editions(id),
+    PRIMARY KEY (teacher, edition)
+);

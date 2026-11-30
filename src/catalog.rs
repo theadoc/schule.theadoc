@@ -339,7 +339,9 @@ async fn place(
 #[derive(Deserialize)]
 struct Publish {
     version: i64,
-    byline: String,
+    /// Replaces the profile's public name; omitted, the stored one is used.
+    #[serde(default)]
+    byline: Option<String>,
     consent: bool,
 }
 
@@ -351,11 +353,17 @@ async fn publish(
     Json(data): Json<Publish>,
 ) -> Result<Json<Value>> {
     auth::cookie_mutation(&app, &headers)?;
-    let byline = data.byline.trim();
-    if !data.consent || byline.is_empty() || byline.chars().count() > 100 {
+    if !data.consent {
         return Err(Error::bad(
-            "Gib einen öffentlichen Namen an und bestätige die Weiterverwendung.",
+            "Bestätige die Weiterverwendung durch andere Lehrkräfte.",
         ));
+    }
+    let byline = match &data.byline {
+        Some(byline) => crate::profile::valid_byline(byline)?.to_owned(),
+        None => crate::profile::load(&app.db.conn(), &teacher)?.byline,
+    };
+    if byline.is_empty() {
+        return Err(Error::bad("Gib einen öffentlichen Namen an."));
     }
     let draft = app.db.draft(&teacher, &id)?;
     let changed = || Error::conflict("Der Entwurf wurde geändert. Bitte prüfe ihn erneut.");
@@ -396,6 +404,9 @@ async fn publish(
         params![token(), id, revision],
         |r| r.get(0),
     )?;
+    if data.byline.is_some() {
+        crate::profile::set_byline(&tx, &teacher, &byline)?;
+    }
     tx.commit()?;
     Ok(Json(json!({"id":listing})))
 }

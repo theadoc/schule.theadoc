@@ -7,6 +7,7 @@ mod lesson;
 mod mcp;
 mod oauth;
 mod preview;
+mod profile;
 mod project;
 mod workshop;
 
@@ -282,6 +283,7 @@ fn routers(app: &App) -> (Router, Router) {
         Router::new()
             .merge(workshop::routes())
             .merge(catalog::routes())
+            .merge(profile::routes())
             .merge(auth::routes())
             .merge(oauth::routes())
             .merge(mcp::routes()),

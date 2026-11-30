@@ -249,9 +249,8 @@ async fn write(
         .unwrap()
 }
 
-#[tokio::test]
-async fn oauth_mcp_ownership_and_immutable_publication() {
-    let app = App(Arc::new(Settings {
+fn test_app() -> App {
+    App(Arc::new(Settings {
         db: db::Db::open(":memory:").unwrap(),
         teacher: TEACHER.into(),
         lesson: LESSON.into(),
@@ -265,7 +264,180 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
         browser: None,
-    }));
+    }))
+}
+
+/// Signs in through the login form and returns the session cookie.
+async fn login(router: &Router, email: &str) -> String {
+    let res = request(
+        router,
+        "POST",
+        "/login",
+        &[
+            ("content-type", "application/x-www-form-urlencoded"),
+            ("origin", TEACHER),
+        ],
+        &form(&[("email", email), ("password", PASSWORD), ("next", "")]),
+    )
+    .await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    let cookie = res.headers()[header::SET_COOKIE].to_str().unwrap();
+    cookie.split(';').next().unwrap().to_owned()
+}
+
+async fn teacher_put(router: &Router, cookie: &str, path: &str, body: Value) -> Response {
+    request(
+        router,
+        "PUT",
+        path,
+        &[
+            ("cookie", cookie),
+            ("origin", TEACHER),
+            ("content-type", "application/json"),
+        ],
+        &body.to_string(),
+    )
+    .await
+}
+
+#[tokio::test]
+async fn profile_keeps_byline_and_chosen_curricula() {
+    let app = test_app();
+    auth::create_teacher(&app.db, A, PASSWORD).unwrap();
+    let (teacher, _) = routers(&app);
+    let cookie = login(&teacher, A).await;
+    let profile = |cookie: String| {
+        let teacher = teacher.clone();
+        async move {
+            data(
+                request(&teacher, "GET", "/api/profile", &[("cookie", &cookie)], "").await,
+                StatusCode::OK,
+            )
+            .await
+        }
+    };
+    let all: Vec<_> = curriculum::editions()
+        .iter()
+        .map(|e| e.id.clone())
+        .collect();
+    let fresh = profile(cookie.clone()).await;
+    assert_eq!(fresh["byline"], "");
+    assert_eq!(fresh["chosen"], false);
+    assert_eq!(fresh["editions"], json!(all));
+
+    // Unchosen, the curricula of placed drafts come first.
+    let created = data(
+        teacher_mutation(
+            &teacher,
+            &cookie,
+            "/api/drafts",
+            json!({"title": "Magnete"}),
+        )
+        .await,
+        StatusCode::CREATED,
+    )
+    .await;
+    let draft = created["id"].as_str().unwrap();
+    let physik = curriculum::editions()
+        .iter()
+        .find(|e| e.subject == "Physik")
+        .unwrap();
+    let magnets = curriculum::children(&physik.entries[0].id).next().unwrap();
+    let res = teacher_put(
+        &teacher,
+        &cookie,
+        &format!("/api/drafts/{draft}/placements"),
+        json!({"placements": [{"entry": magnets.id, "relevance": 3}]}),
+    )
+    .await;
+    assert_eq!(res.status(), StatusCode::NO_CONTENT);
+    assert_eq!(
+        profile(cookie.clone()).await["editions"],
+        json!([physik.id])
+    );
+    let owner: String = app
+        .db
+        .conn()
+        .query_row("SELECT teacher FROM drafts WHERE id=?1", [draft], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    let files = [
+        ("index.html", include_str!("../demos/brueche/index.html")),
+        ("exercise.js", include_str!("../demos/brueche/exercise.js")),
+        ("lesson.json", include_str!("../demos/brueche/lesson.json")),
+    ]
+    .map(|(path, content)| (path.to_owned(), content.to_owned()))
+    .into();
+    app.db.save_files(&owner, draft, 1, &files).unwrap();
+
+    for bad in [
+        json!({"editions": []}),
+        json!({"editions": ["unbekannt"]}),
+        json!({"byline": "x".repeat(101)}),
+    ] {
+        assert_eq!(
+            teacher_put(&teacher, &cookie, "/api/profile", bad)
+                .await
+                .status(),
+            StatusCode::BAD_REQUEST
+        );
+    }
+    let saved = data(
+        teacher_put(
+            &teacher,
+            &cookie,
+            "/api/profile",
+            json!({"byline": " Frau Beispiel ", "editions": all}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(saved["byline"], "Frau Beispiel");
+    assert_eq!(saved["chosen"], true);
+    assert_eq!(saved["editions"], json!(all));
+
+    // The catalog takes the stored name when none is given.
+    let detail = data(
+        request(
+            &teacher,
+            "GET",
+            &format!("/api/drafts/{draft}"),
+            &[("cookie", &cookie)],
+            "",
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let version = detail["draft"]["version"].clone();
+    let listing = data(
+        teacher_mutation(
+            &teacher,
+            &cookie,
+            &format!("/api/drafts/{draft}/catalog"),
+            json!({"version": version, "consent": true}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let byline: String = app
+        .db
+        .conn()
+        .query_row(
+            "SELECT r.byline FROM catalog_listings l JOIN catalog_revisions r ON r.id=l.revision WHERE l.id=?1",
+            [listing["id"].as_str().unwrap()],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert_eq!(byline, "Frau Beispiel");
+}
+
+#[tokio::test]
+async fn oauth_mcp_ownership_and_immutable_publication() {
+    let app = test_app();
     for email in [A, B] {
         auth::create_teacher(&app.db, email, PASSWORD).unwrap();
     }
@@ -901,21 +1073,7 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
 
 #[tokio::test]
 async fn email_signup_creates_account_and_session() {
-    let app = App(Arc::new(Settings {
-        db: db::Db::open(":memory:").unwrap(),
-        teacher: TEACHER.into(),
-        lesson: LESSON.into(),
-        chat_hosts: vec![
-            "https://claude.ai".into(),
-            "https://*.claudemcpcontent.com".into(),
-        ],
-        preview_key: random(),
-        login_rate: Mutex::default(),
-        password_slots: tokio::sync::Semaphore::new(2),
-        registration_rate: Mutex::default(),
-        signup_rate: Mutex::default(),
-        browser: None,
-    }));
+    let app = test_app();
     let (teacher, _) = routers(&app);
     let page = text(
         request(&teacher, "GET", "/signup", &[], "").await,

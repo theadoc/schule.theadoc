@@ -79,6 +79,15 @@ impl Db {
         let mut db = Connection::open(path)?;
         db.busy_timeout(std::time::Duration::from_secs(5))?;
         db.execute_batch(SCHEMA)?;
+        // Public name for catalog listings, added after the first deployments.
+        let byline: bool = db.query_row(
+            "SELECT EXISTS(SELECT 1 FROM pragma_table_info('teachers') WHERE name='byline')",
+            [],
+            |r| r.get(0),
+        )?;
+        if !byline {
+            db.execute_batch("ALTER TABLE teachers ADD COLUMN byline TEXT")?;
+        }
         crate::catalog::initialize(&mut db)?;
         Ok(Self(Mutex::new(db)))
     }
