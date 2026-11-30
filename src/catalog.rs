@@ -333,6 +333,7 @@ async fn place(
 ) -> Result<StatusCode> {
     auth::cookie_mutation(&app, &headers)?;
     save_placements(&mut app.db.conn(), &teacher, &id, data.placements)?;
+    app.db.changed(&teacher, &id);
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -408,6 +409,8 @@ async fn publish(
         crate::profile::set_byline(&tx, &teacher, &byline)?;
     }
     tx.commit()?;
+    drop(db);
+    app.db.changed(&teacher, &id);
     Ok(Json(json!({"id":listing})))
 }
 
@@ -420,7 +423,12 @@ async fn withdraw(
     auth::cookie_mutation(&app, &headers)?;
     let db = app.db.conn();
     owned(&db, &teacher, &id)?;
-    db.execute("UPDATE catalog_listings SET enabled=0 WHERE draft=?1", [id])?;
+    db.execute(
+        "UPDATE catalog_listings SET enabled=0 WHERE draft=?1",
+        [&id],
+    )?;
+    drop(db);
+    app.db.changed(&teacher, &id);
     Ok(StatusCode::NO_CONTENT)
 }
 
@@ -774,6 +782,8 @@ async fn copy(
         params![draft, revision],
     )?;
     tx.commit()?;
+    drop(db);
+    app.db.changed(&teacher, &draft);
     Ok(Redirect::to(&format!("/workshop?draft={draft}")).into_response())
 }
 

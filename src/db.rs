@@ -9,7 +9,18 @@ use serde::Serialize;
 
 use crate::{Error, Result, project, token};
 
-pub struct Db(Mutex<Connection>);
+pub struct Db {
+    conn: Mutex<Connection>,
+    changes: tokio::sync::broadcast::Sender<Change>,
+}
+
+/// A draft, its placements, link or catalog listing changed. The workshop
+/// subscribes to these so it follows edits made over MCP without polling.
+#[derive(Clone, Debug)]
+pub struct Change {
+    pub teacher: String,
+    pub draft: String,
+}
 
 const SCHEMA: &str = "
 PRAGMA foreign_keys = ON;
@@ -89,11 +100,27 @@ impl Db {
             db.execute_batch("ALTER TABLE teachers ADD COLUMN byline TEXT")?;
         }
         crate::catalog::initialize(&mut db)?;
-        Ok(Self(Mutex::new(db)))
+        Ok(Self {
+            conn: Mutex::new(db),
+            changes: tokio::sync::broadcast::channel(256).0,
+        })
     }
 
     pub fn conn(&self) -> MutexGuard<'_, Connection> {
-        self.0.lock().unwrap()
+        self.conn.lock().unwrap()
+    }
+
+    /// Announces a change to the teacher's open workshops.
+    pub fn changed(&self, teacher: &str, draft: &str) {
+        // No receivers is fine: nobody has the workshop open.
+        let _ = self.changes.send(Change {
+            teacher: teacher.into(),
+            draft: draft.into(),
+        });
+    }
+
+    pub fn changes(&self) -> tokio::sync::broadcast::Receiver<Change> {
+        self.changes.subscribe()
     }
 
     pub fn list(&self, teacher: &str) -> Result<Vec<Draft>> {
@@ -127,6 +154,7 @@ impl Db {
             "INSERT INTO drafts (id, teacher, title, brief, files) VALUES (?1, ?2, ?3, ?4, '{}')",
             params![id, teacher, title, brief],
         )?;
+        self.changed(teacher, &id);
         Ok(id)
     }
 
@@ -144,6 +172,7 @@ impl Db {
         if changed == 0 {
             return Err(stale());
         }
+        self.changed(teacher, id);
         Ok(version + 1)
     }
 
@@ -190,6 +219,7 @@ impl Db {
             params![token(), id, revision, version], |r| r.get(0),
         )?;
         tx.commit()?;
+        self.changed(teacher, id);
         Ok(link)
     }
 
@@ -197,6 +227,7 @@ impl Db {
         self.draft(teacher, id)?;
         self.conn()
             .execute("UPDATE links SET enabled = 0 WHERE draft = ?1", [id])?;
+        self.changed(teacher, id);
         Ok(())
     }
 
@@ -209,6 +240,7 @@ impl Db {
             self.draft(teacher, id)?;
             return Err(stale());
         }
+        self.changed(teacher, id);
         Ok(())
     }
 }

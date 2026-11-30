@@ -554,4 +554,10 @@ api("/api/curriculum").then(curriculum => {
   loadCurriculum(curriculum);
   return refresh();
 }).catch(showError);
-setInterval(() => { if (topics.size && !busy && !document.hidden) refresh().catch(showError); }, 2500);
+// The server names each changed draft, also for edits made over MCP. After a
+// (re)connect everything is reloaded, as events may have been missed.
+const changes = new EventSource("/api/events");
+const reload = () => { if (topics.size) refresh().catch(showError); };
+changes.onopen = reload;
+changes.addEventListener("draft", reload);
+changes.addEventListener("resync", reload);

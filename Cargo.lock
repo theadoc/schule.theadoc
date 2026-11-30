@@ -1470,6 +1470,7 @@ dependencies = [
  "axum",
  "base64",
  "dom_query",
+ "futures-util",
  "hmac",
  "libc",
  "oxc_allocator",

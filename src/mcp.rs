@@ -259,6 +259,7 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
             let list = serde_json::from_value(args["placements"].clone())
                 .map_err(|_| Error::bad("placements: Liste aus {entry, relevance} erwartet."))?;
             catalog::save_placements(&mut app.db.conn(), owner, id, list)?;
+            app.db.changed(owner, id);
             return Ok(json!({"placements": placements(&app.db.conn(), id)?}));
         }
         _ => return Err(Error::bad("Unbekanntes Werkzeug.")),

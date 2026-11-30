@@ -301,6 +301,43 @@ async fn teacher_put(router: &Router, cookie: &str, path: &str, body: Value) -> 
 }
 
 #[tokio::test]
+async fn workshop_hears_changes_to_own_drafts_only() {
+    use futures_util::StreamExt;
+    let app = test_app();
+    for email in [A, B] {
+        auth::create_teacher(&app.db, email, PASSWORD).unwrap();
+    }
+    let (teacher, _) = routers(&app);
+    let cookie_a = login(&teacher, A).await;
+    let cookie_b = login(&teacher, B).await;
+    let res = request(&teacher, "GET", "/api/events", &[("cookie", &cookie_a)], "").await;
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(res.headers()[header::CONTENT_TYPE], "text/event-stream");
+    let mut events = res.into_body().into_data_stream();
+    let create = async |cookie: &str, title: &str| {
+        data(
+            teacher_mutation(&teacher, cookie, "/api/drafts", json!({ "title": title })).await,
+            StatusCode::CREATED,
+        )
+        .await["id"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    };
+    create(&cookie_b, "Fremd").await;
+    let own = create(&cookie_a, "Eigen").await;
+    let chunk = tokio::time::timeout(std::time::Duration::from_secs(5), events.next())
+        .await
+        .unwrap()
+        .unwrap()
+        .unwrap();
+    assert_eq!(
+        String::from_utf8(chunk.to_vec()).unwrap(),
+        format!("event: draft\ndata: {own}\n\n")
+    );
+}
+
+#[tokio::test]
 async fn profile_keeps_byline_and_chosen_curricula() {
     let app = test_app();
     auth::create_teacher(&app.db, A, PASSWORD).unwrap();

@@ -2,7 +2,10 @@ use axum::{
     Json, Router,
     extract::{Path, State},
     http::{HeaderMap, HeaderValue, StatusCode, header},
-    response::{Html, IntoResponse, Redirect, Response},
+    response::{
+        Html, IntoResponse, Redirect, Response,
+        sse::{Event, KeepAlive, Sse},
+    },
     routing::{get, post},
 };
 use serde::Deserialize;
@@ -167,6 +170,33 @@ async fn diagnostics(
     Ok(StatusCode::NO_CONTENT)
 }
 
+/// Server-sent events naming each draft of this teacher that changed, from the
+/// workshop or over MCP. "resync" asks for a full reload after missed events.
+async fn events(
+    State(app): State<App>,
+    Teacher(teacher): Teacher,
+) -> Sse<impl futures_util::Stream<Item = std::result::Result<Event, std::convert::Infallible>>> {
+    use tokio::sync::broadcast::error::RecvError;
+    let changes = app.db.changes();
+    let stream = futures_util::stream::unfold(changes, move |mut changes| {
+        let teacher = teacher.clone();
+        async move {
+            loop {
+                let event = match changes.recv().await {
+                    Ok(change) if change.teacher == teacher => {
+                        Event::default().event("draft").data(change.draft)
+                    }
+                    Ok(_) => continue,
+                    Err(RecvError::Lagged(_)) => Event::default().event("resync").data(""),
+                    Err(RecvError::Closed) => return None,
+                };
+                return Some((Ok(event), changes));
+            }
+        }
+    });
+    Sse::new(stream).keep_alive(KeepAlive::default())
+}
+
 pub fn routes() -> Router<App> {
     Router::new()
         .route("/", get(|| async { Redirect::to("/workshop") }))
@@ -208,6 +238,7 @@ pub fn routes() -> Router<App> {
                 )
             }),
         )
+        .route("/api/events", get(events))
         .route("/api/drafts", get(drafts).post(create))
         .route("/api/drafts/{id}", get(details))
         .route("/api/drafts/{id}/publish", post(publish))
