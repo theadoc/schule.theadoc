@@ -4,15 +4,14 @@ Lehrkräfte beschreiben eine Übung im Workshop und lassen die Projektdateien ü
 
 ## Lokal starten
 
-Voraussetzungen sind Rust ab 1.91 und ein C-Compiler für das eingebundene SQLite.
+Voraussetzungen sind mise, Rust ab 1.91 und ein C-Compiler für das eingebundene SQLite.
 
 ```sh
-cargo build --locked
-target/debug/thia-interaktiv teacher lehrkraft@example.org
-target/debug/thia-interaktiv
+mise run setup
+mise run dev
 ```
 
-Lehrkräfte können sich unter `/signup` selbst mit E-Mail-Adresse und Passwort registrieren. Eine Bestätigungsmail gibt es noch nicht. Alternativ legt der Betreiber Konten mit dem obigen Befehl an. Er fragt das Passwort verdeckt ab und erwartet mindestens zwölf Zeichen. Öffne [den Workshop](http://localhost:3000/workshop) und melde dich an. Die Übungsseiten liegen lokal auf `http://127.0.0.1:3001`.
+Lehrkräfte können sich unter `/signup` selbst mit E-Mail-Adresse und Passwort registrieren. Eine Bestätigungsmail gibt es noch nicht. Alternativ legt der Betreiber Konten mit `cargo run --locked -- teacher lehrkraft@example.org` an. Der Befehl fragt das Passwort verdeckt ab und erwartet mindestens zwölf Zeichen. Öffne [den Workshop](http://localhost:3000/workshop) und melde dich an. Veröffentlichte Katalogeinträge findest du im [Übungskatalog](http://localhost:3000/catalog). Einzelne Übungen öffnest du über ihre Freigabelinks.
 
 Lege einen Entwurf mit Titel und Auftrag an. Unter **Web-Agent verbinden** findest du die MCP-Adresse. Bei einem Web-Agenten mit Remote-MCP und OAuth fügst du sie als benutzerdefinierten Connector hinzu und bestätigst den Zugriff im Workshop. Claude im Web braucht dafür eine öffentlich erreichbare HTTPS-Adresse. [Claude-Hilfe zu Remote-MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 

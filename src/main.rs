@@ -215,7 +215,7 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         tokio::net::TcpListener::bind(env_or("THIA_TEACHER_BIND", "127.0.0.1:3000")).await?;
     let lesson_socket =
         tokio::net::TcpListener::bind(env_or("THIA_LESSON_BIND", "127.0.0.1:3001")).await?;
-    println!("Workshop {} · Übungen {}", app.teacher, app.lesson);
+    println!("Workshop {0}/workshop · Übungskatalog {0}/catalog", app.teacher);
     tokio::try_join!(
         axum::serve(teacher_socket, teacher_router),
         axum::serve(lesson_socket, lesson_router)
