@@ -29,16 +29,45 @@ fn preview_mac(app: &App, id: &str, version: i64, expires: i64) -> Hmac<Sha256> 
 }
 
 pub fn preview_url(app: &App, id: &str, version: i64) -> String {
+    preview_grant(app, id, version).0
+}
+
+/// A signed preview URL for one draft version and its expiry as Unix seconds.
+pub fn preview_grant(app: &App, id: &str, version: i64) -> (String, i64) {
     let expires = now() + 300;
     let key = URL_SAFE_NO_PAD.encode(
         preview_mac(app, id, version, expires)
             .finalize()
             .into_bytes(),
     );
-    format!(
-        "{}/preview/{id}?version={version}&expires={expires}&key={key}",
-        app.lesson
+    (
+        format!(
+            "{}/preview/{id}?version={version}&expires={expires}&key={key}",
+            app.lesson
+        ),
+        expires,
     )
+}
+
+/// Whether `origin` is exactly an origin matched by one of the chat host patterns.
+pub fn chat_origin(patterns: &[String], origin: &str) -> bool {
+    let Some(name) = origin.strip_prefix("https://") else {
+        return false;
+    };
+    let valid = !name.is_empty()
+        && name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-' || c == '.');
+    valid
+        && patterns.iter().any(|pattern| {
+            let host = pattern.strip_prefix("https://").unwrap_or_default();
+            match host.strip_prefix("*.") {
+                Some(parent) => name
+                    .strip_suffix(parent)
+                    .is_some_and(|sub| sub.len() > 1 && sub.ends_with('.')),
+                None => name == host,
+            }
+        })
 }
 
 #[derive(Deserialize)]
@@ -46,6 +75,8 @@ struct Preview {
     version: i64,
     expires: i64,
     key: String,
+    /// Origin of the MCP Apps view that embeds the chat preview.
+    host: Option<String>,
 }
 
 async fn preview(
@@ -63,6 +94,13 @@ async fn preview(
     {
         return Err(Error::missing());
     }
+    if grant
+        .host
+        .as_ref()
+        .is_some_and(|host| !chat_origin(&app.chat_hosts, host))
+    {
+        return Err(Error::missing());
+    }
     let draft = app
         .db
         .conn()
@@ -75,11 +113,45 @@ async fn preview(
         .ok_or_else(Error::missing)?;
     let files = serde_json::from_str(&draft.1).map_err(Error::internal)?;
     let package = project::bundle(&files).map_err(Error::bad)?;
-    Ok(frame(&app.teacher, &draft.0, &package, true))
+    Ok(match grant.host {
+        None => frame(Embed::by(&app.teacher), &draft.0, &package, true),
+        // frame-ancestors checks every ancestor, including the chat page itself.
+        Some(host) => frame(
+            Embed {
+                parent: &host,
+                ancestors: &app.chat_hosts.join(" "),
+                chat: true,
+            },
+            &draft.0,
+            &package,
+            true,
+        ),
+    })
 }
 
-pub(crate) fn frame(parent: &str, title: &str, package: &Package, preview: bool) -> Response {
-    let (policy, html) = frame_document(parent, title, package, preview);
+/// Who embeds an exercise frame.
+pub(crate) struct Embed<'a> {
+    /// Origin of the direct parent, the only peer of frame messages.
+    pub parent: &'a str,
+    /// Source list for CSP frame-ancestors, which checks every ancestor.
+    pub ancestors: &'a str,
+    /// Inside an MCP Apps view. Chat hosts may sandbox the view without
+    /// allow-forms, which nested frames inherit, so the frame emulates submit.
+    pub chat: bool,
+}
+
+impl<'a> Embed<'a> {
+    pub fn by(origin: &'a str) -> Self {
+        Self {
+            parent: origin,
+            ancestors: origin,
+            chat: false,
+        }
+    }
+}
+
+pub(crate) fn frame(embed: Embed, title: &str, package: &Package, preview: bool) -> Response {
+    let (policy, html) = frame_document(embed, title, package, preview);
     (
         [(
             header::CONTENT_SECURITY_POLICY,
@@ -92,14 +164,14 @@ pub(crate) fn frame(parent: &str, title: &str, package: &Package, preview: bool)
 
 /// The exercise frame as (Content-Security-Policy, HTML).
 pub(crate) fn frame_document(
-    parent: &str,
+    embed: Embed,
     title: &str,
     package: &Package,
     preview: bool,
 ) -> (String, String) {
     let nonce = token();
     let config = json!({
-        "parent": parent, "css": package.css, "source": package.script,
+        "parent": embed.parent, "chat": embed.chat, "css": package.css, "source": package.script,
         "worker": WORKER_JS, "nonce": nonce, "preview": preview
     })
     .to_string()
@@ -116,7 +188,8 @@ pub(crate) fn frame_document(
     );
     // Allow local submit events while form-action blocks form navigation.
     let policy = format!(
-        "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {parent}; sandbox allow-scripts allow-forms"
+        "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {}; sandbox allow-scripts allow-forms",
+        embed.ancestors
     );
     (policy, html)
 }
@@ -192,7 +265,7 @@ async fn published_frame(
         .optional();
     match row {
         Ok(Some((true, title, packed))) => match serde_json::from_str(&packed) {
-            Ok(package) => frame(&app.lesson, &title, &package, false),
+            Ok(package) => frame(Embed::by(&app.lesson), &title, &package, false),
             Err(e) => unavailable(Error::internal(e).0),
         },
         Ok(Some((false, _, _))) => unavailable(StatusCode::GONE),

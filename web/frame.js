@@ -42,6 +42,28 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   document.addEventListener("submit", event => event.preventDefault(), true);
+  if (config.chat) {
+    // A chat host may sandbox its view without allow-forms. This frame inherits
+    // that, and the browser then drops submissions before any submit event.
+    // Dispatch the event ourselves for submit buttons and Enter in a field.
+    const submit = (form, submitter) => {
+      if (form.reportValidity()) {
+        form.dispatchEvent(new SubmitEvent("submit", { bubbles: true, cancelable: true, submitter }));
+      }
+    };
+    document.addEventListener("click", event => {
+      const button = event.target.closest?.("button, input");
+      if (!button?.form || !["submit", "image"].includes(button.type)) return;
+      event.preventDefault();
+      submit(button.form, button);
+    }, true);
+    document.addEventListener("keydown", event => {
+      const field = event.target;
+      if (event.key !== "Enter" || !(field instanceof HTMLInputElement) || !field.form) return;
+      event.preventDefault();
+      submit(field.form, field.form.querySelector("button:not([type]), button[type=submit], input[type=submit]"));
+    }, true);
+  }
   const start = event => {
     if (event.source !== parent || event.origin !== config.parent || event.data?.type !== "thia:init") return;
     removeEventListener("message", start);

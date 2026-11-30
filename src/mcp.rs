@@ -9,10 +9,14 @@ use axum::{
 };
 use serde_json::{Value, json};
 
-use crate::{App, Error, Result, catalog, curriculum, db, oauth::Bearer, preview, project};
+use crate::{App, Error, Result, catalog, curriculum, db, lesson, oauth::Bearer, preview, project};
 
 const PROTOCOLS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
-const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien und rufe preview auf: Du siehst die Übung, kannst sie mit actions ausprobieren und erfährst Laufzeitfehler. Zeige der Lehrkraft danach die Workshop-Vorschau. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
+/// The MCP Apps view that shows the teacher the draft inside the chat.
+const VIEW_URI: &str = "ui://thia/vorschau";
+const VIEW_MIME: &str = "text/html;profile=mcp-app";
+const VIEW_HTML: &str = include_str!("../web/chat.html");
+const INSTRUCTIONS: &str = "Bearbeite interaktive Übungen auf Deutsch. Finde den Entwurf mit list_drafts und lies mit open_draft den Auftrag und die Schnittstelle. Schreibe die Projektdateien und rufe preview auf: Du siehst die Übung, kannst sie mit actions ausprobieren und erfährst Laufzeitfehler. Zeige sie der Lehrkraft danach mit show_preview. Ordne die Übung mit find_topics und set_placements passenden Einträgen des Kerncurriculums zu, nachdem die Lehrkraft deinem Vorschlag zugestimmt hat. Die Lehrkraft veröffentlicht im Workshop.";
 
 fn tool(name: &str, description: &str, read_only: bool, fields: &[(&str, &str)]) -> Value {
     let mut properties = serde_json::Map::new();
@@ -44,6 +48,11 @@ fn described(
         },
         "annotations": {"readOnlyHint": read_only, "openWorldHint": false}
     })
+}
+
+fn with_meta(mut tool: Value, meta: Value) -> Value {
+    tool["_meta"] = meta;
+    tool
 }
 
 /// The relevance scale with guidance, shared by tool descriptions and results.
@@ -144,10 +153,28 @@ fn tools() -> Value {
             true,
             &[draft]
         ),
+        with_meta(
+            tool(
+                "show_preview",
+                "Der Lehrkraft die aktuelle Fassung zum Ausprobieren direkt im Chat zeigen. Ohne Chat-Vorschau nennt das Ergebnis den Workshop. Gespeichert wird dort nichts; veröffentlicht wird im Workshop.",
+                true,
+                &[draft]
+            ),
+            json!({"ui": {"resourceUri": VIEW_URI}})
+        ),
+        with_meta(
+            tool(
+                "report_preview_error",
+                "Nur für die Chat-Vorschau: einen Laufzeitfehler beim Entwurf speichern.",
+                false,
+                &[draft, version, ("message", text)]
+            ),
+            json!({"ui": {"visibility": ["app"]}})
+        ),
         described(
             "preview",
             &format!(
-                "Die aktuelle Fassung in einem echten Browser starten, wie in der Workshop-Vorschau. Liefert ein Bildschirmfoto, den Zustand aller Elemente mit ID und Laufzeitfehler. Optional führt actions bis zu {} Eingaben der Reihe nach aus: click klickt ein Element (auch Kästchen, Optionsfelder und Knöpfe), fill trägt value in ein Text-, Zahl-, Auswahl- oder Textfeld ein, submit schickt ein Formular ab wie die Eingabetaste. Jeder Schritt meldet, welche Elemente sich geändert haben; das Bildschirmfoto zeigt den Stand nach dem letzten Schritt. Jeder Aufruf beginnt ohne gespeicherten Fortschritt. Prüfe so richtige und falsche Antworten, bevor du die Lehrkraft um ihre Vorschau bittest. Laufzeitfehler werden wie in der Workshop-Vorschau beim Entwurf gespeichert.",
+                "Die aktuelle Fassung in einem echten Browser starten, wie in der Workshop-Vorschau. Liefert ein Bildschirmfoto, den Zustand aller Elemente mit ID und Laufzeitfehler. Optional führt actions bis zu {} Eingaben der Reihe nach aus: click klickt ein Element (auch Kästchen, Optionsfelder und Knöpfe), fill trägt value in ein Text-, Zahl-, Auswahl- oder Textfeld ein, submit schickt ein Formular ab wie die Eingabetaste. Jeder Schritt meldet, welche Elemente sich geändert haben; das Bildschirmfoto zeigt den Stand nach dem letzten Schritt. Jeder Aufruf beginnt ohne gespeicherten Fortschritt. Prüfe so richtige und falsche Antworten, bevor du der Lehrkraft die Übung mit show_preview zeigst. Laufzeitfehler werden wie in der Workshop-Vorschau beim Entwurf gespeichert.",
                 preview::MAX_ACTIONS
             ),
             true,
@@ -213,6 +240,18 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
             );
         }
         "find_topics" => return find_topics(args),
+        "report_preview_error" => {
+            let message: String = field("message")?.trim().chars().take(500).collect();
+            if message.is_empty() {
+                return Err(Error::bad("Textfeld fehlt: message"));
+            }
+            let version = args["version"]
+                .as_i64()
+                .ok_or_else(|| Error::bad("version: Ganzzahl erwartet."))?;
+            app.db
+                .diagnostics(owner, field("draft")?, version, &message)?;
+            return Ok(json!({"ok": true}));
+        }
         "open_draft" | "read_file" | "write_file" | "delete_file" | "check" => {}
         "set_placements" => {
             let id = field("draft")?;
@@ -333,6 +372,40 @@ async fn run_preview(app: &App, owner: &str, args: &Value) -> Result<Vec<Value>>
     ])
 }
 
+/// The model gets a short text; the view gets a signed frame URL in structuredContent.
+fn show_preview(app: &App, owner: &str, args: &Value) -> Result<Value> {
+    let id = args["draft"]
+        .as_str()
+        .ok_or_else(|| Error::bad("Textfeld fehlt: draft"))?;
+    let draft = app.db.draft(owner, id)?;
+    let workshop = format!("{}/workshop", app.teacher);
+    let error = project::bundle(&draft.files).err();
+    let (summary, view) = match error {
+        Some(error) => (
+            json!({"ok": false, "version": draft.version, "validationError": error}),
+            json!({"draft": id, "title": draft.title, "version": draft.version, "validationError": error}),
+        ),
+        None => {
+            let (url, expires) = lesson::preview_grant(app, id, draft.version);
+            (
+                json!({
+                    "ok": true, "version": draft.version, "workshop": workshop,
+                    "hint": "Die Lehrkraft sieht die Übung jetzt im Chat. Zeigt dein Chat keine Vorschau an, bitte sie, den Entwurf im Workshop zu öffnen. Laufzeitfehler aus der Chat-Vorschau erfährst du mit check."
+                }),
+                json!({"draft": id, "title": draft.title, "version": draft.version, "url": url, "expires": expires}),
+            )
+        }
+    };
+    Ok(json!({"content": [text(summary)], "structuredContent": view}))
+}
+
+fn resource(app: &App) -> Value {
+    json!({
+        "uri": VIEW_URI, "name": "Übungsvorschau", "mimeType": VIEW_MIME,
+        "_meta": {"ui": {"csp": {"frameDomains": [app.lesson]}, "prefersBorder": true}}
+    })
+}
+
 fn rpc_error(id: &Value, code: i32, message: &str) -> Value {
     json!({"jsonrpc": "2.0", "id": id, "error": {"code": code, "message": message}})
 }
@@ -361,21 +434,35 @@ async fn rpc(State(app): State<App>, Bearer(owner): Bearer, body: Bytes) -> Resp
                 PROTOCOLS[0]
             };
             json!({
-                "protocolVersion": protocol, "capabilities": {"tools": {}},
+                "protocolVersion": protocol, "capabilities": {"tools": {}, "resources": {}},
                 "serverInfo": {"name": "thia-interaktiv", "version": env!("CARGO_PKG_VERSION")},
                 "instructions": INSTRUCTIONS
             })
         }
         "ping" => json!({}),
         "tools/list" => json!({"tools": tools()}),
-        "tools/call" => match if params["name"] == "preview" {
-            run_preview(&app, &owner, &params["arguments"]).await
-        } else {
-            call(&app, &owner, params).map(|data| vec![text(data)])
-        } {
-            Ok(content) => json!({"content": content}),
-            Err(error) => json!({"isError": true, "content": [{"type": "text", "text": error.1}]}),
-        },
+        "resources/list" => json!({"resources": [resource(&app)]}),
+        "resources/read" => {
+            if params["uri"] != VIEW_URI {
+                return axum::Json(rpc_error(id, -32002, "Resource not found")).into_response();
+            }
+            let mut contents = resource(&app);
+            contents["text"] = VIEW_HTML.into();
+            json!({"contents": [contents]})
+        }
+        "tools/call" => {
+            let args = &params["arguments"];
+            let outcome = match params["name"].as_str() {
+                Some("preview") => run_preview(&app, &owner, args)
+                    .await
+                    .map(|content| json!({"content": content})),
+                Some("show_preview") => show_preview(&app, &owner, args),
+                _ => call(&app, &owner, params).map(|data| json!({"content": [text(data)]})),
+            };
+            outcome.unwrap_or_else(
+                |error| json!({"isError": true, "content": [{"type": "text", "text": error.1}]}),
+            )
+        }
         _ => return axum::Json(rpc_error(id, -32601, "Method not found")).into_response(),
     };
     axum::Json(json!({"jsonrpc": "2.0", "id": id, "result": result})).into_response()

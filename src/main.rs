@@ -44,6 +44,8 @@ struct Settings {
     db: db::Db,
     teacher: String,
     lesson: String,
+    /// Origins of MCP Apps hosts allowed to embed the chat preview, `*.` for any subdomain.
+    chat_hosts: Vec<String>,
     preview_key: [u8; 32],
     login_rate: Mutex<(i64, u32)>,
     password_slots: tokio::sync::Semaphore,
@@ -135,6 +137,30 @@ fn origin(setting: &str, default: &str) -> std::result::Result<Url, Box<dyn std:
     Ok(url)
 }
 
+const CHAT_HOSTS: &str = "https://claude.ai https://*.claudemcpcontent.com https://chatgpt.com https://*.oaiusercontent.com";
+
+fn chat_hosts() -> std::result::Result<Vec<String>, Box<dyn std::error::Error>> {
+    let hosts: Vec<String> = env_or("THIA_CHAT_HOSTS", CHAT_HOSTS)
+        .split_whitespace()
+        .map(str::to_owned)
+        .collect();
+    for host in &hosts {
+        let name = host.strip_prefix("https://").unwrap_or_default();
+        let name = name.strip_prefix("*.").unwrap_or(name);
+        let valid = name.contains('.')
+            && name.split('.').all(|label| {
+                !label.is_empty() && label.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+            });
+        if !valid {
+            return Err(format!(
+                "THIA_CHAT_HOSTS: „{host}“ ist kein https://host oder https://*.host."
+            )
+            .into());
+        }
+    }
+    Ok(hosts)
+}
+
 async fn headers(request: Request, next: Next) -> Response {
     let path = request.uri().path();
     let catalog_page = path == "/catalog"
@@ -210,10 +236,12 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
     if teacher.host_str() == lesson.host_str() {
         return Err("Workshop und Übungen brauchen unterschiedliche Hostnamen.".into());
     }
+    let chat_hosts = chat_hosts()?;
     let app = App(Arc::new(Settings {
         db,
         teacher: teacher.origin().ascii_serialization(),
         lesson: lesson.origin().ascii_serialization(),
+        chat_hosts,
         preview_key: random(),
         login_rate: Mutex::default(),
         password_slots: tokio::sync::Semaphore::new(2),

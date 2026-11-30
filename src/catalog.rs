@@ -782,7 +782,7 @@ pub async fn preview(
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
     let package = serde_json::from_str(&package).map_err(Error::internal)?;
-    let mut response = lesson::frame(&app.teacher, &title, &package, true);
+    let mut response = lesson::frame(lesson::Embed::by(&app.teacher), &title, &package, true);
     response
         .headers_mut()
         .insert(header::CACHE_CONTROL, "no-store".parse().unwrap());

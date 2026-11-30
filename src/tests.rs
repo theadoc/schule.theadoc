@@ -255,6 +255,10 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
         db: db::Db::open(":memory:").unwrap(),
         teacher: TEACHER.into(),
         lesson: LESSON.into(),
+        chat_hosts: vec![
+            "https://claude.ai".into(),
+            "https://*.claudemcpcontent.com".into(),
+        ],
         preview_key: random(),
         login_rate: Mutex::default(),
         password_slots: tokio::sync::Semaphore::new(2),
@@ -325,12 +329,58 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
     )
     .await;
     assert_eq!(hello["result"]["protocolVersion"], "2025-11-25");
+    assert!(hello["result"]["capabilities"]["resources"].is_object());
     let list = data(
         rpc(&teacher, access, "tools/list", json!({})).await,
         StatusCode::OK,
     )
     .await;
-    assert_eq!(list["result"]["tools"].as_array().unwrap().len(), 10);
+    let tools = list["result"]["tools"].as_array().unwrap();
+    assert_eq!(tools.len(), 12);
+    let find = |name: &str| tools.iter().find(|t| t["name"] == name).unwrap().clone();
+    assert_eq!(
+        find("show_preview")["_meta"]["ui"]["resourceUri"],
+        "ui://thia/vorschau"
+    );
+    assert_eq!(
+        find("report_preview_error")["_meta"]["ui"]["visibility"],
+        json!(["app"])
+    );
+    let resources = data(
+        rpc(&teacher, access, "resources/list", json!({})).await,
+        StatusCode::OK,
+    )
+    .await;
+    let view = &resources["result"]["resources"][0];
+    assert_eq!(view["uri"], "ui://thia/vorschau");
+    assert_eq!(view["mimeType"], "text/html;profile=mcp-app");
+    assert_eq!(view["_meta"]["ui"]["csp"]["frameDomains"], json!([LESSON]));
+    let read = data(
+        rpc(
+            &teacher,
+            access,
+            "resources/read",
+            json!({"uri": "ui://thia/vorschau"}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let contents = &read["result"]["contents"][0];
+    assert_eq!(contents["mimeType"], "text/html;profile=mcp-app");
+    assert!(contents["text"].as_str().unwrap().contains("ui/initialize"));
+    let missing = data(
+        rpc(
+            &teacher,
+            access,
+            "resources/read",
+            json!({"uri": "ui://thia/fehlt"}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert_eq!(missing["error"]["code"], -32002);
 
     let created = data(
         teacher_mutation(
@@ -581,6 +631,75 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
     let body = text(res, StatusCode::OK).await;
     assert!(body.contains("Welcher Bruch"));
     assert!(body.contains("data:image/png;base64,"));
+
+    let shown = data(
+        rpc(
+            &teacher,
+            access,
+            "tools/call",
+            json!({"name": "show_preview", "arguments": draft.clone()}),
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    let summary: Value =
+        serde_json::from_str(shown["result"]["content"][0]["text"].as_str().unwrap()).unwrap();
+    assert_eq!(summary["ok"], true);
+    assert_eq!(summary["workshop"], format!("{TEACHER}/workshop"));
+    assert!(summary.get("url").is_none());
+    let view = &shown["result"]["structuredContent"];
+    assert_eq!(view["version"], version);
+    let chat_url = view["url"].as_str().unwrap().strip_prefix(LESSON).unwrap();
+    let res = request(
+        &lesson,
+        "GET",
+        &format!("{chat_url}&host=https%3A%2F%2Fa1b2.claudemcpcontent.com"),
+        &[],
+        "",
+    )
+    .await;
+    assert!(
+        res.headers()[header::CONTENT_SECURITY_POLICY]
+            .to_str()
+            .unwrap()
+            .contains("frame-ancestors https://claude.ai https://*.claudemcpcontent.com; sandbox")
+    );
+    let body = text(res, StatusCode::OK).await;
+    assert!(body.contains(r#""parent":"https://a1b2.claudemcpcontent.com""#));
+    assert!(body.contains(r#""chat":true"#));
+    for host in [
+        "https%3A%2F%2Fevil.example",
+        "https%3A%2F%2Fclaudemcpcontent.com",
+        "https%3A%2F%2Fevilclaudemcpcontent.com",
+        "http%3A%2F%2Fclaude.ai",
+        "null",
+    ] {
+        assert_eq!(
+            request(&lesson, "GET", &format!("{chat_url}&host={host}"), &[], "")
+                .await
+                .status(),
+            StatusCode::NOT_FOUND,
+            "{host}"
+        );
+    }
+    assert_eq!(
+        tool(
+            &teacher,
+            access,
+            "report_preview_error",
+            json!({"draft": id, "version": version, "message": "Chatfehler"})
+        )
+        .await
+        .unwrap()["ok"],
+        true
+    );
+    assert_eq!(
+        tool(&teacher, access, "check", draft.clone())
+            .await
+            .unwrap()["previewError"],
+        "Chatfehler"
+    );
     assert_eq!(
         teacher_mutation(
             &teacher,
@@ -786,6 +905,10 @@ async fn email_signup_creates_account_and_session() {
         db: db::Db::open(":memory:").unwrap(),
         teacher: TEACHER.into(),
         lesson: LESSON.into(),
+        chat_hosts: vec![
+            "https://claude.ai".into(),
+            "https://*.claudemcpcontent.com".into(),
+        ],
         preview_key: random(),
         login_rate: Mutex::default(),
         password_slots: tokio::sync::Semaphore::new(2),

@@ -182,7 +182,7 @@ test("teacher publishes, revises and disables a German exercise written only ove
     const tools = await (await response(rpc(access, "tools/list"), 200)).json();
     assert.deepEqual(tools.result.tools.map(tool => tool.name), [
       "list_drafts", "new_draft", "open_draft", "read_file", "write_file", "delete_file", "check",
-      "preview", "find_topics", "set_placements",
+      "show_preview", "report_preview_error", "preview", "find_topics", "set_placements",
     ]);
   });
 
@@ -305,6 +305,84 @@ fetch(${JSON.stringify(teacher + "/network-check")})
       await ready(page);
       assert.equal(await activity(page).getByLabel("Deine Antwort").inputValue(), "");
     } finally { await fresh.close(); }
+  });
+
+  await t.test("chat preview runs as an MCP Apps view and reports runtime errors", async () => {
+    // Simulate an MCP Apps host: chat page, view on its own sandbox origin with
+    // the spec's default CSP plus frameDomains, and the real exercise frame inside.
+    const chatHost = "https://claude.ai";
+    const viewOrigin = "https://a1b2.claudemcpcontent.com";
+    const read = await (await response(rpc(access, "resources/read", { uri: "ui://thia/vorschau" }), 200)).json();
+    const [view] = read.result.contents;
+    assert.equal(view.mimeType, "text/html;profile=mcp-app");
+    assert.deepEqual(view._meta.ui.csp.frameDomains, [lesson]);
+    const showPreview = async () =>
+      (await (await response(rpc(access, "tools/call", { name: "show_preview", arguments: { draft } }), 200)).json()).result;
+    // The lesson origin is on loopback here, so allow the public chat origins to frame it.
+    const context = await browser.newContext({ permissions: ["local-network-access"] });
+    try {
+      let toolResult;
+      await context.exposeBinding("callTool", async (_, params) =>
+        (await (await response(rpc(access, "tools/call", params), 200)).json()).result);
+      await context.exposeBinding("toolResult", () => toolResult);
+      await context.route(viewOrigin + "/**", route => route.fulfill({
+        contentType: "text/html",
+        headers: { "Content-Security-Policy": `default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; connect-src 'none'; frame-src ${view._meta.ui.csp.frameDomains.join(" ")}` },
+        body: view.text,
+      }));
+      await context.route(chatHost + "/**", route => route.fulfill({ contentType: "text/html", body: `<!doctype html>
+<iframe id="view" src="${viewOrigin}/view" sandbox="allow-scripts allow-same-origin" style="width:800px;height:900px"></iframe>
+<script>
+window.hostLog = [];
+const view = document.getElementById("view");
+addEventListener("message", async event => {
+  if (event.source !== view.contentWindow) return;
+  const message = event.data;
+  hostLog.push(message);
+  const send = data => view.contentWindow.postMessage({ jsonrpc: "2.0", ...data }, "*");
+  if (message.method === "ui/initialize") send({ id: message.id, result: { protocolVersion: "2026-01-26", hostCapabilities: {}, hostInfo: { name: "test" }, hostContext: {} } });
+  else if (message.method === "ui/notifications/initialized") send({ method: "ui/notifications/tool-result", params: await toolResult() });
+  else if (message.method === "tools/call") send({ id: message.id, result: await callTool(message.params) });
+  else if (message.id !== undefined) send({ id: message.id, result: {} });
+});
+</script>` }));
+      const chat = await context.newPage();
+      chat.setDefaultTimeout(7500);
+      const exercise = chat.frameLocator("#view").frameLocator("#activity");
+
+      toolResult = await showPreview();
+      assert.equal(JSON.parse(toolResult.content[0].text).ok, true);
+      await chat.goto(chatHost + "/chat");
+      // The host sandbox lacks allow-forms; the frame emulates both kinds of submit.
+      await exercise.getByLabel("Deine Antwort").fill("1/4");
+      await exercise.getByLabel("Deine Antwort").press("Enter");
+      await exercise.getByText("Versuch es noch einmal.", { exact: true }).waitFor();
+      await exercise.getByLabel("Deine Antwort").fill("1/2");
+      await exercise.getByRole("button", { name: "Antwort prüfen" }).click();
+      await exercise.getByText("Richtig! Ein Halb ist größer als ein Viertel.", { exact: true }).waitFor();
+      const frameSrc = await chat.frameLocator("#view").locator("#activity").getAttribute("src");
+      assert.ok(frameSrc.startsWith(lesson + "/preview/") && frameSrc.endsWith("&host=" + encodeURIComponent(viewOrigin)));
+      const log = await chat.evaluate(() => hostLog.map(message => message.method));
+      assert.ok(log.includes("ui/notifications/size-changed"));
+
+      // An old chat message carries an expired URL; the view fetches a fresh one.
+      toolResult = { ...toolResult, structuredContent: { ...toolResult.structuredContent, expires: 0 } };
+      await chat.reload();
+      await exercise.getByLabel("Deine Antwort").waitFor();
+      assert.ok((await chat.evaluate(() => hostLog)).some(message => message.method === "tools/call" && message.params.name === "show_preview"));
+
+      const working = (await tool(access, "read_file", { draft, path: "exercise.js" })).content;
+      await write("exercise.js", 'throw new Error("Absichtlicher Chatfehler");');
+      toolResult = await showPreview();
+      await chat.reload();
+      await chat.frameLocator("#view").getByText("Die Übung konnte nicht ausgeführt werden.", { exact: false }).waitFor();
+      await eventually(async () => {
+        const context = (await chat.evaluate(() => hostLog)).find(message => message.method === "ui/update-model-context");
+        assert.match(context.params.content[0].text, /Absichtlicher Chatfehler/);
+      });
+      await eventually(async () => assert.equal((await check()).previewError, "Absichtlicher Chatfehler"));
+      await write("exercise.js", working);
+    } finally { await context.close(); }
   });
 
   await t.test("revision isolation, atomic failed publish, and progress compatibility", async () => {

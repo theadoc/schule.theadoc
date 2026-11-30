@@ -82,7 +82,7 @@ pub async fn run(
     width: u32,
     actions: &[Action],
 ) -> Result<Report, String> {
-    let (policy, frame) = lesson::frame_document(HOST, title, package, true);
+    let (policy, frame) = lesson::frame_document(lesson::Embed::by(HOST), title, package, true);
     let routes = Arc::new(HashMap::from([
         (format!("{HOST}/"), (host_page(), None)),
         (FRAME.to_owned(), (frame, Some(policy))),

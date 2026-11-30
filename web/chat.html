@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übungsvorschau</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; color: #22253b; background: #f8f8f4; }
+  body { margin: 0; padding: .75rem; }
+  header { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin-bottom: .5rem; }
+  h1 { margin: 0; font-size: 1rem; }
+  header p, #status { margin: 0; font-size: .875rem; color: #5a5d72; }
+  #status { margin: .5rem 0; }
+  #status.error { color: #9b1c1c; }
+  button { font: inherit; font-size: .875rem; margin-left: .5rem; padding: .2rem .6rem; border: 1px solid #b9bccb; border-radius: .3rem; background: #fff; color: inherit; cursor: pointer; }
+  iframe { display: block; width: 100%; border: 0; background: #fff; border-radius: .3rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Übungsvorschau</h1>
+  <p id="meta">Fortschritt wird hier nicht gespeichert · Veröffentlichen im Workshop</p>
+</header>
+<p id="status" role="status">Vorschau wird geladen …</p>
+<iframe id="activity" title="Übung" sandbox="allow-scripts allow-forms" height="320" hidden></iframe>
+<script>
+"use strict";
+// MCP Apps view: JSON-RPC with the chat host over postMessage, and the exercise
+// frame protocol of web/player.js towards the nested frame on the lesson origin.
+const frame = document.getElementById("activity");
+const status = document.getElementById("status");
+const pending = new Map();
+let nextId = 1;
+let draft = null;
+let timeout = 0;
+let started = false;
+
+function post(message) {
+  parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+}
+
+function request(method, params) {
+  const id = nextId++;
+  post({ id, method, params });
+  return new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+}
+
+function notify(method, params) {
+  post({ method, params });
+}
+
+function show(text, failed = false, retry = false) {
+  status.hidden = !text;
+  status.className = failed ? "error" : "";
+  status.textContent = text;
+  if (retry) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Neu laden";
+    button.addEventListener("click", reload);
+    status.append(button);
+  }
+  resized();
+}
+
+function resized() {
+  notify("ui/notifications/size-changed", {
+    width: document.documentElement.scrollWidth,
+    height: Math.ceil(document.documentElement.getBoundingClientRect().height),
+  });
+}
+
+async function reload() {
+  if (!draft) return;
+  show("Vorschau wird geladen …");
+  try {
+    const result = await request("tools/call", { name: "show_preview", arguments: { draft: draft.draft } });
+    if (result?.isError) throw new Error(result.content?.[0]?.text || "");
+    render(result?.structuredContent);
+  } catch {
+    show("Die Vorschau konnte nicht geladen werden. Öffne den Entwurf im Workshop.", true, true);
+  }
+}
+
+function render(data) {
+  if (!data || typeof data.draft !== "string") return;
+  draft = data;
+  document.getElementById("title").textContent = data.title || "Übungsvorschau";
+  document.getElementById("meta").textContent =
+    `Version ${data.version} · Fortschritt wird hier nicht gespeichert · Veröffentlichen im Workshop`;
+  clearTimeout(timeout);
+  started = false;
+  frame.hidden = true;
+  if (data.validationError) {
+    show(`Der Entwurf ist noch nicht lauffähig: ${data.validationError}`, true);
+    return;
+  }
+  // Signed URLs expire after a few minutes; older chat messages fetch a fresh one.
+  if (!data.url || Date.now() / 1000 > data.expires - 10) {
+    reload();
+    return;
+  }
+  show("Übung wird geladen …");
+  timeout = setTimeout(() => {
+    frame.hidden = true;
+    show("Die Vorschau konnte nicht geladen werden.", true, true);
+  }, 10000);
+  frame.src = `${data.url}&host=${encodeURIComponent(location.origin)}`;
+}
+
+function failed(message) {
+  clearTimeout(timeout);
+  frame.hidden = true;
+  show("Die Übung konnte nicht ausgeführt werden. Der Fehler ist beim Entwurf gespeichert.", true, true);
+  if (!draft || !message) return;
+  const text = `Laufzeitfehler in der Chat-Vorschau (Version ${draft.version}): ${message}`;
+  // Hosts differ in what they support; the preview works without these calls.
+  request("ui/update-model-context", { content: [{ type: "text", text }] }).catch(() => {});
+  request("tools/call", {
+    name: "report_preview_error",
+    arguments: { draft: draft.draft, version: draft.version, message },
+  }).catch(() => {});
+}
+
+function fromFrame(data) {
+  const { type, height, message } = data;
+  if (type === "thia:ready" && !started) {
+    started = true;
+    frame.contentWindow.postMessage({ type: "thia:init", progress: null }, "*");
+  } else if (type === "thia:running") {
+    clearTimeout(timeout);
+    frame.hidden = false;
+    show("");
+  } else if (type === "thia:failed") {
+    failed(typeof message === "string" ? message : "");
+  } else if (type === "thia:height" && Number.isFinite(height)) {
+    frame.height = String(Math.max(320, Math.min(4000, height + 2)));
+    resized();
+  }
+  // thia:save is ignored: the chat preview keeps no progress.
+}
+
+function fromHost(message) {
+  if (message.jsonrpc !== "2.0") return;
+  if (message.method === undefined && pending.has(message.id)) {
+    const { resolve, reject } = pending.get(message.id);
+    pending.delete(message.id);
+    if (message.error) reject(message.error);
+    else resolve(message.result);
+  } else if (message.method === "ui/notifications/tool-result") {
+    render(message.params?.structuredContent);
+  } else if (message.id !== undefined && message.method) {
+    if (message.method === "ui/resource-teardown") post({ id: message.id, result: {} });
+    else post({ id: message.id, error: { code: -32601, message: "Method not found" } });
+  }
+}
+
+addEventListener("message", event => {
+  if (!event.data || typeof event.data !== "object") return;
+  if (event.source === frame.contentWindow && event.origin === "null") fromFrame(event.data);
+  else if (event.source === parent) fromHost(event.data);
+});
+
+request("ui/initialize", {
+  protocolVersion: "2026-01-26",
+  appInfo: { name: "thia-vorschau", version: "1" },
+  appCapabilities: {},
+}).then(() => notify("ui/notifications/initialized", {}), () => {
+  show("Dieser Chat kann die Vorschau nicht anzeigen. Öffne den Entwurf im Workshop.", true);
+});
+</script>
+</body>
+</html>

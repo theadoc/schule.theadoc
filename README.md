@@ -30,8 +30,11 @@ Kopiere den Auftrag in den Chat des Agenten. Der Agent liest den [Dateivertrag](
 | `THIA_LESSON_BIND` | `127.0.0.1:3001` | Interner Listener für den Übungs-Host |
 | `THIA_PREVIEW_BROWSER` | neueste `chromium-headless-shell` aus dem Playwright-Cache | Pfad zu Chrome Headless Shell; leer schaltet die Browser-Vorschau ab |
 | `THIA_PREVIEW_NO_SANDBOX` | – (lokal ohne Sandbox, wie Playwright) | `1` nur, falls die Chromium-Sandbox nicht startet |
+| `THIA_CHAT_HOSTS` | `https://claude.ai https://*.claudemcpcontent.com https://chatgpt.com https://*.oaiusercontent.com` | Origins der Chat-Apps, die die Vorschau einbetten dürfen; leer schaltet die Chat-Vorschau ab |
 
 Das MCP-Werkzeug `preview` startet Entwürfe in einem Headless-Chromium, führt Eingaben aus und liefert dem Modell Bildschirmfoto, Elementzustände und Laufzeitfehler. Der Dienst steuert den Browser über eine Pipe; der Browser löst keine Namen auf und bekommt jede Antwort aus dem Speicher des Dienstes. Er startet beim ersten Aufruf, bearbeitet höchstens zwei Vorschauen gleichzeitig und beendet sich nach fünf Minuten ohne Aufruf. Lokal genügt `npx playwright install chromium-headless-shell`.
+
+Das MCP-Werkzeug `show_preview` zeigt der Lehrkraft den Entwurf direkt im Chat (MCP Apps, z. B. Claude und ChatGPT). Die eingebettete Seite lädt den gewohnten Übungsrahmen vom Übungs-Host; Laufzeitfehler landen wie im Workshop beim Entwurf. Fortschritt wird dort nicht gespeichert, veröffentlicht wird weiterhin im Workshop. Chats ohne MCP Apps erhalten nur einen Hinweis auf den Workshop.
 
 Die Hosts müssen verschieden sein, damit der veröffentlichte Übungscode nie auf der Origin mit der Workshop-Sitzung läuft. Die Datenbank enthält Lehrkraftkonten, Entwürfe, unveränderliche Veröffentlichungen und Freigaben. Sichere sie per SQLite-Backup. Eine gemeinsame Quelle oder Laufzeit aus einem anderen Produkt-Repository ist nicht erforderlich.
 
