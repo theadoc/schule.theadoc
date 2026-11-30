@@ -18,7 +18,7 @@ pub fn page(title: &str, body: &str, script: &str) -> Html<String> {
     Html(format!(
         r#"<!doctype html><html lang="de"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} · Thia Interaktiv</title><link rel="stylesheet" href="/workshop.css"></head>
+    <title>{title} · Thia Interaktiv</title><script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
     <body>{body}{script}</body></html>"#
     ))
 }
@@ -195,6 +195,25 @@ pub fn routes() -> Router<App> {
                 (
                     [(header::CONTENT_TYPE, "text/javascript; charset=utf-8")],
                     include_str!("../web/workshop.js"),
+                )
+            }),
+        )
+        // Mutations and preview frames only work on the configured origin. A tab
+        // opened under another address (127.0.0.1 vs localhost, local vs tunnel)
+        // moves there. Checked in the browser, so a proxy that rewrites Host
+        // cannot cause a redirect loop.
+        .route(
+            "/origin.js",
+            get(|State(app): State<App>| async move {
+                let origin = serde_json::to_string(&app.teacher).unwrap();
+                (
+                    [
+                        (header::CONTENT_TYPE, "text/javascript; charset=utf-8"),
+                        (header::CACHE_CONTROL, "no-cache"),
+                    ],
+                    format!(
+                        "if (location.origin !== {origin}) location.replace({origin} + location.pathname + location.search + location.hash);\n"
+                    ),
                 )
             }),
         )

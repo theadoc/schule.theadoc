@@ -200,7 +200,15 @@ async fn teacher_origin(State(app): State<App>, request: Request, next: Next) ->
         && request.uri().path() != "/oauth/token"
         && request.uri().path() != "/oauth/register"
     {
-        return StatusCode::FORBIDDEN.into_response();
+        // Typically a workshop tab on another address than THIA_TEACHER_ORIGIN.
+        return Error(
+            StatusCode::FORBIDDEN,
+            format!(
+                "Der Workshop ist unter {} eingerichtet. Öffne ihn dort und versuche es erneut.",
+                app.teacher
+            ),
+        )
+        .into_response();
     }
     next.run(request).await
 }

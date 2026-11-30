@@ -946,12 +946,21 @@ async fn email_signup_creates_account_and_session() {
             .await
         }
     };
-    assert_eq!(
-        signup(A, PASSWORD, "https://evil.example.test")
-            .await
-            .status(),
-        StatusCode::FORBIDDEN
-    );
+    // A foreign origin is refused with a readable hint to the configured one.
+    let foreign = data(
+        signup(A, PASSWORD, "https://evil.example.test").await,
+        StatusCode::FORBIDDEN,
+    )
+    .await;
+    assert!(foreign["error"].as_str().unwrap().contains(TEACHER));
+    // Pages move a tab on another address to the configured origin.
+    assert!(page.contains(r#"<script src="/origin.js"></script>"#));
+    let origin = text(
+        request(&teacher, "GET", "/origin.js", &[], "").await,
+        StatusCode::OK,
+    )
+    .await;
+    assert!(origin.contains(&format!(r#"location.origin !== "{TEACHER}""#)));
     let short = text(signup(A, "zu kurz", TEACHER).await, StatusCode::BAD_REQUEST).await;
     assert!(short.contains("mindestens 12 Zeichen"));
     let res = signup(" Lehrkraft-A@Example.test ", PASSWORD, TEACHER).await;
