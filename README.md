@@ -64,14 +64,18 @@ Auswahl der gespeicherten Themen sowie einen öffentlichen Namen. Lehrkräfte
 übernehmen den veröffentlichten Stand in ihre Werkstatt und erstellen dort
 bei Bedarf einen eigenen Link für Lernende.
 
-Für die Demos unter `demos/` zuerst ein reguläres Konto mit dem vorhandenen
-`teacher`-Kommando anlegen. Auf Staging und anschließend in Produktion pro Demo:
+Die Demos unter `demos/` sind ins Binärprogramm eingebettet. Lege zuerst ein
+reguläres Konto mit dem `teacher`-Kommando an und veröffentliche die Demos dann
+in einem Schritt:
 
-1. Titel und Auftrag aus `draft.json` als Entwurf anlegen.
-2. Über den verbundenen Agenten `index.html`, `exercise.js` und `lesson.json`
-   unverändert schreiben lassen und `check` ausführen.
-3. Den in `draft.json` angegebenen Lehrplaneintrag auswählen und speichern.
-4. Vorschau ausprobieren und mit dem öffentlichen Namen **Thia Interaktiv**
-   im Katalog veröffentlichen.
-5. Die Katalogseite ausgeloggt öffnen und mit einem separaten Lehrkraftkonto
-   die Übernahme sowie den eigenen Link prüfen.
+```sh
+cargo run --locked -- seed-demos lehrkraft@example.org   # lokal
+thia-interaktiv-seed-demos lehrkraft@example.org         # auf dem VPS
+```
+
+Das Kommando legt pro Demo einen Entwurf dieses Kontos an, ordnet den
+Lehrplaneintrag aus `draft.json` zu und veröffentlicht ihn im Katalog unter
+**Thia Interaktiv**. Ein erneuter Aufruf aktualisiert die vorhandenen Entwürfe
+und Katalogeinträge, statt neue anzulegen. Der Weg über Agent und Vorschau
+entfällt dabei; für einen vollständigen Durchlauf auf Staging bleibt er von Hand
+möglich.

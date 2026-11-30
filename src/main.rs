@@ -191,8 +191,14 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             println!("Lehrkraftkonto angelegt.");
             return Ok(());
         }
+        [command, email] if command == "seed-demos" => {
+            for line in catalog::seed_demos(&mut db.conn(), email)? {
+                println!("{line}");
+            }
+            return Ok(());
+        }
         [] => {}
-        _ => return Err("Aufruf: thia-interaktiv [teacher E-MAIL]".into()),
+        _ => return Err("Aufruf: thia-interaktiv [teacher E-MAIL | seed-demos E-MAIL]".into()),
     }
 
     let teacher = origin("THIA_TEACHER_ORIGIN", "http://localhost:3000")?;

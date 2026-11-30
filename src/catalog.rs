@@ -48,6 +48,109 @@ pub fn initialize(db: &mut Connection) -> std::result::Result<(), Box<dyn std::e
     Ok(())
 }
 
+macro_rules! demo {
+    ($slug:literal) => {
+        (
+            include_str!(concat!("../demos/", $slug, "/draft.json")),
+            [
+                ("index.html", include_str!(concat!("../demos/", $slug, "/index.html"))),
+                ("exercise.js", include_str!(concat!("../demos/", $slug, "/exercise.js"))),
+                ("lesson.json", include_str!(concat!("../demos/", $slug, "/lesson.json"))),
+            ],
+        )
+    };
+}
+const DEMOS: [(&str, [(&str, &str); 3]); 3] = [demo!("runden"), demo!("brueche"), demo!("symmetrie")];
+const DEMO_BYLINE: &str = "Thia Interaktiv";
+
+#[derive(Deserialize)]
+struct Demo {
+    title: String,
+    brief: String,
+    entry: String,
+}
+
+/// Creates or updates the bundled demo drafts for a teacher, tags them and
+/// lists them in the catalog. Running it again replaces the listed revision.
+pub fn seed_demos(
+    db: &mut Connection,
+    email: &str,
+) -> std::result::Result<Vec<String>, Box<dyn std::error::Error>> {
+    let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    let teacher: String = tx
+        .query_row(
+            "SELECT id FROM teachers WHERE email=?1",
+            [email.trim().to_lowercase()],
+            |r| r.get(0),
+        )
+        .optional()?
+        .ok_or("Kein Lehrkraftkonto mit dieser E-Mail-Adresse. Lege es zuerst mit `teacher` an.")?;
+    let mut seeded = Vec::new();
+    for (metadata, files) in DEMOS {
+        let demo: Demo = serde_json::from_str(metadata)?;
+        let files: crate::db::Files = files
+            .into_iter()
+            .map(|(name, body)| (name.to_string(), body.to_string()))
+            .collect();
+        let package = project::bundle(&files).map_err(|e| format!("{}: {e}", demo.title))?;
+        let files = serde_json::to_string(&files)?;
+        let package = serde_json::to_string(&package)?;
+        let existing: Option<(String, String)> = tx
+            .query_row(
+                "SELECT id, files FROM drafts WHERE teacher=?1 AND title=?2",
+                params![teacher, demo.title],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()?;
+        let draft = match existing {
+            Some((id, old)) => {
+                if old != files {
+                    tx.execute(
+                        "UPDATE drafts SET files=?1, version=version+1, diagnostics=NULL WHERE id=?2",
+                        params![files, id],
+                    )?;
+                }
+                tx.execute("UPDATE drafts SET brief=?1 WHERE id=?2", params![demo.brief, id])?;
+                id
+            }
+            None => {
+                let id = token();
+                tx.execute(
+                    "INSERT INTO drafts (id, teacher, title, brief, files) VALUES (?1,?2,?3,?4,?5)",
+                    params![id, teacher, demo.title, demo.brief, files],
+                )?;
+                id
+            }
+        };
+        tx.execute("DELETE FROM draft_curriculum_entries WHERE draft=?1", [&draft])?;
+        if tx.execute(
+            "INSERT INTO draft_curriculum_entries SELECT ?1,id FROM curriculum_entries WHERE id=?2",
+            params![draft, demo.entry],
+        )? == 0
+        {
+            return Err(format!("{}: unbekannter Lehrplaneintrag {}", demo.title, demo.entry).into());
+        }
+        let revision = token();
+        tx.execute(
+            "INSERT INTO catalog_revisions SELECT ?1,id,title,brief,files,?2,?3 FROM drafts WHERE id=?4",
+            params![revision, package, DEMO_BYLINE, draft],
+        )?;
+        tx.execute(
+            "INSERT INTO catalog_revision_entries VALUES (?1,?2)",
+            params![revision, demo.entry],
+        )?;
+        let listing: String = tx.query_row(
+            "INSERT INTO catalog_listings VALUES (?1,?2,?3,1)
+            ON CONFLICT(draft) DO UPDATE SET revision=excluded.revision,enabled=1 RETURNING id",
+            params![token(), draft, revision],
+            |r| r.get(0),
+        )?;
+        seeded.push(format!("{} → /catalog/{listing}", demo.title));
+    }
+    tx.commit()?;
+    Ok(seeded)
+}
+
 fn entries(db: &Connection) -> Result<Vec<Entry>> {
     let mut query = db.prepare(
         "WITH RECURSIVE tree AS (
@@ -83,10 +186,27 @@ fn owned(db: &Connection, teacher: &str, id: &str) -> Result<()> {
     Ok(())
 }
 
+/// Number of distinct public listings placed on each entry or anywhere below it.
+fn public_counts(db: &Connection) -> Result<std::collections::HashMap<String, u32>> {
+    let mut query = db.prepare(
+        "WITH RECURSIVE up(entry, ancestor) AS (
+            SELECT id, id FROM curriculum_entries
+            UNION ALL SELECT u.entry, e.parent FROM up u
+            JOIN curriculum_entries e ON e.id=u.ancestor WHERE e.parent IS NOT NULL)
+        SELECT u.ancestor, COUNT(DISTINCT l.id) FROM catalog_listings l
+        JOIN catalog_revision_entries p ON p.revision=l.revision
+        JOIN up u ON u.entry=p.entry
+        WHERE l.enabled=1 GROUP BY u.ancestor",
+    )?;
+    Ok(query
+        .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
 async fn topics(State(app): State<App>, Teacher(_): Teacher) -> Result<Json<Value>> {
     let db = app.db.conn();
     Ok(Json(
-        json!({"label": EDITION_LABEL, "entries": entries(&db)?}),
+        json!({"label": EDITION_LABEL, "entries": entries(&db)?, "public": public_counts(&db)?}),
     ))
 }
 
@@ -256,30 +376,90 @@ struct Filter {
     topic: Option<String>,
 }
 
+/// Renders the curriculum as nested, collapsible links. Branches that contain
+/// public exercises or the current filter start open; empty ones are muted.
+fn topic_tree(
+    tree: &[Entry],
+    counts: &std::collections::HashMap<String, u32>,
+    selected: Option<&str>,
+) -> String {
+    use std::fmt::Write;
+    let mut children: std::collections::HashMap<Option<&str>, Vec<&Entry>> =
+        std::collections::HashMap::new();
+    for entry in tree {
+        children.entry(entry.parent.as_deref()).or_default().push(entry);
+    }
+    let parents: std::collections::HashMap<&str, Option<&str>> = tree
+        .iter()
+        .map(|e| (e.id.as_str(), e.parent.as_deref()))
+        .collect();
+    let mut trail = std::collections::HashSet::new();
+    let mut cursor = selected.filter(|id| parents.contains_key(id));
+    while let Some(id) = cursor {
+        trail.insert(id);
+        cursor = parents[id];
+    }
+    fn render(
+        out: &mut String,
+        parent: Option<&str>,
+        children: &std::collections::HashMap<Option<&str>, Vec<&Entry>>,
+        counts: &std::collections::HashMap<String, u32>,
+        trail: &std::collections::HashSet<&str>,
+        selected: Option<&str>,
+    ) {
+        out.push_str("<ul>");
+        for entry in children.get(&parent).into_iter().flatten() {
+            let id = entry.id.as_str();
+            let count = counts.get(id).copied().unwrap_or(0);
+            let class = if count == 0 { " class=\"empty\"" } else { "" };
+            let current = if selected == Some(id) { r#" aria-current="page""# } else { "" };
+            let badge = if count > 0 {
+                format!(r#" <span class="count" title="Öffentliche Übungen">{count}</span>"#)
+            } else {
+                String::new()
+            };
+            let link = format!(
+                r#"<a href="/catalog?topic={id}"{current}>{}{badge}</a>"#,
+                project::escape(&entry.label)
+            );
+            if children.contains_key(&Some(id)) {
+                let open = if count > 0 || trail.contains(id) { " open" } else { "" };
+                write!(out, "<li{class}><details{open}><summary>{link}</summary>").unwrap();
+                render(out, Some(id), children, counts, trail, selected);
+                out.push_str("</details></li>");
+            } else {
+                write!(out, "<li{class}>{link}</li>").unwrap();
+            }
+        }
+        out.push_str("</ul>");
+    }
+    let mut out = String::new();
+    render(&mut out, None, &children, counts, &trail, selected);
+    out
+}
+
 async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<Response> {
     use std::fmt::Write;
     let db = app.db.conn();
     let tree = entries(&db)?;
     let names = breadcrumbs(&tree);
+    let counts = public_counts(&db)?;
+    let topic = filter
+        .topic
+        .as_deref()
+        .filter(|id| names.contains_key(id));
     let mut body = format!(
-        r#"<h1>Übungskatalog</h1><form action="/catalog"><label>{EDITION_LABEL}
-        <select name="topic"><option value="">Alle Themen</option>"#
+        r#"<h1>Übungskatalog</h1><div class="catalog"><nav class="topic-tree" aria-label="Lehrplanthemen">
+        <p class="edition">{EDITION_LABEL}</p><p><a href="/catalog"{}>Alle Themen</a></p>{}
+        <p><a href="{SOURCE}">Quelle des Kerncurriculums</a></p></nav><section>"#,
+        if topic.is_none() { r#" aria-current="page""# } else { "" },
+        topic_tree(&tree, &counts, topic)
     );
-    for e in &tree {
-        let selected = if filter.topic.as_deref() == Some(&e.id) {
-            " selected"
-        } else {
-            ""
-        };
-        write!(
-            body,
-            r#"<option value="{}"{selected}>{}</option>"#,
-            e.id,
-            project::escape(&names[e.id.as_str()])
-        )
-        .unwrap();
+    match topic {
+        Some(id) => write!(body, "<h2>{}</h2>", project::escape(&names[id])).unwrap(),
+        None => body.push_str("<h2>Alle Übungen</h2>"),
     }
-    write!(body,r#"</select></label><button>Filtern</button></form><p><a href="{SOURCE}">Quelle des Kerncurriculums</a></p><ul>"#).unwrap();
+    body.push_str("<ul>");
     let mut query = db.prepare("WITH RECURSIVE topics(id) AS (
         SELECT id FROM curriculum_entries WHERE id=?1 UNION ALL
         SELECT e.id FROM curriculum_entries e JOIN topics t ON e.parent=t.id)
@@ -287,7 +467,8 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         WHERE l.enabled=1 AND (NULLIF(?1,'') IS NULL OR EXISTS(
             SELECT 1 FROM catalog_revision_entries p JOIN topics t ON t.id=p.entry WHERE p.revision=r.id))
         ORDER BY r.title,l.id")?;
-    for item in query.query_map([filter.topic], |r| {
+    let mut empty = true;
+    for item in query.query_map([topic], |r| {
         Ok((
             r.get::<_, String>(0)?,
             r.get::<_, String>(1)?,
@@ -295,6 +476,7 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         ))
     })? {
         let (id, title, byline) = item?;
+        empty = false;
         write!(
             body,
             r#"<li><a href="/catalog/{id}">{}</a> · {}</li>"#,
@@ -304,6 +486,10 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         .unwrap();
     }
     body.push_str("</ul>");
+    if empty {
+        body.push_str("<p>Zu diesem Thema gibt es noch keine öffentlichen Übungen.</p>");
+    }
+    body.push_str("</section></div>");
     Ok(page("Übungskatalog", &body))
 }
 

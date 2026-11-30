@@ -797,3 +797,19 @@ fn demo_projects_bundle_and_reference_seeded_topics() {
         project::bundle(&files).unwrap_or_else(|error| panic!("{slug}: {error}"));
     }
 }
+
+#[test]
+fn seeding_demos_lists_them_once_and_is_repeatable() {
+    let db = db::Db::open(":memory:").unwrap();
+    auth::create_teacher(&db, A, PASSWORD).unwrap();
+    let count = |sql: &str| db.conn().query_row(sql, [], |r| r.get::<_, i64>(0)).unwrap();
+    assert!(catalog::seed_demos(&mut db.conn(), "nobody@example.test").is_err());
+    assert_eq!(catalog::seed_demos(&mut db.conn(), A).unwrap().len(), 3);
+    let first = count("SELECT COUNT(*) FROM catalog_listings WHERE enabled=1");
+    catalog::seed_demos(&mut db.conn(), &A.to_uppercase()).unwrap();
+    assert_eq!(first, 3);
+    assert_eq!(count("SELECT COUNT(*) FROM catalog_listings WHERE enabled=1"), 3);
+    assert_eq!(count("SELECT COUNT(*) FROM drafts"), 3);
+    assert_eq!(count("SELECT COUNT(*) FROM draft_curriculum_entries"), 3);
+    assert_eq!(count("SELECT MAX(version) FROM drafts"), 1);
+}

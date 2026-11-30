@@ -7,7 +7,11 @@
   <aside class="sidebar">
     <h1>Workshop</h1>
     <h2>Entwürfe</h2>
-    <label>Nach Thema filtern <select id="topic-filter"><option value="">Alle Themen</option></select></label>
+    <fieldset class="topic-filter">
+      <legend>Nach Thema filtern</legend>
+      <div class="segments" id="grade-filter"></div>
+      <select id="topic-filter" aria-label="Themenfeld" hidden></select>
+    </fieldset>
     <nav id="drafts" aria-label="Entwürfe"></nav>
     <details id="new-draft">
       <summary>Neuer Entwurf</summary>
@@ -45,11 +49,12 @@
       <details>
         <summary>Lehrplanthemen</summary>
         <p id="curriculum-label"></p>
-        <form id="placements">
-          <label>Themen suchen <input id="topic-search" type="search"></label>
-          <div id="topic-picker"></div>
-          <button>Lehrplanthemen speichern</button>
-        </form>
+        <div id="placements">
+          <p class="chips" id="topic-chips" aria-live="polite"></p>
+          <label>Themen suchen <input id="topic-search" type="search" placeholder="z. B. Brüche, runden, Prisma"></label>
+          <div id="topic-picker" class="topic-tree"></div>
+          <p id="topic-none" hidden>Kein Thema gefunden.</p>
+        </div>
       </details>
       <section class="sharing" aria-labelledby="sharing-title">
         <h3 id="sharing-title">Freigabe</h3>

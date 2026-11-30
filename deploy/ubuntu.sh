@@ -67,6 +67,16 @@ exec setpriv --reuid=thia-interaktiv --regid=thia-interaktiv --init-groups \
 CMD
 chmod 0755 /usr/local/sbin/thia-interaktiv-teacher
 
+# Operator command: thia-interaktiv-seed-demos EMAIL (lists the bundled demos in the catalog).
+cat >/usr/local/sbin/thia-interaktiv-seed-demos <<'CMD'
+#!/usr/bin/env bash
+set -euo pipefail
+set -a; . /etc/thia-interaktiv.env; set +a
+exec setpriv --reuid=thia-interaktiv --regid=thia-interaktiv --init-groups \
+    env THIA_DATABASE="$THIA_DATABASE" /opt/thia-interaktiv/thia-interaktiv seed-demos "${1:?Usage: thia-interaktiv-seed-demos EMAIL}"
+CMD
+chmod 0755 /usr/local/sbin/thia-interaktiv-seed-demos
+
 systemctl daemon-reload
 systemctl enable thia-interaktiv
 systemctl restart thia-interaktiv
