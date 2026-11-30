@@ -6,3 +6,7 @@ run = "cargo build --locked"
 description = "Start the local workshop and exercise servers"
 alias = "run"
 run = "cargo run --locked"
+
+[tasks.tunnel]
+description = "Run the service behind Cloudflare quick tunnels for claude.ai / ChatGPT MCP testing"
+run = "deploy/tunnel.sh"
