@@ -72,7 +72,6 @@ struct Page {
     connection: Arc<Connection>,
     page: String,
     frame: String,
-    width: u32,
 }
 
 pub async fn run(
@@ -189,7 +188,6 @@ async fn session(
             connection: connection.clone(),
             page: page.clone(),
             frame,
-            width,
         };
         drive(&view, status, actions).await
     }
@@ -340,24 +338,12 @@ async fn snapshot(view: &Page) -> Result<Value, String> {
 }
 
 async fn capture(view: &Page) -> Result<String, String> {
-    // The frame reports its body height, which leaves out collapsed margins.
-    let height = evaluate(
-        &view.connection,
-        &view.frame,
-        "document.documentElement.scrollHeight",
-    )
-    .await?;
-    let height = (height.as_f64().unwrap_or(320.0).ceil() as u32).clamp(1, MAX_HEIGHT);
-    let fit = format!("document.getElementById('frame').style.height = '{height}px'");
-    evaluate(&view.connection, &view.page, &fit).await?;
-    resize(&view.connection, &view.page, view.width, height).await?;
-    let clip = json!({"x": 0, "y": 0, "width": view.width, "height": height, "scale": 1});
     let shot = view
         .connection
         .send(
             Some(&view.page),
             "Page.captureScreenshot",
-            json!({"format": "png", "clip": clip}),
+            json!({"format": "png"}),
         )
         .await?;
     shot["data"]
