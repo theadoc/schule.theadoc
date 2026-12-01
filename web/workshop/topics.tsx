@@ -101,7 +101,7 @@ export function Topics() {
             return (
               <button type="button" role="tab" class={"tab" + (words.length && !hits.get(id) ? " muted" : "")}
                 data-edition={id} aria-selected={id === active} tabIndex={id === active ? 0 : -1} onClick={() => choose(id)}>
-                <span>{c.editions.get(id)!.subject}</span>
+                <span>{c.editions.get(id)!.name}</span>
                 {count > 0 && <span class="count">{count}</span>}
               </button>
             );

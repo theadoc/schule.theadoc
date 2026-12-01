@@ -1,7 +1,6 @@
 import { signal, useSignal } from "@preact/signals";
 import { useEffect, useRef } from "preact/hooks";
 import { api, type Connection } from "./api";
-import { gradeShort } from "./curriculum";
 import { copy } from "./copy";
 import { curriculum, drafts, open, openId, profile, report, say } from "./store";
 
@@ -50,12 +49,27 @@ function NewDraft() {
   );
 }
 
-function Segments({ label, options, value, pick }: {
-  label: string; options: [string, string][]; value: string; pick: (id: string) => void;
+/** One choice among a few short options, or a dropdown when they are many or long. */
+function Segments({ label, all, options, value, pick }: {
+  label: string;
+  /** The dropdown's text for "" (no restriction). */
+  all: string;
+  /** [id, short text, full text for the dropdown] */
+  options: [string, string, string][];
+  value: string;
+  pick: (id: string) => void;
 }) {
+  if (options.length > 4 || options.some(([, text]) => text.length > 12)) {
+    return (
+      <select class="filter-select" aria-label={label} value={value} onChange={e => pick(e.currentTarget.value)}>
+        <option value="">{all}</option>
+        {options.map(([id, , full]) => <option value={id}>{full}</option>)}
+      </select>
+    );
+  }
   return (
     <div class="segments" role="group" aria-label={label}>
-      {options.map(([id, text]) => (
+      {[["", "Alle"], ...options].map(([id, text]) => (
         <button type="button" class="segment" aria-pressed={id === value} onClick={() => pick(id)}>{text}</button>
       ))}
     </div>
@@ -71,26 +85,21 @@ function Drafts() {
   const scope = topic || grade || edition;
   const list = drafts.value;
   const visible = list && (scope ? list.filter(draft => draft.placements.some(id => c.has(id) && c.within(id, scope))) : list);
-  // Name curricula by subject, unless one subject has several.
-  const subjects = mine.map(id => c.editions.get(id)!.subject);
-  const editionName = (id: string) => {
-    const { subject, label } = c.editions.get(id)!;
-    return subjects.filter(s => s === subject).length > 1 ? label : subject;
-  };
   return (
     <>
       <fieldset class="filter">
         <legend>Entwürfe filtern</legend>
         {mine.length > 1 && (
-          <Segments label="Kerncurriculum" value={edition}
-            options={[["", "Alle"], ...mine.map(id => [id, editionName(id)] as [string, string])]}
+          <Segments label="Kerncurriculum" all="Alle Kerncurricula" value={edition}
+            options={mine.map(id => { const { name } = c.editions.get(id)!; return [id, name, name]; })}
             pick={id => { filter.value = { edition: id, grade: "", topic: "" }; }} />
         )}
         {(edition || mine.length === 1) && (() => {
           const current = edition || mine[0];
+          const { levels, roots } = c.editions.get(current)!;
           return (
-            <Segments label="Jahrgang" value={grade}
-              options={[["", "Alle"], ...c.editions.get(current)!.roots.map(id => [id, gradeShort(c.topic(id).label)] as [string, string])]}
+            <Segments label={levels} all="Alle Stufen" value={grade}
+              options={roots.map(id => [id, c.topic(id).short, c.topic(id).label])}
               pick={id => { filter.value = { edition: current, grade: id, topic: "" }; }} />
           );
         })()}
@@ -106,6 +115,7 @@ function Drafts() {
         {visible?.map(draft => {
           const known = c.ordered(draft.placements);
           const subjects = [...new Set(known.map(c.subject))];
+          const names = [...new Set(known.map(c.editionName))];
           const grades = [...new Set(known.map(c.grade))];
           return (
             <button type="button" class="draft" key={draft.id}
@@ -113,7 +123,7 @@ function Drafts() {
               aria-current={draft.id === openId.value ? "true" : undefined}
               onClick={() => open(draft.id)}>
               <span class="draft-title">{draft.title}</span>
-              <span class="draft-meta">{subjects.length ? subjects.join(", ") + " · " + grades.join(", ") : "Ohne Lehrplanthema"}</span>
+              <span class="draft-meta">{names.length ? names.join(", ") + " · " + grades.join(", ") : "Ohne Lehrplanthema"}</span>
             </button>
           );
         })}

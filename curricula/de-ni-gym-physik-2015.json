@@ -4,8 +4,10 @@
   "title": "Kerncurriculum Naturwissenschaften",
   "issuer": "Niedersächsisches Kultusministerium",
   "region": "DE-NI",
+  "state": "Niedersachsen",
   "subject": "Physik",
   "schoolType": "Gymnasium",
+  "levels": "Jahrgang",
   "label": "Niedersachsen · Physik · Gymnasium 5–10 · 2015 · Zusammenführung der Kompetenzbereiche (Kapitel 2.3.3)",
   "source": "https://cuvo.nibis.de/index.php?p=detail_view&docid=1061",
   "entries": [
@@ -13,7 +15,8 @@
       "id": "outline-entry-7d23560a18fbd28f",
       "parent": null,
       "position": 0,
-      "label": "Doppelschuljahrgang 5/6"
+      "label": "Doppelschuljahrgang 5/6",
+      "short": "5/6"
     },
     {
       "id": "outline-entry-84fe2565d6f00265",
@@ -145,7 +148,8 @@
       "id": "outline-entry-5f00623bc59eab5b",
       "parent": null,
       "position": 1,
-      "label": "Doppelschuljahrgang 7/8"
+      "label": "Doppelschuljahrgang 7/8",
+      "short": "7/8"
     },
     {
       "id": "outline-entry-dd234c4bc5215d12",
@@ -331,7 +335,8 @@
       "id": "outline-entry-a0c7dc9b2807bf7c",
       "parent": null,
       "position": 2,
-      "label": "Doppelschuljahrgang 9/10"
+      "label": "Doppelschuljahrgang 9/10",
+      "short": "9/10"
     },
     {
       "id": "outline-entry-472f3b742609405f",

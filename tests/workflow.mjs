@@ -471,8 +471,10 @@ addEventListener("message", async event => {
     let done = saved();
     await workshop.getByRole("button", { name: "Namen speichern" }).click();
     await done;
-    await workshop.getByRole("checkbox", { name: /Mathematik/ }).uncheck();
-    await workshop.getByRole("checkbox", { name: /Physik/ }).check();
+    // Only Physik stays among Meine Kerncurricula.
+    for (const option of await workshop.locator("label.check").all()) {
+      await option.getByRole("checkbox").setChecked(/Physik/.test(await option.textContent()));
+    }
     done = saved();
     await workshop.getByRole("button", { name: "Auswahl speichern" }).click();
     await done;
@@ -488,7 +490,8 @@ addEventListener("message", async event => {
     await workshop.getByText("Lehrplanthemen gespeichert.", { exact: true }).waitFor();
     await workshop.getByRole("tab", { name: "Mathematik" }).waitFor({ state: "detached" });
     await workshop.getByRole("button", { name: "Weitere …" }).click();
-    await workshop.getByRole("button", { name: /Mathematik/ }).waitFor();
+    await workshop.getByRole("button", { name: /Niedersachsen · Mathematik/ }).waitFor();
+    await workshop.getByRole("button", { name: /Berlin-Brandenburg · Mathematik/ }).waitFor();
 
     await workshop.getByLabel("Themen suchen").fill("Dauermagnete");
     await workshop.locator(".picker input[type=checkbox]:visible").first().check();

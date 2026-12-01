@@ -81,7 +81,8 @@ def main(pdf):
             items.append(text)
     entries = []
     for g, (grade, topics) in enumerate(tree.items()):
-        entries.append({"id": ident(grade), "parent": None, "position": g, "label": "Doppelschuljahrgang " + grade})
+        entries.append({"id": ident(grade), "parent": None, "position": g, "label": "Doppelschuljahrgang " + grade,
+                        "short": grade})
         for t, (topic, items) in enumerate(topics.items()):
             entries.append({"id": ident(grade, topic), "parent": ident(grade), "position": t, "label": topic})
             for i, item in enumerate(items):
@@ -92,8 +93,10 @@ def main(pdf):
         "title": "Kerncurriculum Naturwissenschaften",
         "issuer": "Niedersächsisches Kultusministerium",
         "region": "DE-NI",
+        "state": "Niedersachsen",
         "subject": "Physik",
         "schoolType": "Gymnasium",
+        "levels": "Jahrgang",
         "label": "Niedersachsen · Physik · Gymnasium 5–10 · 2015 · Zusammenführung der Kompetenzbereiche (Kapitel 2.3.3)",
         "source": "https://cuvo.nibis.de/index.php?p=detail_view&docid=1061",
         "entries": entries,

@@ -655,7 +655,10 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
     let curricula = tool(&teacher, access, "find_topics", json!({}))
         .await
         .unwrap();
-    assert_eq!(curricula["curricula"].as_array().unwrap().len(), 2);
+    let listed = curricula["curricula"].as_array().unwrap();
+    assert_eq!(listed.len(), curriculum::editions().len());
+    // Fresh teachers have not chosen yet, so every curriculum counts as theirs.
+    assert!(listed.iter().all(|e| e["mine"] == true));
     let browse = tool(&teacher, access, "find_topics", json!({"scope": MAGNETS}))
         .await
         .unwrap();
@@ -1241,8 +1244,12 @@ fn bundled_curricula_index_and_sync() {
         .iter()
         .map(|e| e.subject.as_str())
         .collect();
-    assert_eq!(subjects, ["Mathematik", "Physik"]);
-    let physik = &curriculum::editions()[1];
+    assert_eq!(
+        subjects,
+        ["Französisch", "Mathematik", "Mathematik", "Physik"]
+    );
+    let edition = |id: &str| curriculum::edition(id).unwrap();
+    let physik = edition("de-ni-gym-physik-2015");
     let grades: Vec<_> = curriculum::children(&physik.id)
         .map(|e| e.short())
         .collect();
@@ -1252,12 +1259,36 @@ fn bundled_curricula_index_and_sync() {
     let leaf = curriculum::children(&magnets.id).next().unwrap();
     assert!(curriculum::within(&leaf.id, &physik.id));
     assert!(curriculum::within(&leaf.id, &magnets.id));
-    assert!(!curriculum::within(&leaf.id, &curriculum::editions()[0].id));
+    assert!(!curriculum::within(&leaf.id, "de-ni-gym-mathe-2015"));
     assert_eq!(
         curriculum::breadcrumb(&magnets.id).unwrap(),
         "Physik › 5/6 › Dauermagnete"
     );
     assert_eq!(curriculum::breadcrumb(&physik.id).unwrap(), "Physik");
+
+    // Two curricula of one subject are told apart by their Land.
+    let berlin = edition("de-be-mathe-2023");
+    let levels: Vec<_> = curriculum::children(&berlin.id)
+        .map(|e| e.short())
+        .collect();
+    assert_eq!(levels, ["A", "B", "C", "D", "E", "F", "G", "H"]);
+    let numbers = curriculum::children(&berlin.entries[0].id).next().unwrap();
+    assert_eq!(
+        curriculum::breadcrumb(&numbers.id).unwrap(),
+        "Mathematik · Berlin-Brandenburg › A › Zahlen und Operationen"
+    );
+    let ni_grade = curriculum::children("de-ni-gym-mathe-2015").next().unwrap();
+    assert_eq!(
+        curriculum::breadcrumb(&ni_grade.id).unwrap(),
+        "Mathematik · Niedersachsen › 5/6"
+    );
+    let passe = curriculum::search("passé composé", None);
+    assert!(!passe.is_empty());
+    assert!(
+        passe
+            .iter()
+            .all(|e| e.edition == "de-ni-sek1-franzoesisch-2025")
+    );
     assert!(curriculum::entry("outline-entry-07fab0dd660c0d97").is_some());
 
     // Sync is idempotent and refreshes changed labels without dropping rows.
@@ -1281,7 +1312,10 @@ fn bundled_curricula_index_and_sync() {
         count("SELECT COUNT(*) FROM curriculum_entries WHERE label='alt'"),
         0
     );
-    assert_eq!(count("SELECT COUNT(*) FROM curriculum_editions"), 2);
+    assert_eq!(
+        count("SELECT COUNT(*) FROM curriculum_editions") as usize,
+        curriculum::editions().len()
+    );
 }
 
 #[test]

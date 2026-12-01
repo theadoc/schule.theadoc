@@ -4,8 +4,10 @@
   "title": "Kerncurriculum Mathematik",
   "issuer": "Niedersächsisches Kultusministerium",
   "region": "DE-NI",
+  "state": "Niedersachsen",
   "subject": "Mathematik",
   "schoolType": "Gymnasium",
+  "levels": "Jahrgang",
   "label": "Niedersachsen · Mathematik · Gymnasium 5–10 · 2015 · Lernbereiche (Kapitel 3.3)",
   "source": "https://cuvo.nibis.de/index.php?p=detail_view&docid=1779",
   "entries": [
@@ -13,7 +15,8 @@
       "id": "outline-entry-15183613fb7dbee8",
       "parent": null,
       "position": 0,
-      "label": "Doppelschuljahrgang 5/6"
+      "label": "Doppelschuljahrgang 5/6",
+      "short": "5/6"
     },
     {
       "id": "outline-entry-53e34430738ceba0",
@@ -625,7 +628,8 @@
       "id": "outline-entry-d3b743f47a5acd56",
       "parent": null,
       "position": 1,
-      "label": "Doppelschuljahrgang 7/8"
+      "label": "Doppelschuljahrgang 7/8",
+      "short": "7/8"
     },
     {
       "id": "outline-entry-aa0914746e91f922",
@@ -1369,7 +1373,8 @@
       "id": "outline-entry-c533592d71f7143f",
       "parent": null,
       "position": 2,
-      "label": "Doppelschuljahrgang 9/10"
+      "label": "Doppelschuljahrgang 9/10",
+      "short": "9/10"
     },
     {
       "id": "outline-entry-7054ee19f20f3b90",

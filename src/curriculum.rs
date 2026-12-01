@@ -10,9 +10,11 @@ use std::{collections::HashMap, sync::LazyLock};
 use rusqlite::{Connection, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
 
-const SOURCES: [&str; 2] = [
+const SOURCES: [&str; 4] = [
+    include_str!("../curricula/de-be-mathe-2023.json"),
     include_str!("../curricula/de-ni-gym-mathe-2015.json"),
     include_str!("../curricula/de-ni-gym-physik-2015.json"),
+    include_str!("../curricula/de-ni-sek1-franzoesisch-2025.json"),
 ];
 
 #[derive(Deserialize, Serialize)]
@@ -27,9 +29,15 @@ pub struct Edition {
     pub issuer: String,
     #[serde(skip_serializing)]
     pub region: String,
+    /// The Land as teachers name it: "Niedersachsen", "Berlin-Brandenburg".
+    pub state: String,
     pub subject: String,
-    #[serde(skip_serializing)]
     pub school_type: String,
+    /// What the top-level entries are: "Jahrgang", "Niveaustufe".
+    pub levels: String,
+    /// Subject, plus the Land when another curriculum has the same subject.
+    #[serde(skip_deserializing)]
+    pub name: String,
     pub label: String,
     pub source: String,
     #[serde(skip_serializing)]
@@ -44,14 +52,14 @@ pub struct Entry {
     pub parent: Option<String>,
     pub position: u32,
     pub label: String,
+    /// Short label for breadcrumbs, e.g. "5/6" for "Doppelschuljahrgang 5/6".
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub short: Option<String>,
 }
 
 impl Entry {
-    /// Short label for display in breadcrumbs: "Doppelschuljahrgang 5/6" → "5/6".
     pub fn short(&self) -> &str {
-        self.label
-            .strip_prefix("Doppelschuljahrgang ")
-            .unwrap_or(&self.label)
+        self.short.as_deref().unwrap_or(&self.label)
     }
 }
 
@@ -66,7 +74,16 @@ static INDEX: LazyLock<Index> = LazyLock::new(|| {
         .iter()
         .map(|source| serde_json::from_str(source).expect("bundled curriculum is valid JSON"))
         .collect();
-    editions.sort_by(|a, b| a.subject.cmp(&b.subject));
+    editions.sort_by(|a, b| (&a.subject, &a.state).cmp(&(&b.subject, &b.state)));
+    let subjects: Vec<String> = editions.iter().map(|e| e.subject.clone()).collect();
+    for edition in &mut editions {
+        let shared = subjects.iter().filter(|s| **s == edition.subject).count() > 1;
+        edition.name = if shared {
+            format!("{} · {}", edition.subject, edition.state)
+        } else {
+            edition.subject.clone()
+        };
+    }
     let mut entries = HashMap::new();
     let mut children: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
     for (e, edition) in editions.iter_mut().enumerate() {
@@ -147,11 +164,11 @@ pub fn within(id: &str, scope: &str) -> bool {
     ancestors(id).any(|e| e.id == scope || e.edition == scope)
 }
 
-/// "Physik › 5/6 › Dauermagnete" for an entry, or the subject for an edition.
+/// "Physik › 5/6 › Dauermagnete" for an entry, or the edition's name.
 pub fn breadcrumb(id: &str) -> Option<String> {
     let edition = edition(id)?;
     let mut parts: Vec<&str> = ancestors(id).map(Entry::short).collect();
-    parts.push(&edition.subject);
+    parts.push(&edition.name);
     parts.reverse();
     Some(parts.join(" › "))
 }

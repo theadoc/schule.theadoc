@@ -529,11 +529,12 @@ fn placement_tags(entries: &[String]) -> String {
             .map(|e| e.short())
             .collect::<Vec<_>>()
             .join(" · ");
-        if seen.insert(edition.subject.clone()) {
+        if seen.insert(edition.name.clone()) {
             write!(
                 out,
-                r#"<span class="tag subject" data-subject="{0}">{0}</span>"#,
-                escape(&edition.subject)
+                r#"<span class="tag subject" data-subject="{}">{}</span>"#,
+                escape(&edition.subject),
+                escape(&edition.name)
             )
             .unwrap();
         }
@@ -558,7 +559,7 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         .as_deref()
         .filter(|id| curriculum::edition(id).is_some());
     let mut body = String::from(
-        r#"<div class="page-head"><h1>Übungskatalog</h1><p class="lede">Interaktive Übungen von Lehrkräften, geordnet nach den niedersächsischen Kerncurricula. Probiere sie aus und übernimm sie in deine Werkstatt.</p></div>
+        r#"<div class="page-head"><h1>Übungskatalog</h1><p class="lede">Interaktive Übungen von Lehrkräften, geordnet nach Kerncurricula und Rahmenlehrplänen. Probiere sie aus und übernimm sie in deine Werkstatt.</p></div>
         <div class="catalog"><nav class="catalog-nav topic-tree" aria-label="Lehrplanthemen">"#,
     );
     write!(
@@ -581,8 +582,9 @@ async fn index(State(app): State<App>, Query(filter): Query<Filter>) -> Result<R
         };
         write!(
             body,
-            r#"<details class="subject" data-subject="{subject}"{open}><summary><a href="/catalog?topic={id}"{current}>{subject}{badge}</a></summary>"#,
+            r#"<details class="subject" data-subject="{subject}"{open}><summary><a href="/catalog?topic={id}"{current}>{name}{badge}</a></summary>"#,
             subject = escape(&edition.subject),
+            name = escape(&edition.name),
             current = current(selected, id),
             badge = count_badge(&counts, id),
         )

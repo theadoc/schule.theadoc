@@ -1,0 +1,4385 @@
+{
+  "id": "de-be-mathe-2023",
+  "curriculum": "de-be-mathe",
+  "title": "Rahmenlehrplan Jahrgangsstufen 1–10, Teil C Mathematik",
+  "issuer": "Senatsverwaltung für Bildung, Jugend und Familie Berlin; Ministerium für Bildung, Jugend und Sport des Landes Brandenburg",
+  "region": "DE-BE",
+  "state": "Berlin-Brandenburg",
+  "subject": "Mathematik",
+  "schoolType": "Jahrgangsstufen 1–10",
+  "levels": "Niveaustufe",
+  "label": "Berlin-Brandenburg · Mathematik · Jahrgangsstufen 1–10 · 2023 · Themen und Inhalte (Kapitel 3)",
+  "source": "https://bildungsserver.berlin-brandenburg.de/rlp-online/c-faecher/mathematik/",
+  "entries": [
+    {
+      "id": "outline-entry-0cb180c0e1af9a0d",
+      "parent": null,
+      "position": 0,
+      "label": "Niveaustufe A",
+      "short": "A"
+    },
+    {
+      "id": "outline-entry-8bd51e3ab197777f",
+      "parent": "outline-entry-0cb180c0e1af9a0d",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-1c095d50b9a84aad",
+      "parent": "outline-entry-8bd51e3ab197777f",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-4bc42ff9e088f7de",
+      "parent": "outline-entry-1c095d50b9a84aad",
+      "position": 0,
+      "label": "schnelles Erfassen von Mengen (z. B. strukturierte Mengenbilder)"
+    },
+    {
+      "id": "outline-entry-9884e18aa1c5656d",
+      "parent": "outline-entry-1c095d50b9a84aad",
+      "position": 1,
+      "label": "Übersetzen zwischen kleinen natürlichen Zahlen als Menge und Wort und umgekehrt"
+    },
+    {
+      "id": "outline-entry-36a6ef2efff4b9ed",
+      "parent": "outline-entry-8bd51e3ab197777f",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-466d27d274bfc91b",
+      "parent": "outline-entry-36a6ef2efff4b9ed",
+      "position": 0,
+      "label": "Aufsagen der Zahlreihe bis 10"
+    },
+    {
+      "id": "outline-entry-5944daa8b6ea5aef",
+      "parent": "outline-entry-36a6ef2efff4b9ed",
+      "position": 1,
+      "label": "Vergleichen (mehr als, weniger als, gleich viel) von Mengen bis 10 (z. B. durch 1:1-Zuordnung der Elemente)"
+    },
+    {
+      "id": "outline-entry-bc50e9ac14b83ae5",
+      "parent": "outline-entry-8bd51e3ab197777f",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-e7a979a8e1254d24",
+      "parent": "outline-entry-bc50e9ac14b83ae5",
+      "position": 0,
+      "label": "Zerlegen einer Gesamtmenge in Teilmengen"
+    },
+    {
+      "id": "outline-entry-b98931f9113a26ab",
+      "parent": "outline-entry-8bd51e3ab197777f",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-bda67e6ef1090495",
+      "parent": "outline-entry-b98931f9113a26ab",
+      "position": 0,
+      "label": "Ausführen von Handlungen nach dynamischen Situationsbeschreibungen des Hinzufügens und des Wegnehmens mit Material (z. B. Hinzulegen eines Stifts zu anderen)"
+    },
+    {
+      "id": "outline-entry-b1c6a79dcb7c9646",
+      "parent": "outline-entry-8bd51e3ab197777f",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-ddaf60085c88500e",
+      "parent": "outline-entry-b1c6a79dcb7c9646",
+      "position": 0,
+      "label": "Vertauschen der Reihenfolge beim Hinzufügen und Vergleichen der dabei entstandenen Gesamtmengen"
+    },
+    {
+      "id": "outline-entry-411be7da15b21254",
+      "parent": "outline-entry-0cb180c0e1af9a0d",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-298edfe3fb47d50c",
+      "parent": "outline-entry-411be7da15b21254",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-2e935c9cec9a38dd",
+      "parent": "outline-entry-298edfe3fb47d50c",
+      "position": 0,
+      "label": "einander Zuordnen von Messinstrumenten und Situationen der unmittelbaren Lebenswirklichkeit (z. B. Lineal und Tischlänge)"
+    },
+    {
+      "id": "outline-entry-505ecb5e8fd1f00b",
+      "parent": "outline-entry-411be7da15b21254",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-e381a13e48cb40f5",
+      "parent": "outline-entry-505ecb5e8fd1f00b",
+      "position": 0,
+      "label": "direktes Vergleichen von Längen (länger als, kürzer als, gleich lang)"
+    },
+    {
+      "id": "outline-entry-7669e5944d4ce7d2",
+      "parent": "outline-entry-0cb180c0e1af9a0d",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-b487a3b689d294ea",
+      "parent": "outline-entry-7669e5944d4ce7d2",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-2cc5c11fcfe4ab92",
+      "parent": "outline-entry-b487a3b689d294ea",
+      "position": 0,
+      "label": "Wiedererkennen von realen Objekten in der Umwelt, die wie ein Würfel, ein Quader, eine Kugel aussehen"
+    },
+    {
+      "id": "outline-entry-3c4bf6d9db45b72d",
+      "parent": "outline-entry-b487a3b689d294ea",
+      "position": 1,
+      "label": "Wiedererkennen und Benennen der ebenen geometrischen Grundformen Viereck, Kreis und Dreieck"
+    },
+    {
+      "id": "outline-entry-6d8252601db098b6",
+      "parent": "outline-entry-7669e5944d4ce7d2",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-c18bb81928376490",
+      "parent": "outline-entry-6d8252601db098b6",
+      "position": 0,
+      "label": "Unterscheiden und Benennen der räumlichen Lage von Objekten mit Präpositionen (z. B. auf, in, am, vor, neben)"
+    },
+    {
+      "id": "outline-entry-7d8c9b9e24a6af74",
+      "parent": "outline-entry-7669e5944d4ce7d2",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-0844bef20aedcc7d",
+      "parent": "outline-entry-7d8c9b9e24a6af74",
+      "position": 0,
+      "label": "Kneten von Körperformen"
+    },
+    {
+      "id": "outline-entry-6951c9fbe5e1602a",
+      "parent": "outline-entry-7d8c9b9e24a6af74",
+      "position": 1,
+      "label": "Nachfahren von Linien in geometrischen Grundformen"
+    },
+    {
+      "id": "outline-entry-293c0a73718ec438",
+      "parent": "outline-entry-7d8c9b9e24a6af74",
+      "position": 2,
+      "label": "Falten und Schneiden von Dreiecken und Vierecken"
+    },
+    {
+      "id": "outline-entry-b6f5d43a7899c176",
+      "parent": "outline-entry-7d8c9b9e24a6af74",
+      "position": 3,
+      "label": "Auslegen von strukturierten Figuren"
+    },
+    {
+      "id": "outline-entry-6e7ffbc021b82537",
+      "parent": "outline-entry-7669e5944d4ce7d2",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-56076248dd12046f",
+      "parent": "outline-entry-6e7ffbc021b82537",
+      "position": 0,
+      "label": "Finden von deckungsgleichen ebenen Figuren durch Aufeinanderlegen und Begründen mit Formulierungen wie „passt genau aufeinander“ und „passt nicht genau aufeinander“"
+    },
+    {
+      "id": "outline-entry-739b7e3b992ca976",
+      "parent": "outline-entry-6e7ffbc021b82537",
+      "position": 1,
+      "label": "Finden von geringfügigen Abweichungen (z. B. auf zwei Bildern oder Bauten)"
+    },
+    {
+      "id": "outline-entry-c7d6a2e27baa8b8d",
+      "parent": "outline-entry-7669e5944d4ce7d2",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-9c5b534d3d922ec9",
+      "parent": "outline-entry-c7d6a2e27baa8b8d",
+      "position": 0,
+      "label": "Nachahmen von Bewegungen mit dem eigenen Körper bzw. mit Objekten"
+    },
+    {
+      "id": "outline-entry-e243b8717e51e011",
+      "parent": "outline-entry-c7d6a2e27baa8b8d",
+      "position": 1,
+      "label": "Anordnen von Objekten nach realen oder bildlichen Vorgaben"
+    },
+    {
+      "id": "outline-entry-c22bda84b074d806",
+      "parent": "outline-entry-0cb180c0e1af9a0d",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-c38c31823f60654c",
+      "parent": "outline-entry-c22bda84b074d806",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-2772f171957126cc",
+      "parent": "outline-entry-c38c31823f60654c",
+      "position": 0,
+      "label": "Legen von Mengen mit kleinen Anzahlen an Objekten in Verbindung mit Sachsituationen"
+    },
+    {
+      "id": "outline-entry-f2bfc465fa01ba87",
+      "parent": "outline-entry-c22bda84b074d806",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-768a52b3ebf38bf4",
+      "parent": "outline-entry-f2bfc465fa01ba87",
+      "position": 0,
+      "label": "Erfassen und Beschreiben des Unterschieds zwischen kleinen Mengen"
+    },
+    {
+      "id": "outline-entry-d0d9e9f5f4164671",
+      "parent": "outline-entry-f2bfc465fa01ba87",
+      "position": 1,
+      "label": "Ergänzen oder Reduzieren von Mengen bis 10, um Mengen mit gleicher Anzahl von Objekten herzustellen"
+    },
+    {
+      "id": "outline-entry-b92c7d0cc52484b7",
+      "parent": "outline-entry-c22bda84b074d806",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-bb4414d439b03545",
+      "parent": "outline-entry-b92c7d0cc52484b7",
+      "position": 0,
+      "label": "Ordnen von Objekten, die vorgegeben oder selbst gefunden sind, nach ihren Eigenschaften (z. B. Farbe)"
+    },
+    {
+      "id": "outline-entry-4acb953bf981a5b3",
+      "parent": "outline-entry-c22bda84b074d806",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-81cd859249023fb7",
+      "parent": "outline-entry-4acb953bf981a5b3",
+      "position": 0,
+      "label": "Nachlegen, Nachbauen und Ausmalen einer Folge geometrischer Muster nach Vorlage"
+    },
+    {
+      "id": "outline-entry-8f25e1b2211eceab",
+      "parent": "outline-entry-c22bda84b074d806",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften funktionaler Zusammenhänge nutzen"
+    },
+    {
+      "id": "outline-entry-9e8be0c9e1eadafa",
+      "parent": "outline-entry-8f25e1b2211eceab",
+      "position": 0,
+      "label": "Ausfüllen von Lücken bei einfachen Folgen gegebener geometrischer Muster durch Legen, Bauen und Ausmalen"
+    },
+    {
+      "id": "outline-entry-5c74aa94e6275e94",
+      "parent": "outline-entry-0cb180c0e1af9a0d",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-dd86d328a6b41c2b",
+      "parent": "outline-entry-5c74aa94e6275e94",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-7f5b81046e6ece11",
+      "parent": "outline-entry-dd86d328a6b41c2b",
+      "position": 0,
+      "label": "Erkennen von Objekten mit bestimmten Eigenschaften wie Farbe und Form"
+    },
+    {
+      "id": "outline-entry-ccef3eb6914ad710",
+      "parent": "outline-entry-5c74aa94e6275e94",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-3898ce4c08724a67",
+      "parent": "outline-entry-ccef3eb6914ad710",
+      "position": 0,
+      "label": "Sortieren von Objekten mit gleichen Eigenschaften wie Farbe, Form, Größe"
+    },
+    {
+      "id": "outline-entry-d0de1f874d5a12f5",
+      "parent": "outline-entry-5c74aa94e6275e94",
+      "position": 2,
+      "label": "Daten: Statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-a14610ec8167c6de",
+      "parent": "outline-entry-d0de1f874d5a12f5",
+      "position": 0,
+      "label": "Vergleichen von sortierten Objektmengen bezüglich ihrer Anzahl (z. B. weniger rote Kreise als blaue Kreise)"
+    },
+    {
+      "id": "outline-entry-9173aabdab01b57c",
+      "parent": "outline-entry-5c74aa94e6275e94",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-c0f1824efb821cf3",
+      "parent": "outline-entry-9173aabdab01b57c",
+      "position": 0,
+      "label": "Herstellen unterschiedlicher Anordnungen mit Material (z. B. Bausteintürme, Anziehpuppen)"
+    },
+    {
+      "id": "outline-entry-906f5e3f70221fbc",
+      "parent": "outline-entry-5c74aa94e6275e94",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-350bfa144d3f61ed",
+      "parent": "outline-entry-906f5e3f70221fbc",
+      "position": 0,
+      "label": "Nutzen des Spielgeräts Würfel mit seinen verschiedenen möglichen Ergebnissen"
+    },
+    {
+      "id": "outline-entry-65336dea85811226",
+      "parent": null,
+      "position": 1,
+      "label": "Niveaustufe B",
+      "short": "B"
+    },
+    {
+      "id": "outline-entry-cebb79a0ea83d193",
+      "parent": "outline-entry-65336dea85811226",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-1576348466281586",
+      "parent": "outline-entry-cebb79a0ea83d193",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-85e853df2913d9eb",
+      "parent": "outline-entry-1576348466281586",
+      "position": 0,
+      "label": "Schreiben von Ziffern"
+    },
+    {
+      "id": "outline-entry-24a88efccc41ed10",
+      "parent": "outline-entry-1576348466281586",
+      "position": 1,
+      "label": "Auffassen und Darstellen von natürlichen Zahlen bis 100 [ggf. bis 20] als strukturierte Menge, als Bild, als Wort und mit Ziffern"
+    },
+    {
+      "id": "outline-entry-d89a441d646bb16d",
+      "parent": "outline-entry-1576348466281586",
+      "position": 2,
+      "label": "Wechsel zwischen den Zahldarstellungen natürlicher Zahlen bis 100 [ggf. bis 20]"
+    },
+    {
+      "id": "outline-entry-22711e99ae4d8a99",
+      "parent": "outline-entry-1576348466281586",
+      "position": 3,
+      "label": "Bündeln und Entbündeln von Mengen bis 100 [ggf. bis 20]"
+    },
+    {
+      "id": "outline-entry-5f8bab5afc59363e",
+      "parent": "outline-entry-1576348466281586",
+      "position": 4,
+      "label": "Erkennen von Stellenwerten und Verwenden des Zehnersystems"
+    },
+    {
+      "id": "outline-entry-23f242acc951845b",
+      "parent": "outline-entry-1576348466281586",
+      "position": 5,
+      "label": "Schätzen von Anzahlen bis 100 [ggf. bis 20]"
+    },
+    {
+      "id": "outline-entry-8c288e291a611da7",
+      "parent": "outline-entry-cebb79a0ea83d193",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-588aac5e056a06f5",
+      "parent": "outline-entry-8c288e291a611da7",
+      "position": 0,
+      "label": "Zählen bis 100 [ggf. bis 20] in verschiedenen Schritten vorwärts und rückwärts"
+    },
+    {
+      "id": "outline-entry-d5f1c14dd1c360e5",
+      "parent": "outline-entry-8c288e291a611da7",
+      "position": 1,
+      "label": "Vergleichen und Ordnen von natürlichen Zahlen bis 100 [ggf. bis 20] stellenweise sowie am Zahlenstrahl und Zahlenstrich (auch mit Relationszeichen)"
+    },
+    {
+      "id": "outline-entry-48325c8e8ea57daa",
+      "parent": "outline-entry-8c288e291a611da7",
+      "position": 2,
+      "label": "Angeben von Vorgänger, Nachfolger und Nachbarzehnern"
+    },
+    {
+      "id": "outline-entry-8197c8de9e5097cc",
+      "parent": "outline-entry-cebb79a0ea83d193",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-87d4630c8b278808",
+      "parent": "outline-entry-8197c8de9e5097cc",
+      "position": 0,
+      "label": "Automatisieren der additiven Zahlzerlegungen bis 10 sowie der Ergänzung bis 10"
+    },
+    {
+      "id": "outline-entry-4dfaab13c82b52b4",
+      "parent": "outline-entry-8197c8de9e5097cc",
+      "position": 1,
+      "label": "additives Zerlegen von natürlichen Zahlen bis 100 [ggf. bis 20]"
+    },
+    {
+      "id": "outline-entry-323e2847deefc9aa",
+      "parent": "outline-entry-8197c8de9e5097cc",
+      "position": 2,
+      "label": "Finden und Beschreiben von Gemeinsamkeiten und Unterschieden zwischen gegebenen Zahlen"
+    },
+    {
+      "id": "outline-entry-bac7527194af953f",
+      "parent": "outline-entry-8197c8de9e5097cc",
+      "position": 3,
+      "label": "Unterscheiden von geraden und ungeraden Zahlen"
+    },
+    {
+      "id": "outline-entry-59c1b841bd1ab5b0",
+      "parent": "outline-entry-cebb79a0ea83d193",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-22fd32b285d06f99",
+      "parent": "outline-entry-59c1b841bd1ab5b0",
+      "position": 0,
+      "label": "Entwickeln von Vorstellungen zu den Grundrechenoperationen in dynamischen und statischen Situationen: zur Addition (Hinzufügen, Vereinigen); zur Subtraktion (Wegnehmen, Unterschied); zur Multiplikation (wiederholtes Hinzufügen gleicher Anzahlen, Erfassen multiplikativer Strukturen); zur Division (Aufteilen, Verteilen)"
+    },
+    {
+      "id": "outline-entry-5fbb2acde5a6030d",
+      "parent": "outline-entry-59c1b841bd1ab5b0",
+      "position": 1,
+      "label": "Wechseln zwischen Rechengeschichte, Notation, Handlung und Bild zu den Grundrechenoperationen im Zahlenraum der natürlichen Zahlen bis 100 [ggf. bis 20]"
+    },
+    {
+      "id": "outline-entry-e0699e6dfaf3a75b",
+      "parent": "outline-entry-59c1b841bd1ab5b0",
+      "position": 2,
+      "label": "Beschreiben von Zusammenhängen zwischen den vier Grundrechenoperationen im Zahlenraum der natürlichen Zahlen bis 100 [ggf. bis 20] (z. B. Umkehroperationen)"
+    },
+    {
+      "id": "outline-entry-c1fb8d3cd53a97b4",
+      "parent": "outline-entry-cebb79a0ea83d193",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-f551e16e3657cf1e",
+      "parent": "outline-entry-c1fb8d3cd53a97b4",
+      "position": 0,
+      "label": "Beschreiben von Aufgabenfamilien (z. B. 5 + 3 = 8 | 3 + 5 = 8 | 8 – 5 = 3 | 8 – 3 = 5) unter Nutzung der Umkehroperationen und des Vertauschungsgesetzes (Kommutativgesetz) bei der Addition und Multiplikation"
+    },
+    {
+      "id": "outline-entry-f034abe0aa6ee469",
+      "parent": "outline-entry-c1fb8d3cd53a97b4",
+      "position": 1,
+      "label": "Nutzen, Darstellen und Beschreiben operativer Strategien für das (gestützte) Kopfrechnen: Verdoppeln und Halbieren; Nachbaraufgaben (z. B. Verdoppeln plus eins); schrittweises Rechnen bei der Addition und Subtraktion über 10 hinaus; Analogien bei gleichartigen Additionen und Subtraktionen (z. B. 12 + 3 mithilfe von 2 + 3); Zerlegungsstrategien"
+    },
+    {
+      "id": "outline-entry-945b5faecf8ee222",
+      "parent": "outline-entry-c1fb8d3cd53a97b4",
+      "position": 2,
+      "label": "flexibles und automatisiertes Lösen der Aufgaben des „kleinen 1+1“ (bis Summe 20)"
+    },
+    {
+      "id": "outline-entry-b9a45eb8ee638dfa",
+      "parent": "outline-entry-c1fb8d3cd53a97b4",
+      "position": 3,
+      "label": "Berechnen von Produkten über auswendig gelernte Kernaufgaben (z. B. 6∙7 = 6∙5 + 6∙2)"
+    },
+    {
+      "id": "outline-entry-5d83368c5ca6ad75",
+      "parent": "outline-entry-c1fb8d3cd53a97b4",
+      "position": 4,
+      "label": "Durchführen von Kontrollrechnungen unter Nutzung der Umkehroperationen"
+    },
+    {
+      "id": "outline-entry-d445df6dff7e5cac",
+      "parent": "outline-entry-65336dea85811226",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-643e42b93c0f2e2e",
+      "parent": "outline-entry-d445df6dff7e5cac",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-4dcf6711ce1ffd99",
+      "parent": "outline-entry-643e42b93c0f2e2e",
+      "position": 0,
+      "label": "Unterscheiden zwischen Angaben der Länge, der Zeit und des Geldes"
+    },
+    {
+      "id": "outline-entry-7dfb759b97fa5274",
+      "parent": "outline-entry-643e42b93c0f2e2e",
+      "position": 1,
+      "label": "situationsangemessenes Verwenden der Einheiten; Meter (m) und Zentimeter (cm); Jahr, Monat, Woche, Tag, Stunde (h) und Minute (min); Euro (€) und Cent (ct)"
+    },
+    {
+      "id": "outline-entry-223e0362ed57f95a",
+      "parent": "outline-entry-643e42b93c0f2e2e",
+      "position": 2,
+      "label": "Zuordnen von Größenangaben zu vertrauten Objekten (Repräsentanten) in den oben genannten Einheiten (Stützpunktvorstellungen)"
+    },
+    {
+      "id": "outline-entry-f9fe25ab80050151",
+      "parent": "outline-entry-643e42b93c0f2e2e",
+      "position": 3,
+      "label": "Umwandeln und Ordnen von Größenangaben mit den oben genannten Einheiten und Darstellen in unterschiedlichen Schreibweisen (ohne Dezimalschreibweise)"
+    },
+    {
+      "id": "outline-entry-8a2db9578bf7ed59",
+      "parent": "outline-entry-643e42b93c0f2e2e",
+      "position": 4,
+      "label": "Unterscheiden zwischen Zeitpunkt und Zeitspanne"
+    },
+    {
+      "id": "outline-entry-5a180d52fd5a0f50",
+      "parent": "outline-entry-643e42b93c0f2e2e",
+      "position": 5,
+      "label": "Darstellen von Geldbeträgen in unterschiedlicher Stückelung (auch unter Verwendung verschiedener Münzen und Scheine)"
+    },
+    {
+      "id": "outline-entry-2266c7f2175d882b",
+      "parent": "outline-entry-d445df6dff7e5cac",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-8a579e913486a927",
+      "parent": "outline-entry-2266c7f2175d882b",
+      "position": 0,
+      "label": "indirektes Vergleichen mithilfe von selbst gefertigten Messinstrumenten; von Längen (z. B. durch Messen) mit Stiften, Fäden o. Ä. und selbst gefertigten Linealen; von Zeitspannen (z. B. mithilfe eines Pendels)"
+    },
+    {
+      "id": "outline-entry-a759a4644b8a399e",
+      "parent": "outline-entry-2266c7f2175d882b",
+      "position": 1,
+      "label": "Beschreiben des Messens als multiplikativen Vergleich (z. B. 5 cm = 5 ∙ 1 cm)"
+    },
+    {
+      "id": "outline-entry-30e861dab5bab8a4",
+      "parent": "outline-entry-2266c7f2175d882b",
+      "position": 2,
+      "label": "Messen von Längen und Ablesen von Zeitpunkten (Minute, volle Stunde, halbe Stunde, viertel Stunde) mithilfe von genormten Messinstrumenten (z. B. Lineal bzw. Uhr)"
+    },
+    {
+      "id": "outline-entry-d89946d9a7e18625",
+      "parent": "outline-entry-2266c7f2175d882b",
+      "position": 3,
+      "label": "Nutzen von Repräsentanten (Stützpunktvorstellungen) und Rechenoperationen beim Schätzen von Längen"
+    },
+    {
+      "id": "outline-entry-b5430c68881c5263",
+      "parent": "outline-entry-d445df6dff7e5cac",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-82162aa357444159",
+      "parent": "outline-entry-b5430c68881c5263",
+      "position": 0,
+      "label": "Berechnen von Summen und Differenzen ganzzahliger Größenangaben zu Längen und Geldbeträgen innerhalb einer Einheit, insbesondere in Sachkontexten"
+    },
+    {
+      "id": "outline-entry-936d5b1026b20ca4",
+      "parent": "outline-entry-b5430c68881c5263",
+      "position": 1,
+      "label": "Berechnen von Zeitspannen als Differenz von zwei Zeitpunkten innerhalb einer Einheit (auch an der Zeitleiste und am Kalender)"
+    },
+    {
+      "id": "outline-entry-ff6e41b44323b62c",
+      "parent": "outline-entry-b5430c68881c5263",
+      "position": 2,
+      "label": "Prüfen von Ergebnissen auf Plausibilität über Stützpunktvorstellungen"
+    },
+    {
+      "id": "outline-entry-b7c5e4a3d952efda",
+      "parent": "outline-entry-65336dea85811226",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-98ec4b732d66b7fb",
+      "parent": "outline-entry-b7c5e4a3d952efda",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-0e9ca896842f168e",
+      "parent": "outline-entry-98ec4b732d66b7fb",
+      "position": 0,
+      "label": "Erkennen, Benennen und Beschreiben geometrischer Objekte (Kugel, Würfel, Quader sowie Dreieck, Viereck, Quadrat, Rechteck, Kreis) in der Umwelt und am Modell unter Nennung einzelner Merkmale"
+    },
+    {
+      "id": "outline-entry-771ff11fc818001a",
+      "parent": "outline-entry-98ec4b732d66b7fb",
+      "position": 1,
+      "label": "Erkennen und Benennen von Ecken, Kanten, Seiten, Strecken und Punkten und deren Nutzung zur Beschreibung von geometrischen Objekten"
+    },
+    {
+      "id": "outline-entry-7724e0502e27397b",
+      "parent": "outline-entry-98ec4b732d66b7fb",
+      "position": 2,
+      "label": "Erkennen von rechten Winkeln (z. B. mithilfe von Faltwinkeln)"
+    },
+    {
+      "id": "outline-entry-341a2ea97611b7cc",
+      "parent": "outline-entry-98ec4b732d66b7fb",
+      "position": 3,
+      "label": "Erkennen von spiegelsymmetrischen Figuren durch Falten und Spiegeln"
+    },
+    {
+      "id": "outline-entry-03c9c22da14b201d",
+      "parent": "outline-entry-b7c5e4a3d952efda",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-c9654f3cd0b348f8",
+      "parent": "outline-entry-03c9c22da14b201d",
+      "position": 0,
+      "label": "Beschreiben von Lagebeziehungen von Objekten (auch unter Verwendung von „links von“, „rechts von“, „innen“, „außen“, „zwischen“)"
+    },
+    {
+      "id": "outline-entry-b5158c41cffc610d",
+      "parent": "outline-entry-03c9c22da14b201d",
+      "position": 1,
+      "label": "Beschreiben von Körpern mithilfe ihrer Begrenzungsflächen"
+    },
+    {
+      "id": "outline-entry-21b4c28e7b53edc6",
+      "parent": "outline-entry-b7c5e4a3d952efda",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-dfc10f2ae92164e5",
+      "parent": "outline-entry-21b4c28e7b53edc6",
+      "position": 0,
+      "label": "Herstellen und Ergänzen von Würfelbauten"
+    },
+    {
+      "id": "outline-entry-64b4b3ec2582e9e9",
+      "parent": "outline-entry-21b4c28e7b53edc6",
+      "position": 1,
+      "label": "Formen, Bauen, Falten von Körpern aus verschiedenen Materialien"
+    },
+    {
+      "id": "outline-entry-e0788af74cea115f",
+      "parent": "outline-entry-21b4c28e7b53edc6",
+      "position": 2,
+      "label": "Legen, Zerlegen, Auslegen, Zusammensetzen, Falten, Schneiden, Spannen, Drucken ebener Figuren"
+    },
+    {
+      "id": "outline-entry-4f7e2e88f421a51b",
+      "parent": "outline-entry-21b4c28e7b53edc6",
+      "position": 3,
+      "label": "Zeichnen ebener Figuren frei Hand und mithilfe von Zeichengeräten (Lineal, Geodreieck, Schablone) überwiegend auf Rasterpapier"
+    },
+    {
+      "id": "outline-entry-835928d5749e5688",
+      "parent": "outline-entry-21b4c28e7b53edc6",
+      "position": 4,
+      "label": "Ergänzen von ebenen Figuren zu achsensymmetrischen Figuren durch Zeichnen (auf Rasterpapier), Legen und Drucken"
+    },
+    {
+      "id": "outline-entry-0f9a007671ba1ba4",
+      "parent": "outline-entry-b7c5e4a3d952efda",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-b45a70f4adb2c0d6",
+      "parent": "outline-entry-0f9a007671ba1ba4",
+      "position": 0,
+      "label": "umgangssprachliches Beschreiben von räumlichen und ebenen Bewegungen (Verschieben, Drehen, Spiegeln), die selbst, mit anderen oder mit Objekten ausgeführt werden"
+    },
+    {
+      "id": "outline-entry-6da7c53fb0c6edae",
+      "parent": "outline-entry-0f9a007671ba1ba4",
+      "position": 1,
+      "label": "Vergleichen von Original und Bild"
+    },
+    {
+      "id": "outline-entry-0c790098b576ea60",
+      "parent": "outline-entry-b7c5e4a3d952efda",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-a697109992c06321",
+      "parent": "outline-entry-0c790098b576ea60",
+      "position": 0,
+      "label": "Ausführen von Bewegungen (selbst, mit anderen oder mit Objekten) nach mündlichen, bildlichen und schriftlichen Anweisungen"
+    },
+    {
+      "id": "outline-entry-96e9e6b4d4ce4bc6",
+      "parent": "outline-entry-0c790098b576ea60",
+      "position": 1,
+      "label": "Erzeugen von Spiegelbildern (z. B. mit dem Spiegel, durch Klecksen)"
+    },
+    {
+      "id": "outline-entry-1bbf0c0185553496",
+      "parent": "outline-entry-65336dea85811226",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-af6d8da7b0ee87d3",
+      "parent": "outline-entry-1bbf0c0185553496",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-7564dfdd67ea17b2",
+      "parent": "outline-entry-af6d8da7b0ee87d3",
+      "position": 0,
+      "label": "Darstellen von Sachsituationen durch Mengenbilder, Worte, Zahlenterme und Gleichungen (mit einer Rechenoperation)"
+    },
+    {
+      "id": "outline-entry-a484833663f6b790",
+      "parent": "outline-entry-af6d8da7b0ee87d3",
+      "position": 1,
+      "label": "Erfinden von Rechengeschichten und Zeichnen von Bildern zu vorgegeben Termen und Gleichungen (mit einer Rechenoperation)"
+    },
+    {
+      "id": "outline-entry-07d071fce87bdf08",
+      "parent": "outline-entry-1bbf0c0185553496",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-ba52e41090e139f8",
+      "parent": "outline-entry-07d071fce87bdf08",
+      "position": 0,
+      "label": "Vergleichen des Wertes von einfachen Zahlentermen (mit einer Rechenoperation) mit Zahlen und Darstellen der Beziehung mithilfe der Relationszeichen =, >, < (z. B. 3 + 4 > 5)"
+    },
+    {
+      "id": "outline-entry-90a2aacf579bad01",
+      "parent": "outline-entry-07d071fce87bdf08",
+      "position": 1,
+      "label": "Finden von Zahlentermen mit gleichem Wert (z. B. durch Zahlzerlegungen)"
+    },
+    {
+      "id": "outline-entry-a967d9fd1ddfd2ba",
+      "parent": "outline-entry-07d071fce87bdf08",
+      "position": 2,
+      "label": "Lösen einfacher Gleichungen mit Platzhaltern (inhaltlich und unter Nutzung der Umkehroperationen) (z. B. □ + 5 = 8)"
+    },
+    {
+      "id": "outline-entry-3a9019c02a0e180c",
+      "parent": "outline-entry-07d071fce87bdf08",
+      "position": 3,
+      "label": "Beschreiben des Lösungsweges mit Worten"
+    },
+    {
+      "id": "outline-entry-b5a3864bf281951b",
+      "parent": "outline-entry-1bbf0c0185553496",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-e9a8784b1c2057cb",
+      "parent": "outline-entry-b5a3864bf281951b",
+      "position": 0,
+      "label": "Erkennen und Beschreiben von geometrischen und arithmetischen Mustern (z. B. strukturierte Rechenpäckchen)"
+    },
+    {
+      "id": "outline-entry-1cfa90485fedd968",
+      "parent": "outline-entry-b5a3864bf281951b",
+      "position": 1,
+      "label": "Erkennen und Beschreiben von Zuordnungen in Alltagszusammenhängen mit Worten (z. B. Je mehr …, desto mehr…)"
+    },
+    {
+      "id": "outline-entry-f094cf6763926a99",
+      "parent": "outline-entry-1bbf0c0185553496",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-1096747ab829dc82",
+      "parent": "outline-entry-f094cf6763926a99",
+      "position": 0,
+      "label": "Herstellen geometrischer und arithmetischer Muster nach vorgegebenen Bildungsregeln"
+    },
+    {
+      "id": "outline-entry-3aff206dce20ab29",
+      "parent": "outline-entry-f094cf6763926a99",
+      "position": 1,
+      "label": "Darstellung von Zuordnungen unter Verwendung von Pfeilen"
+    },
+    {
+      "id": "outline-entry-eee75e8e1657a83e",
+      "parent": "outline-entry-1bbf0c0185553496",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften funktionaler Zusammenhänge nutzen"
+    },
+    {
+      "id": "outline-entry-a07617e22784b4a3",
+      "parent": "outline-entry-eee75e8e1657a83e",
+      "position": 0,
+      "label": "Fortsetzen von einfachen Zahlenfolgen (z. B. Malfolgen) und strukturierten Rechenpäckchen sowie geometrischen Mustern"
+    },
+    {
+      "id": "outline-entry-391ceadfd453f8b2",
+      "parent": "outline-entry-65336dea85811226",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-23d59db42a497377",
+      "parent": "outline-entry-391ceadfd453f8b2",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-12d5e59278b4f2ea",
+      "parent": "outline-entry-23d59db42a497377",
+      "position": 0,
+      "label": "Sammeln von Daten anhand von vorgegebenen alltagsnahen Fragestellungen (z. B. Anzahl der Geschwister)"
+    },
+    {
+      "id": "outline-entry-d50516c6925f925d",
+      "parent": "outline-entry-391ceadfd453f8b2",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-e1e915829ab1bbcc",
+      "parent": "outline-entry-d50516c6925f925d",
+      "position": 0,
+      "label": "Darstellen von Daten aus Bildern oder der unmittelbaren Lebenswirklichkeit in vorgegebenen Tabellen"
+    },
+    {
+      "id": "outline-entry-64d6df96b8d5afed",
+      "parent": "outline-entry-d50516c6925f925d",
+      "position": 1,
+      "label": "Darstellen von Einzeldaten mit Würfeltürmen und in vorgegebenen Säulendiagrammen (z. B. durch Ausmalen von Kästchen)"
+    },
+    {
+      "id": "outline-entry-743585e5204e9c68",
+      "parent": "outline-entry-391ceadfd453f8b2",
+      "position": 2,
+      "label": "Daten: Statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-46daa5ccc615c4a9",
+      "parent": "outline-entry-743585e5204e9c68",
+      "position": 0,
+      "label": "Lesen von Strichlisten und Tabellen (mit einer Eigenschaft)"
+    },
+    {
+      "id": "outline-entry-597ca0ea2ee459ca",
+      "parent": "outline-entry-743585e5204e9c68",
+      "position": 1,
+      "label": "Ablesen und Nennen von Informationen aus Listen, Diagrammen und Kalendern"
+    },
+    {
+      "id": "outline-entry-b726aa82fc5c22a9",
+      "parent": "outline-entry-391ceadfd453f8b2",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-3a3e36a2418e7ab2",
+      "parent": "outline-entry-b726aa82fc5c22a9",
+      "position": 0,
+      "label": "handelndes oder bildliches Ermitteln von Lösungen zu kombinatorischen Fragestellungen und Darstellen als Aufzählung"
+    },
+    {
+      "id": "outline-entry-dfc84c67d304ca19",
+      "parent": "outline-entry-b726aa82fc5c22a9",
+      "position": 1,
+      "label": "Nutzen der Strategie „Probieren und Sortieren“, um kombinatorische Fragestellungen zu lösen"
+    },
+    {
+      "id": "outline-entry-32281c87516b60d3",
+      "parent": "outline-entry-391ceadfd453f8b2",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-c6430436b4072b9b",
+      "parent": "outline-entry-32281c87516b60d3",
+      "position": 0,
+      "label": "Durchführen von Experimenten mithilfe symmetrischer Zufallsgeräte (z. B. Würfel, Münzen, Wendeplättchen) und Dokumentieren der Ergebnisse"
+    },
+    {
+      "id": "outline-entry-9ec1d6162051928f",
+      "parent": "outline-entry-32281c87516b60d3",
+      "position": 1,
+      "label": "Nutzen der Wörter „sicher“, „möglich“ und „unmöglich“ für die Beschreibung von Ergebnissen"
+    },
+    {
+      "id": "outline-entry-7a45a263c3a16fcf",
+      "parent": null,
+      "position": 2,
+      "label": "Niveaustufe C",
+      "short": "C"
+    },
+    {
+      "id": "outline-entry-c01e4ec38c8f143a",
+      "parent": "outline-entry-7a45a263c3a16fcf",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-6bb0e7ab8cf531c7",
+      "parent": "outline-entry-c01e4ec38c8f143a",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-eea3a510c7c1b3a2",
+      "parent": "outline-entry-6bb0e7ab8cf531c7",
+      "position": 0,
+      "label": "Darstellen von natürlichen Zahlen bis 1 Mio. [ggf. bis 10 000] als Bild, als Wort, mit Ziffern (auch in der Stellenwerttafel)"
+    },
+    {
+      "id": "outline-entry-9133a92e31eb2734",
+      "parent": "outline-entry-6bb0e7ab8cf531c7",
+      "position": 1,
+      "label": "Wechsel zwischen den Zahldarstellungen natürlicher Zahlen bis 1 Mio. [ggf. bis 10 000]"
+    },
+    {
+      "id": "outline-entry-b688906ebccb99a5",
+      "parent": "outline-entry-6bb0e7ab8cf531c7",
+      "position": 2,
+      "label": "Erklären der Stellenwerte und deren Zusammenhänge mithilfe des Prinzips der wiederholten Bündelung"
+    },
+    {
+      "id": "outline-entry-865633cb40732605",
+      "parent": "outline-entry-6bb0e7ab8cf531c7",
+      "position": 3,
+      "label": "Schätzen von Anzahlen größer als 100 mithilfe von Rastern und Vergleichsmengen"
+    },
+    {
+      "id": "outline-entry-297c2a2b2cd87092",
+      "parent": "outline-entry-c01e4ec38c8f143a",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-cc9fc60bf4fedb99",
+      "parent": "outline-entry-297c2a2b2cd87092",
+      "position": 0,
+      "label": "Zählen bis 1 Mio. [ggf. bis 10 000] in verschiedenen Schritten vor- und rückwärts"
+    },
+    {
+      "id": "outline-entry-c2ffc6d20b0b6e4a",
+      "parent": "outline-entry-297c2a2b2cd87092",
+      "position": 1,
+      "label": "Vergleichen und Ordnen von natürlichen Zahlen bis 1 Mio. [ggf. bis 10 000]"
+    },
+    {
+      "id": "outline-entry-44d0538db1654796",
+      "parent": "outline-entry-297c2a2b2cd87092",
+      "position": 2,
+      "label": "Angeben der Nachbarzahlen (Nachbarhunderter, Nachbartausender etc.)"
+    },
+    {
+      "id": "outline-entry-7401a1edea12d4ed",
+      "parent": "outline-entry-297c2a2b2cd87092",
+      "position": 3,
+      "label": "Anwenden von Rundungsregeln"
+    },
+    {
+      "id": "outline-entry-23df7facd8b5e09e",
+      "parent": "outline-entry-c01e4ec38c8f143a",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-b67f58d6ae21b590",
+      "parent": "outline-entry-23df7facd8b5e09e",
+      "position": 0,
+      "label": "Prüfen und Begründen der Teilbarkeit natürlicher Zahlen (z. B. 27 ist nicht durch 5 teilbar, weil beim Teilen ein Rest bleibt)"
+    },
+    {
+      "id": "outline-entry-e4cba883ea7f0c2b",
+      "parent": "outline-entry-23df7facd8b5e09e",
+      "position": 1,
+      "label": "Nutzen der Regeln für die Teilbarkeit durch 2, 5, 10 und 100"
+    },
+    {
+      "id": "outline-entry-0ef50de8e2bb15a1",
+      "parent": "outline-entry-23df7facd8b5e09e",
+      "position": 2,
+      "label": "Angeben von Vielfachen und Teilern einer Zahl"
+    },
+    {
+      "id": "outline-entry-7338126de75880c7",
+      "parent": "outline-entry-23df7facd8b5e09e",
+      "position": 3,
+      "label": "Nennen und Erkennen von Quadratzahlen (bis 100)"
+    },
+    {
+      "id": "outline-entry-3c08f4b436a47673",
+      "parent": "outline-entry-c01e4ec38c8f143a",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-5f0238660777a037",
+      "parent": "outline-entry-3c08f4b436a47673",
+      "position": 0,
+      "label": "Sichern von Vorstellungen zu den Grundrechenoperationen in statischen und dynamischen Situationen im Zahlenraum der natürlichen Zahlen bis 1 Mio. [ggf. bis 10 000]"
+    },
+    {
+      "id": "outline-entry-e625acfed39e2b53",
+      "parent": "outline-entry-3c08f4b436a47673",
+      "position": 1,
+      "label": "Wechseln zwischen Rechengeschichte, Notation, Handlung, Bild zu den Grundrechenoperationen im Zahlenraum der natürlichen Zahlen bis 1 Mio. [ggf. bis 10 000]"
+    },
+    {
+      "id": "outline-entry-da6fed73e86707d8",
+      "parent": "outline-entry-3c08f4b436a47673",
+      "position": 2,
+      "label": "Darstellen und Beschreiben der Zusammenhänge zwischen den vier Grundrechenoperationen im Zahlenraum der natürlichen Zahlen bis 1 Mio. [ggf. bis 10 000]"
+    },
+    {
+      "id": "outline-entry-fb4c764964a1c3e0",
+      "parent": "outline-entry-3c08f4b436a47673",
+      "position": 3,
+      "label": "Beschreiben der vier Grundrechenoperationen (auch unter Verwendung der Fachbegriffe)"
+    },
+    {
+      "id": "outline-entry-a83249ab3e22fef7",
+      "parent": "outline-entry-3c08f4b436a47673",
+      "position": 4,
+      "label": "Wenden bei Sachaufgaben Rechenoperationen an und beschreiben die Beziehung zwischen der Sache und den einzelnen Lösungsschritten"
+    },
+    {
+      "id": "outline-entry-bc05fd7e29a764ac",
+      "parent": "outline-entry-c01e4ec38c8f143a",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-117709959994e1e2",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 0,
+      "label": "Nutzen, Darstellen, Beschreiben von Zahlbeziehungen und Rechengesetzen für vorteilhaftes Rechnen und halbschriftliche Rechenverfahren (Kommutativgesetz, Assoziativgesetz, Distributivgesetz, gleich- und gegensinniges Verändern, „kleines 1x1“ und bekannte Teilbarkeitsregeln)"
+    },
+    {
+      "id": "outline-entry-6a3cc6b972956a2c",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 1,
+      "label": "Verknüpfen mehrerer Grundrechenoperationen unter Beachtung der Punkt-vor-Strich-Regel und der Klammerregeln im Bereich der natürlichen Zahlen"
+    },
+    {
+      "id": "outline-entry-52f5c8232e0f4da5",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 2,
+      "label": "Nutzen der Teilbarkeitsregeln (für 2, 5, 10 und 100)"
+    },
+    {
+      "id": "outline-entry-0ee197c26c827755",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 3,
+      "label": "situationsangemessenes Verwenden von bekannten Rechenverfahren und -strategien (z. B. Analogien, Zerlegungsstrategien)"
+    },
+    {
+      "id": "outline-entry-b2b2d11b078c66b3",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 4,
+      "label": "flexibles automatisiertes Lösen der Aufgaben des „kleinen 1x1“"
+    },
+    {
+      "id": "outline-entry-532e1e3c353c4f66",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 5,
+      "label": "Ausführen der schriftlichen Rechenverfahren der Addition, Subtraktion und Multiplikation sowie Beschreiben und Erklären einzelner Rechenschritte in nachvollziehbarer Weise"
+    },
+    {
+      "id": "outline-entry-67c5baeeb304deb3",
+      "parent": "outline-entry-bc05fd7e29a764ac",
+      "position": 6,
+      "label": "Überschlagen, Abschätzen und Überprüfen von Rechenergebnissen"
+    },
+    {
+      "id": "outline-entry-4f9f2ba9f9d768cf",
+      "parent": "outline-entry-7a45a263c3a16fcf",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-e94f48327df1cd7c",
+      "parent": "outline-entry-4f9f2ba9f9d768cf",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-44ee8c768fb0f59a",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 0,
+      "label": "Unterscheiden verschiedener Größenangaben (auch Massen und Hohlmaße)"
+    },
+    {
+      "id": "outline-entry-cb228641cf9340fb",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 1,
+      "label": "situationsangemessenes Verwenden von Einheiten; auch Millimeter (mm), Dezimeter (dm), Kilometer (km); auch Sekunde (s); auch Tonne (t), Kilogramm (kg), Gramm (g); auch Milliliter (ml), Liter (ℓ)"
+    },
+    {
+      "id": "outline-entry-ea30aa1bb4787f0f",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 2,
+      "label": "Zuordnen von Größenangaben zu vertrauten Objekten (Repräsentanten) in den oben genannten Einheiten (Stützpunktvorstellungen)"
+    },
+    {
+      "id": "outline-entry-1e062b2ec607d979",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 3,
+      "label": "Umwandeln und Ordnen von Größenangaben mit den oben genannten Einheiten und Darstellen in unterschiedlichen Schreibweisen"
+    },
+    {
+      "id": "outline-entry-28d52a2b1662f567",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 4,
+      "label": "Nutzen von gebräuchlichen Bruchzahlen (halb, viertel, drei viertel) bei Größenangaben"
+    },
+    {
+      "id": "outline-entry-3419e3b3b6ecfb09",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 5,
+      "label": "Erkennen des Umfangs einer Figur als Länge"
+    },
+    {
+      "id": "outline-entry-7d80137005db00a0",
+      "parent": "outline-entry-e94f48327df1cd7c",
+      "position": 6,
+      "label": "Verwenden von Größenangaben in sinnvoller Genauigkeit"
+    },
+    {
+      "id": "outline-entry-a675eac07fab4b63",
+      "parent": "outline-entry-4f9f2ba9f9d768cf",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-bf64fc6c2cc6484f",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 0,
+      "label": "direktes und indirektes Vergleichen von Größen (auch von Massen; z. B. mithilfe der Bügelwaage)"
+    },
+    {
+      "id": "outline-entry-29c1841180d88d1a",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 1,
+      "label": "Ermitteln des Umfangs von geradlinigen ebenen Figuren durch Auszählen von Einheitslängen"
+    },
+    {
+      "id": "outline-entry-0093e58602a48bd2",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 2,
+      "label": "Ermitteln des ungefähren Flächeninhalts von geradlinigen ebenen Figuren durch Auszählen von Einheitsflächen"
+    },
+    {
+      "id": "outline-entry-c414a8f726aafd55",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 3,
+      "label": "näherungsweises Bestimmen von Volumina durch Auffüllen mit Einheitswürfeln"
+    },
+    {
+      "id": "outline-entry-a318da6bd0229c58",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 4,
+      "label": "Angeben von Volumina in Hohlmaßen"
+    },
+    {
+      "id": "outline-entry-3a7fc357e73b4f84",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 5,
+      "label": "sinnvolles Auswählen und Nutzen von Messinstrumenten zum Messen von Größen"
+    },
+    {
+      "id": "outline-entry-9fe82cd8828f776a",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 6,
+      "label": "Erklären von Einheiten und Untereinheiten zur Beschreibung einer entsprechenden Skala (z. B. am Lineal und an der Uhr)"
+    },
+    {
+      "id": "outline-entry-82cc4b2d1f8f18df",
+      "parent": "outline-entry-a675eac07fab4b63",
+      "position": 7,
+      "label": "Nutzen von Repräsentanten (auch beim Schätzen von Masseangaben)"
+    },
+    {
+      "id": "outline-entry-ae3396c2ba7b7942",
+      "parent": "outline-entry-4f9f2ba9f9d768cf",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-fb4d6a80602e2c1e",
+      "parent": "outline-entry-ae3396c2ba7b7942",
+      "position": 0,
+      "label": "Berechnen von Größenangaben (auch von Massen und Hohlmaßen und auch in verschiedenen Einheiten), insbesondere in Sachkontexten (z. B. Zeitspannen)"
+    },
+    {
+      "id": "outline-entry-911d5a58e08c9ca9",
+      "parent": "outline-entry-ae3396c2ba7b7942",
+      "position": 1,
+      "label": "Ermitteln des Umfangs von ebenen Figuren durch Addition der einzelnen ausgemessenen Seitenlängen"
+    },
+    {
+      "id": "outline-entry-328315cdb2214352",
+      "parent": "outline-entry-ae3396c2ba7b7942",
+      "position": 2,
+      "label": "kritisches Bewerten der Lösungen von Sachaufgaben unter Bezugnahme von Stützpunktvorstellungen"
+    },
+    {
+      "id": "outline-entry-1b981603977e64f7",
+      "parent": "outline-entry-ae3396c2ba7b7942",
+      "position": 3,
+      "label": "Ermitteln annähernder Ergebnisse beim Rechnen mit Größen durch Überschlagsrechnung"
+    },
+    {
+      "id": "outline-entry-e11d59f4ea212f72",
+      "parent": "outline-entry-7a45a263c3a16fcf",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-006fd99923869da6",
+      "parent": "outline-entry-e11d59f4ea212f72",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-bf0c4736bfb32724",
+      "parent": "outline-entry-006fd99923869da6",
+      "position": 0,
+      "label": "Erkennen, Benennen und Beschreiben geometrischer Körper (Kugel, Würfel, Quader) in der Umwelt und am Modell unter Verwendung wesentlicher Merkmale"
+    },
+    {
+      "id": "outline-entry-506f69fff3137900",
+      "parent": "outline-entry-006fd99923869da6",
+      "position": 1,
+      "label": "Erkennen, Benennen und Beschreiben ebener Figuren (auch Parallelogramm, Trapez, Drachenviereck, Raute) in der Umwelt und am Modell unter Verwendung wesentlicher Merkmale (auch Symmetrie sowie Radius, Durchmesser)"
+    },
+    {
+      "id": "outline-entry-00691794017a4919",
+      "parent": "outline-entry-006fd99923869da6",
+      "position": 2,
+      "label": "Unterscheiden von Strecken, Strahlen und Geraden"
+    },
+    {
+      "id": "outline-entry-be1e66898563236c",
+      "parent": "outline-entry-006fd99923869da6",
+      "position": 3,
+      "label": "Erkennen und Beschreiben von symmetrischen Figuren (auch dreh- und verschiebesymmetrische Figuren)"
+    },
+    {
+      "id": "outline-entry-b9fce96beaaf928f",
+      "parent": "outline-entry-e11d59f4ea212f72",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-db06c43120d9e691",
+      "parent": "outline-entry-b9fce96beaaf928f",
+      "position": 0,
+      "label": "Beschreiben der Lagebeziehungen von Objekten (auch Orientierung auf Karten, Stadtplänen und Lageskizzen)"
+    },
+    {
+      "id": "outline-entry-700943234aa57bb4",
+      "parent": "outline-entry-b9fce96beaaf928f",
+      "position": 1,
+      "label": "Beschreiben der Lagebeziehung von Geraden und Strecken (auch als Kanten)"
+    },
+    {
+      "id": "outline-entry-940519cf5a312878",
+      "parent": "outline-entry-b9fce96beaaf928f",
+      "position": 2,
+      "label": "Beschreiben der Lage- und Größenbeziehungen gegenüberliegender bzw. angrenzender Seiten oder Flächen bei ebenen oder räumlichen geometrischen Objekten (auch Erkennen von Würfel- und Quadernetzen)"
+    },
+    {
+      "id": "outline-entry-ab552a455fd1df55",
+      "parent": "outline-entry-b9fce96beaaf928f",
+      "position": 3,
+      "label": "Beschreiben der Beziehung zwischen Würfel und Quader"
+    },
+    {
+      "id": "outline-entry-eaad913eefed1688",
+      "parent": "outline-entry-b9fce96beaaf928f",
+      "position": 4,
+      "label": "Beschreiben der Beziehungen zwischen Vierecken (Haus der Vierecke)"
+    },
+    {
+      "id": "outline-entry-db1589d308d165ab",
+      "parent": "outline-entry-e11d59f4ea212f72",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-61949d763f5c84f8",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 0,
+      "label": "Herstellen von Bauplänen und Ansichten, z. B. zu Würfelbauten"
+    },
+    {
+      "id": "outline-entry-caa36bd7a6bdf4d7",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 1,
+      "label": "Herstellen von Modellen von Quadern und Würfeln (auch Kantenmodelle)"
+    },
+    {
+      "id": "outline-entry-dacb49cbed3511b0",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 2,
+      "label": "Herstellen von Würfel- und Quadernetzen"
+    },
+    {
+      "id": "outline-entry-ed31cd376b3234a3",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 3,
+      "label": "Herstellen ebener Figuren (z. B. Spannen von Drachenvierecken)"
+    },
+    {
+      "id": "outline-entry-fd0d85a7d1d16ab0",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 4,
+      "label": "Zeichnen ebener Figuren frei Hand und mithilfe von Zeichengeräten (Lineal, Geodreieck, Zirkel) überwiegend auf Blankopapier"
+    },
+    {
+      "id": "outline-entry-128a0e6601d9e965",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 5,
+      "label": "Zeichnen von Senkrechten und Parallelen mithilfe des Geodreiecks"
+    },
+    {
+      "id": "outline-entry-fab9fbb54f0c51c7",
+      "parent": "outline-entry-db1589d308d165ab",
+      "position": 6,
+      "label": "Herstellen von achsensymmetrischen Figuren (z. B. Zeichnen auf Rasterpapier)"
+    },
+    {
+      "id": "outline-entry-cf9cbdd7dfb640c0",
+      "parent": "outline-entry-e11d59f4ea212f72",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-89990b85a156715a",
+      "parent": "outline-entry-cf9cbdd7dfb640c0",
+      "position": 0,
+      "label": "Erkennen und Benennen gespiegelter, verschobener und gedrehter ebener Figuren"
+    },
+    {
+      "id": "outline-entry-b5b5ff82e7fd0de9",
+      "parent": "outline-entry-cf9cbdd7dfb640c0",
+      "position": 1,
+      "label": "Beschreiben ausgewählter Eigenschaften von Spiegelungen an Geraden"
+    },
+    {
+      "id": "outline-entry-98c3ca5c1eaa1dcc",
+      "parent": "outline-entry-cf9cbdd7dfb640c0",
+      "position": 2,
+      "label": "Vergleichen von achsensymmetrischen und gespiegelten Figuren"
+    },
+    {
+      "id": "outline-entry-9beea8a892c70814",
+      "parent": "outline-entry-cf9cbdd7dfb640c0",
+      "position": 3,
+      "label": "Erkennen und Begründen von vergrößerten und verkleinerten Figuren"
+    },
+    {
+      "id": "outline-entry-63cb8d8d48e0b975",
+      "parent": "outline-entry-e11d59f4ea212f72",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-8f8cfa2437183ff5",
+      "parent": "outline-entry-63cb8d8d48e0b975",
+      "position": 0,
+      "label": "Herstellen von Würfelbauten nach Vorgaben (z. B. nach Ansichten, Bauplänen und Schrägbildern, sowie mit digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-f21ce848203b2c13",
+      "parent": "outline-entry-63cb8d8d48e0b975",
+      "position": 1,
+      "label": "Herstellen von schubsymmetrischen Figuren (z. B. von Bandornamenten)"
+    },
+    {
+      "id": "outline-entry-02199ab9d6ffafb0",
+      "parent": "outline-entry-63cb8d8d48e0b975",
+      "position": 2,
+      "label": "Zeichnen von Spiegelbildern auf Rasterpapier"
+    },
+    {
+      "id": "outline-entry-6f8eb3acaaa99c4b",
+      "parent": "outline-entry-63cb8d8d48e0b975",
+      "position": 3,
+      "label": "Vergrößern und Verkleinern von ebenen Figuren auf Rasterpapier"
+    },
+    {
+      "id": "outline-entry-2d4b4b916e34c2ce",
+      "parent": "outline-entry-63cb8d8d48e0b975",
+      "position": 4,
+      "label": "Gedankliches Operieren mit geometrischen Objekten, z. B. Kippen, Aufklappen, Spiegeln und Verschieben"
+    },
+    {
+      "id": "outline-entry-d79cb49d5c016549",
+      "parent": "outline-entry-7a45a263c3a16fcf",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-844b4ad53baa4c68",
+      "parent": "outline-entry-d79cb49d5c016549",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-1d186092a5d6f5be",
+      "parent": "outline-entry-844b4ad53baa4c68",
+      "position": 0,
+      "label": "Darstellen von Sachverhalten (auch innermathematische) durch Terme und Gleichungen (auch mit mehreren Rechenoperationen)"
+    },
+    {
+      "id": "outline-entry-c1952b6853195387",
+      "parent": "outline-entry-844b4ad53baa4c68",
+      "position": 1,
+      "label": "Verwenden der Operatorschreibweise (Pfeile) zur Darstellung von Zahlenrätseln und Sachsituationen"
+    },
+    {
+      "id": "outline-entry-5320537023825450",
+      "parent": "outline-entry-844b4ad53baa4c68",
+      "position": 2,
+      "label": "Nutzen von Variablen im Sinne eines Platzhalters"
+    },
+    {
+      "id": "outline-entry-85a8685b4d519ee4",
+      "parent": "outline-entry-844b4ad53baa4c68",
+      "position": 3,
+      "label": "Angeben von passenden Situationen und Bildern zu vorgegeben Termen und Gleichungen (auch mit mehreren Rechenoperationen)"
+    },
+    {
+      "id": "outline-entry-39d06bcf05bbf2c4",
+      "parent": "outline-entry-d79cb49d5c016549",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-16c53443ab90be87",
+      "parent": "outline-entry-39d06bcf05bbf2c4",
+      "position": 0,
+      "label": "Vergleichen von zwei vorgegebenen Termen (auch mit mehreren Rechenoperationen) (z. B. 5 + 4 · 3 < 7 · 3)"
+    },
+    {
+      "id": "outline-entry-d437fe9335d1821a",
+      "parent": "outline-entry-39d06bcf05bbf2c4",
+      "position": 1,
+      "label": "Finden und Beschreiben von Zahlentermen mit gleichen Werten (z. B. durch gleich- und gegensinniges Verändern bei Termen mit einer Rechenoperation) (z. B. 9 + 14 = 10 + 13)"
+    },
+    {
+      "id": "outline-entry-c69098a923929367",
+      "parent": "outline-entry-39d06bcf05bbf2c4",
+      "position": 2,
+      "label": "Finden von Lösungen zu Gleichungen (auch mit mehreren Rechenoperationen, auch Multiplikation und Division) durch Probieren und Rückwärtsarbeiten"
+    },
+    {
+      "id": "outline-entry-d4600990896cd5f0",
+      "parent": "outline-entry-39d06bcf05bbf2c4",
+      "position": 3,
+      "label": "Beschreiben einer Strategie zum Lösen einer Gleichung"
+    },
+    {
+      "id": "outline-entry-c3f54b9b842d111c",
+      "parent": "outline-entry-39d06bcf05bbf2c4",
+      "position": 4,
+      "label": "selbstständiges Überprüfen der Richtigkeit einer Lösung, rechnerisch und in Bezug auf den Sachkontext"
+    },
+    {
+      "id": "outline-entry-97d14a06ff602452",
+      "parent": "outline-entry-d79cb49d5c016549",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-1ab1acc9731b7ea6",
+      "parent": "outline-entry-97d14a06ff602452",
+      "position": 0,
+      "label": "Analysieren und Beschreiben der Bildungsregeln von arithmetischen und geometrischen Mustern"
+    },
+    {
+      "id": "outline-entry-517c529ac937caae",
+      "parent": "outline-entry-97d14a06ff602452",
+      "position": 1,
+      "label": "Nennen und Beschreiben von Alltagssituationen für multiplikative Zusammenhänge im Sinne der direkten Proportionalität"
+    },
+    {
+      "id": "outline-entry-536dc6a3a7fb5c63",
+      "parent": "outline-entry-d79cb49d5c016549",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-1c8d11b5929fce82",
+      "parent": "outline-entry-536dc6a3a7fb5c63",
+      "position": 0,
+      "label": "Darstellen von Folgen geometrischer Muster (z. B. durch Zahlenfolgen)"
+    },
+    {
+      "id": "outline-entry-de303c6f6fde6d56",
+      "parent": "outline-entry-536dc6a3a7fb5c63",
+      "position": 1,
+      "label": "Darstellen von Zuordnungen (auch mit Tabellen)"
+    },
+    {
+      "id": "outline-entry-94286d3756f0af87",
+      "parent": "outline-entry-d79cb49d5c016549",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften funktionaler Zusammenhänge nutzen"
+    },
+    {
+      "id": "outline-entry-63a4ced3d3b646d0",
+      "parent": "outline-entry-94286d3756f0af87",
+      "position": 0,
+      "label": "Verwenden der Bildungsregeln von arithmetischen und geometrischen Mustern zum Finden von weiteren Elementen, z. B. Verschlüsselungen"
+    },
+    {
+      "id": "outline-entry-83e71b4b47b23e0b",
+      "parent": "outline-entry-94286d3756f0af87",
+      "position": 1,
+      "label": "Vervielfachen von Größen in Sachsituationen im Sinne der direkten Proportionalität"
+    },
+    {
+      "id": "outline-entry-62bfa70814bad466",
+      "parent": "outline-entry-7a45a263c3a16fcf",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-aa00ae43425ee015",
+      "parent": "outline-entry-62bfa70814bad466",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-ea8abb6d9b056f2b",
+      "parent": "outline-entry-aa00ae43425ee015",
+      "position": 0,
+      "label": "Sammeln von Daten (z. B. durch Befragungen, Recherchen oder Experimente)"
+    },
+    {
+      "id": "outline-entry-6a74867c28083580",
+      "parent": "outline-entry-aa00ae43425ee015",
+      "position": 1,
+      "label": "Ordnen von gesammelten Daten nach vorgegebenen Merkmalen (z. B. Junge/Mädchen)"
+    },
+    {
+      "id": "outline-entry-ee8b1a91bb530711",
+      "parent": "outline-entry-62bfa70814bad466",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-e62585d4a060cf68",
+      "parent": "outline-entry-ee8b1a91bb530711",
+      "position": 0,
+      "label": "Darstellen von Datenmengen (auch in Balkendiagrammen)"
+    },
+    {
+      "id": "outline-entry-768afb71d3b78e3c",
+      "parent": "outline-entry-ee8b1a91bb530711",
+      "position": 1,
+      "label": "Wechsel von Darstellungsformen (Tabelle, Diagramm, Text), auch mit digitalen Werkzeugen"
+    },
+    {
+      "id": "outline-entry-ed44c7584ccfaf3f",
+      "parent": "outline-entry-62bfa70814bad466",
+      "position": 2,
+      "label": "Daten: Statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-179255e36bb71112",
+      "parent": "outline-entry-ed44c7584ccfaf3f",
+      "position": 0,
+      "label": "Ablesen, Vergleichen und in Beziehung setzen einzelner Werte einer Darstellung"
+    },
+    {
+      "id": "outline-entry-02916348f7771b09",
+      "parent": "outline-entry-ed44c7584ccfaf3f",
+      "position": 1,
+      "label": "Nennen von seltenstem und häufigstem Wert bei Häufigkeitsverteilungen"
+    },
+    {
+      "id": "outline-entry-12523151b7801d55",
+      "parent": "outline-entry-ed44c7584ccfaf3f",
+      "position": 2,
+      "label": "Vergleichen der Darstellung und des Informationsgehalts von Urlisten, Tabellen, Diagrammen und Schaubildern (auch zum gleichen Sachverhalt)"
+    },
+    {
+      "id": "outline-entry-b0da280b1b640ed6",
+      "parent": "outline-entry-62bfa70814bad466",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-3839c188fbd7a2b7",
+      "parent": "outline-entry-b0da280b1b640ed6",
+      "position": 0,
+      "label": "systematisches Durcharbeiten von Möglichkeiten und entsprechende Auswertung zu kombinatorischen Fragestellungen"
+    },
+    {
+      "id": "outline-entry-dee45d1576591935",
+      "parent": "outline-entry-b0da280b1b640ed6",
+      "position": 1,
+      "label": "Auswählen zwischen verschiedenen Möglichkeiten der Darstellung von Lösungen zu kombinatorischen Fragestellungen (z. B. Anordnungen von Bildern, Worten oder Symbolen in Listen, Tabellen oder vorgegebenen Baumdiagrammen)"
+    },
+    {
+      "id": "outline-entry-ffb2ecb559a8bf46",
+      "parent": "outline-entry-62bfa70814bad466",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-30c873e7a5933a85",
+      "parent": "outline-entry-ffb2ecb559a8bf46",
+      "position": 0,
+      "label": "Planen, Durchführen und systematisches Auswerten von einfachen Zufallsexperimenten (z. B. mit Glücksrädern, Urnen)"
+    },
+    {
+      "id": "outline-entry-73fe15a94ce3c8df",
+      "parent": "outline-entry-ffb2ecb559a8bf46",
+      "position": 1,
+      "label": "Zusammenfassen von Ergebnissen mit gleichen Eigenschaften bei einfachen Zufallsexperimenten"
+    },
+    {
+      "id": "outline-entry-c07380b0867ee50f",
+      "parent": "outline-entry-ffb2ecb559a8bf46",
+      "position": 2,
+      "label": "Angeben und Vergleichen der absoluten Häufigkeit von Ergebnissen bei Zufallsexperimenten (z. B. in der Form „kommt häufiger vor“)"
+    },
+    {
+      "id": "outline-entry-7278789d2cc3c295",
+      "parent": "outline-entry-ffb2ecb559a8bf46",
+      "position": 3,
+      "label": "Beschreiben von Gewinnchancen bei Spielen (gleiche Chance, größere Chance) auf der Basis der Anzahl von Gewinn- und Verliermöglichkeiten"
+    },
+    {
+      "id": "outline-entry-c656f5ea4780f128",
+      "parent": "outline-entry-ffb2ecb559a8bf46",
+      "position": 4,
+      "label": "Beurteilen von Vorgängen der eigenen Erfahrungswelt mit „zufällig“ und „nicht zufällig“"
+    },
+    {
+      "id": "outline-entry-12175023a64676fa",
+      "parent": null,
+      "position": 3,
+      "label": "Niveaustufe D",
+      "short": "D"
+    },
+    {
+      "id": "outline-entry-35b1fe893856d4a7",
+      "parent": "outline-entry-12175023a64676fa",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-6bde8df84c39045b",
+      "parent": "outline-entry-35b1fe893856d4a7",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-3735c488b725f9ec",
+      "parent": "outline-entry-6bde8df84c39045b",
+      "position": 0,
+      "label": "Beschreiben der Anteile von Ganzen als gemeine Brüche und Abgrenzen von Verhältnissen"
+    },
+    {
+      "id": "outline-entry-ae8eb4b9d8342a2b",
+      "parent": "outline-entry-6bde8df84c39045b",
+      "position": 1,
+      "label": "Übersetzen von gebrochenen Zahlen (gemeine Brüche und Dezimalzahlen) zwischen Bild, Wort und Symbol"
+    },
+    {
+      "id": "outline-entry-9b5f0233827e20b4",
+      "parent": "outline-entry-6bde8df84c39045b",
+      "position": 2,
+      "label": "Erweitern der Stellenwerttafel (nach rechts)"
+    },
+    {
+      "id": "outline-entry-06f697ebe28e5d2b",
+      "parent": "outline-entry-6bde8df84c39045b",
+      "position": 3,
+      "label": "Kürzen und Erweitern von Brüchen"
+    },
+    {
+      "id": "outline-entry-78e333b94c1b5c33",
+      "parent": "outline-entry-6bde8df84c39045b",
+      "position": 4,
+      "label": "Verwenden gemischter Zahlen nur in Alltagszusammenhängen"
+    },
+    {
+      "id": "outline-entry-ebd6003c5166c62d",
+      "parent": "outline-entry-35b1fe893856d4a7",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-d6f33bf8f760f915",
+      "parent": "outline-entry-ebd6003c5166c62d",
+      "position": 0,
+      "label": "Anordnen von gebrochenen Zahlen am Zahlenstrahl"
+    },
+    {
+      "id": "outline-entry-9a72234c8511faa4",
+      "parent": "outline-entry-ebd6003c5166c62d",
+      "position": 1,
+      "label": "Vergleichen und Ordnen von gemeinen Brüchen durch direktes Vergleichen, gleichnamig Machen und am Zahlenstrahl"
+    },
+    {
+      "id": "outline-entry-a3b76377892b3ac0",
+      "parent": "outline-entry-ebd6003c5166c62d",
+      "position": 2,
+      "label": "Vergleichen und Ordnen von Dezimalzahlen stellenweise und am Zahlenstrahl"
+    },
+    {
+      "id": "outline-entry-b83ce7a675f9ebb2",
+      "parent": "outline-entry-ebd6003c5166c62d",
+      "position": 3,
+      "label": "Runden von Dezimalzahlen"
+    },
+    {
+      "id": "outline-entry-ade1a5e660cec757",
+      "parent": "outline-entry-ebd6003c5166c62d",
+      "position": 4,
+      "label": "Erklären der Dichtheit der gebrochenen Zahlen auch am Zahlenstrahl (im Sinne von: Zwischen zwei gebrochenen Zahlen ist immer noch eine weitere.)"
+    },
+    {
+      "id": "outline-entry-8729df80f712589b",
+      "parent": "outline-entry-35b1fe893856d4a7",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-28a7dab19a43fc03",
+      "parent": "outline-entry-8729df80f712589b",
+      "position": 0,
+      "label": "Nutzen der Teilbarkeitsregeln (auch für die Teiler 3, 4, 6, 9, 25 und 50) zum Prüfen natürlicher Zahlen auf Teilbarkeit"
+    },
+    {
+      "id": "outline-entry-140e3a148f3a2777",
+      "parent": "outline-entry-8729df80f712589b",
+      "position": 1,
+      "label": "Erkennen von Primzahlen"
+    },
+    {
+      "id": "outline-entry-2f2c95b717afaee5",
+      "parent": "outline-entry-8729df80f712589b",
+      "position": 2,
+      "label": "Angeben von Vielfachen großer Zahlen"
+    },
+    {
+      "id": "outline-entry-51f427e3150a5cc4",
+      "parent": "outline-entry-8729df80f712589b",
+      "position": 3,
+      "label": "Angeben gemeinsamer Teiler und Vielfache zweier natürlicher Zahlen"
+    },
+    {
+      "id": "outline-entry-943340cffeb266ff",
+      "parent": "outline-entry-8729df80f712589b",
+      "position": 4,
+      "label": "Erläutern der Notwendigkeit der Zahlenbereichserweiterung bezüglich der gebrochenen Zahlen anhand von Beispielen"
+    },
+    {
+      "id": "outline-entry-08aec394676a9e83",
+      "parent": "outline-entry-8729df80f712589b",
+      "position": 5,
+      "label": "Beschreiben von Zahlbeziehungen innerhalb eines Zahlenbereiches (auch unter dem Aspekt der Teilbarkeit) und zwischen natürlichen und gebrochenen Zahlen"
+    },
+    {
+      "id": "outline-entry-40ef10544b9780f2",
+      "parent": "outline-entry-35b1fe893856d4a7",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-6b4666057378e466",
+      "parent": "outline-entry-40ef10544b9780f2",
+      "position": 0,
+      "label": "Zuordnen der Vorstellungen der Anteilbildung zur Multiplikation und der des Aufteilens zur Division im Bereich der gebrochenen Zahlen"
+    },
+    {
+      "id": "outline-entry-ffaef6e131c523a9",
+      "parent": "outline-entry-40ef10544b9780f2",
+      "position": 1,
+      "label": "Wechseln zwischen Sachverhalt, Notation, Handlung, Bild zu den Grundrechenoperationen im Bereich der gebrochenen Zahlen"
+    },
+    {
+      "id": "outline-entry-bc3f5e74e79155a7",
+      "parent": "outline-entry-40ef10544b9780f2",
+      "position": 2,
+      "label": "Prüfen der Übertragbarkeit der bisherigen Vorstellungen zu den Grundrechenoperationen auf den Bereich der gebrochenen Zahlen"
+    },
+    {
+      "id": "outline-entry-f2886a93a46962a8",
+      "parent": "outline-entry-40ef10544b9780f2",
+      "position": 3,
+      "label": "Unterscheiden zwischen Erweitern und Vervielfachen bzw. Kürzen und Dividieren eines Bruches"
+    },
+    {
+      "id": "outline-entry-54b25c440550a7ce",
+      "parent": "outline-entry-40ef10544b9780f2",
+      "position": 4,
+      "label": "Verwenden von gebrochenen Zahlen als Operator (z. B. zwei Drittel von 60 Euro)"
+    },
+    {
+      "id": "outline-entry-15230e4b536de90b",
+      "parent": "outline-entry-35b1fe893856d4a7",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-1383fbedd882ad26",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 0,
+      "label": "Prüfen und Übertragen der operativen Strategien und der schriftlichen Rechenverfahren für Addition, Subtraktion, Multiplikation und Division natürlicher Zahlen auf das Rechnen mit gebrochenen Zahlen"
+    },
+    {
+      "id": "outline-entry-3a896955659d843b",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 1,
+      "label": "situationsangemessenes Verwenden der Kopfrechenstrategien und der Rechenverfahren"
+    },
+    {
+      "id": "outline-entry-fad84f0f7cb0e991",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 2,
+      "label": "Verknüpfen mehrerer Grundrechenoperationen unter Beachtung der Punkt-vor-Strich-Regel und der Klammerregeln im Zahlenbereich der gebrochenen Zahlen"
+    },
+    {
+      "id": "outline-entry-6edb281e1fd603a7",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 3,
+      "label": "Ausführen der schriftlichen Rechenverfahren für natürliche Zahlen (auch der Division mit ausgewählten zweistelligen Divisoren)"
+    },
+    {
+      "id": "outline-entry-f34b4e6ae610f798",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 4,
+      "label": "Darstellen, Ausführen und Beschreiben des Rechnens mit gemeinen Brüchen, z. B. mithilfe des Bruchstreifens"
+    },
+    {
+      "id": "outline-entry-478b471edd88aec2",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 5,
+      "label": "Angeben von Ergebnissen mit sinnvoller Genauigkeit (auch bei Dezimalzahlen)"
+    },
+    {
+      "id": "outline-entry-ee40da12884165fe",
+      "parent": "outline-entry-15230e4b536de90b",
+      "position": 6,
+      "label": "Überschlagen, Abschätzen und Überprüfen von Rechenergebnissen (auch im Bereich der gebrochenen Zahlen)"
+    },
+    {
+      "id": "outline-entry-1c343f5b68008ec1",
+      "parent": "outline-entry-12175023a64676fa",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-8a885ab8639a5504",
+      "parent": "outline-entry-1c343f5b68008ec1",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-296cd3394b12f037",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 0,
+      "label": "Unterscheiden verschiedener Größen (auch Flächeninhalt, Volumen und Winkel)"
+    },
+    {
+      "id": "outline-entry-8474fcab768b4d42",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 1,
+      "label": "situationsangemessenes Verwenden der Einheiten; auch mm², cm², dm², m²; auch mm³, cm³, dm³, m³; auch Grad (°)"
+    },
+    {
+      "id": "outline-entry-f51be7671aa0e2ce",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 2,
+      "label": "Zuordnen von Größenangaben zu vertrauten Objekten (Repräsentanten) in den oben genannten Einheiten"
+    },
+    {
+      "id": "outline-entry-4ad94e7977219550",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 3,
+      "label": "Umwandeln und Ordnen von Einheiten bekannter Größen und Darstellen in unterschiedlichen Schreibweisen (unter Anwendung der Dezimalschreibweise)"
+    },
+    {
+      "id": "outline-entry-356165d6597aef6e",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 4,
+      "label": "Erfassen und Bilden von Bruchteilen von Größen (in gemeinen Brüchen und Dezimalzahlen)"
+    },
+    {
+      "id": "outline-entry-ca80985e1c7439cc",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 5,
+      "label": "Erklären von Größenangaben mit Dezimalzahlen mithilfe der erweiterten Stellenwerttafeln sowie durch Zerlegen in Einheiten und Untereinheiten"
+    },
+    {
+      "id": "outline-entry-46694773623bcbf0",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 6,
+      "label": "Unterscheiden zwischen Fläche und Umfang von Figuren"
+    },
+    {
+      "id": "outline-entry-283348ef19615fc0",
+      "parent": "outline-entry-8a885ab8639a5504",
+      "position": 7,
+      "label": "Unterscheiden zwischen Oberflächeninhalt und Volumen von Körpern"
+    },
+    {
+      "id": "outline-entry-800faaa81e066168",
+      "parent": "outline-entry-1c343f5b68008ec1",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-775af304127c780f",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 0,
+      "label": "näherungsweises Bestimmen von Umfängen und Flächeninhalten (auch bei nichtgeradlinig begrenzten Figuren) z.B. durch Auszählen von Einheitslängen bzw. -flächen"
+    },
+    {
+      "id": "outline-entry-832d04513490723e",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 1,
+      "label": "Messen von Größen (auch von Volumina sowie von spitzen, gestreckten und stumpfen Winkeln)"
+    },
+    {
+      "id": "outline-entry-5a9645d4b7c5be11",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 2,
+      "label": "Angeben von Flächeninhalten und Volumina in dezimalen Einheiten"
+    },
+    {
+      "id": "outline-entry-12b71e4bb9f62808",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 3,
+      "label": "Angeben der Winkelgrößen im Gradmaß"
+    },
+    {
+      "id": "outline-entry-af109f491ade48cb",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 4,
+      "label": "Erklären und Nutzen verschiedener Skalen (auch für ml, l und Grad)"
+    },
+    {
+      "id": "outline-entry-ada4f4c1bae14907",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 5,
+      "label": "Bewerten von Messergebnissen im Hinblick auf die Sachkontexte"
+    },
+    {
+      "id": "outline-entry-a8674e3a24b14921",
+      "parent": "outline-entry-800faaa81e066168",
+      "position": 6,
+      "label": "Nutzen der Repräsentanten (auch beim Schätzen von Flächen- und Volumenangaben und Winkelgrößen)"
+    },
+    {
+      "id": "outline-entry-22d20987cdaf9ffb",
+      "parent": "outline-entry-1c343f5b68008ec1",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-9cd2abbd7fc1ff82",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 0,
+      "label": "Berechnen von Größenangaben (auch von Flächeninhalten, Volumina und Winkeln und auch in Dezimalschreibweise), insbesondere in Sachkontexten und auch mithilfe von Näherungsrechnungen"
+    },
+    {
+      "id": "outline-entry-44b35495da6babd4",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 1,
+      "label": "Berechnen des Umfangs von Vielecken durch Addition der Seitenlängen"
+    },
+    {
+      "id": "outline-entry-39071a6bf7a32d00",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 2,
+      "label": "Berechnen des Flächeninhalts von aus Rechtecken zusammengesetzten Flächen durch Addition der Flächeninhalte der Teilflächen (auch Oberflächeninhalt von Quadern)"
+    },
+    {
+      "id": "outline-entry-2d6452a7b32e0d4c",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 3,
+      "label": "Nutzen und Begründen eines Rechenverfahrens zur Bestimmung des Flächeninhalts von Rechtecken"
+    },
+    {
+      "id": "outline-entry-fa93464a86d424db",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 4,
+      "label": "Berechnen des Volumens von aus Quadern zusammengesetzten Körpern durch Addition der Volumina der Teilkörper"
+    },
+    {
+      "id": "outline-entry-5e8b8a357d57bc57",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 5,
+      "label": "Nutzen und Begründen eines Rechenverfahrens zur Bestimmung des Volumens von Quadern"
+    },
+    {
+      "id": "outline-entry-2f73c3c17738f53b",
+      "parent": "outline-entry-22d20987cdaf9ffb",
+      "position": 6,
+      "label": "Bewerten von Rechenergebnissen in Bezug auf die Sachsituation"
+    },
+    {
+      "id": "outline-entry-beaa0488f422620f",
+      "parent": "outline-entry-12175023a64676fa",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-351865b821bcb883",
+      "parent": "outline-entry-beaa0488f422620f",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-da33c8727045e075",
+      "parent": "outline-entry-351865b821bcb883",
+      "position": 0,
+      "label": "Erkennen, Benennen und Beschreiben gerader geometrischer Körper (auch Zylinder, Prismen, Kegel, Pyramiden) in der Umwelt und am Modell unter Verwendung wesentlicher Merkmale"
+    },
+    {
+      "id": "outline-entry-c575c26982d28b25",
+      "parent": "outline-entry-351865b821bcb883",
+      "position": 1,
+      "label": "Erkennen und Beschreiben der Eigenschaften von Winkeln und Dreiecken"
+    },
+    {
+      "id": "outline-entry-a67e07e2172e9b02",
+      "parent": "outline-entry-351865b821bcb883",
+      "position": 2,
+      "label": "Erkennen und Beschreiben von Symmetrien (auch in Modellen von geometrischen Körpern)"
+    },
+    {
+      "id": "outline-entry-952a5d0fd5d9cded",
+      "parent": "outline-entry-beaa0488f422620f",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-e1fcd2ed3091f9c2",
+      "parent": "outline-entry-952a5d0fd5d9cded",
+      "position": 0,
+      "label": "Beschreiben von Lagebeziehungen (auch mithilfe von Gitternetzen und Koordinaten)"
+    },
+    {
+      "id": "outline-entry-d925d61a6a5f6edd",
+      "parent": "outline-entry-952a5d0fd5d9cded",
+      "position": 1,
+      "label": "Beschreiben von Winkelbeziehungen an geschnittenen Geraden bzw. Parallelen sowie in Dreiecken (Scheitelwinkel, Nebenwinkel, Stufenwinkel, Innenwinkel) und Nutzen für Argumentationen"
+    },
+    {
+      "id": "outline-entry-4116d84ed27c26c0",
+      "parent": "outline-entry-952a5d0fd5d9cded",
+      "position": 2,
+      "label": "Beschreiben von Lage- und Größenbeziehungen ebener Figuren an räumlichen Objekten (auch Erkennen weiterer Körpernetze)"
+    },
+    {
+      "id": "outline-entry-bc4a7c8b2df1116b",
+      "parent": "outline-entry-952a5d0fd5d9cded",
+      "position": 3,
+      "label": "Beschreiben der Beziehungen zwischen den bekannten Körperformen"
+    },
+    {
+      "id": "outline-entry-9ba113204f3f9cb1",
+      "parent": "outline-entry-952a5d0fd5d9cded",
+      "position": 4,
+      "label": "Systematisieren von Winkeln bzw. von Dreiecken nach Winkelgrößen und Seitenlängen"
+    },
+    {
+      "id": "outline-entry-c8c1cd0ce6878760",
+      "parent": "outline-entry-beaa0488f422620f",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-864fe460a55b116a",
+      "parent": "outline-entry-c8c1cd0ce6878760",
+      "position": 0,
+      "label": "Herstellen von Modellen geometrischer Körper (auch Prismen)"
+    },
+    {
+      "id": "outline-entry-b1152cba03fe653e",
+      "parent": "outline-entry-c8c1cd0ce6878760",
+      "position": 1,
+      "label": "Zeichnen von ebenen Figuren im Koordinatensystem (1. Quadrant)"
+    },
+    {
+      "id": "outline-entry-8248b7ec4fd7f846",
+      "parent": "outline-entry-c8c1cd0ce6878760",
+      "position": 2,
+      "label": "Zeichnen von Winkeln und ebenen Figuren mithilfe von Zeichengeräten (Lineal, Geodreieck, Zirkel und dynamischer Geometriesoftware)"
+    },
+    {
+      "id": "outline-entry-fa09220e0cb22595",
+      "parent": "outline-entry-c8c1cd0ce6878760",
+      "position": 3,
+      "label": "Skizzieren der Schrägbilder von Würfeln und Quadern auf Rasterpapier"
+    },
+    {
+      "id": "outline-entry-7ae92ce96c9112bb",
+      "parent": "outline-entry-beaa0488f422620f",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-3665f890fe83579d",
+      "parent": "outline-entry-7ae92ce96c9112bb",
+      "position": 0,
+      "label": "Erkennen und Benennen von kongruenten Figuren"
+    },
+    {
+      "id": "outline-entry-3762d51117bba848",
+      "parent": "outline-entry-7ae92ce96c9112bb",
+      "position": 1,
+      "label": "Beschreiben der Beziehungen zwischen Original- und Bildfigur (Längen- und Winkeltreue) bei Kongruenzabbildungen (auch Drehungen und Verschiebungen)"
+    },
+    {
+      "id": "outline-entry-d1ade010488c8d1b",
+      "parent": "outline-entry-beaa0488f422620f",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-ab4426a4bb403c25",
+      "parent": "outline-entry-d1ade010488c8d1b",
+      "position": 0,
+      "label": "Herstellen von Parketten durch Zeichnen und Legen von Figuren"
+    },
+    {
+      "id": "outline-entry-0364d51a5388f7ac",
+      "parent": "outline-entry-d1ade010488c8d1b",
+      "position": 1,
+      "label": "Zeichnen von Spiegelungen und Verschiebungen (auch mithilfe von dynamischer Geometriesoftware)"
+    },
+    {
+      "id": "outline-entry-2c76f20a1f8926c6",
+      "parent": "outline-entry-12175023a64676fa",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-04333530b9b04f14",
+      "parent": "outline-entry-2c76f20a1f8926c6",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-37a84c36343bf198",
+      "parent": "outline-entry-04333530b9b04f14",
+      "position": 0,
+      "label": "Darstellen von außer- und innermathematischen Sachverhalten (auch im Zahlenbereich der gebrochenen Zahlen) durch Zahlenterme und Gleichungen"
+    },
+    {
+      "id": "outline-entry-6d7c805441872817",
+      "parent": "outline-entry-04333530b9b04f14",
+      "position": 1,
+      "label": "Nutzen von Variablen im Sinne eines Platzhalters (auch bei gebrochenen Zahlen)"
+    },
+    {
+      "id": "outline-entry-be2a801cdb207778",
+      "parent": "outline-entry-04333530b9b04f14",
+      "position": 2,
+      "label": "Angeben von passenden außer- und innermathematischen Sachverhalten zu vorgegeben Zahlentermen und Gleichungen (auch im Zahlenbereich der gebrochenen Zahlen)"
+    },
+    {
+      "id": "outline-entry-4ea40c916f2c3054",
+      "parent": "outline-entry-2c76f20a1f8926c6",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-ab9cc811c574074a",
+      "parent": "outline-entry-4ea40c916f2c3054",
+      "position": 0,
+      "label": "Begründen (auch anschaulich) der Gleichheit von Zahlentermen"
+    },
+    {
+      "id": "outline-entry-f2b78f57e668950e",
+      "parent": "outline-entry-4ea40c916f2c3054",
+      "position": 1,
+      "label": "Finden und Beschreiben von Zahlentermen mit gleichen Werten mithilfe der bekannten Rechengesetze (Kommutativ-, Assoziativ- und Distributivgesetz) (z. B. 12 ∙ 7 = 10 ∙ 7 + 2 ∙ 7)"
+    },
+    {
+      "id": "outline-entry-41039f4e0a97b51c",
+      "parent": "outline-entry-4ea40c916f2c3054",
+      "position": 2,
+      "label": "Lösen und Begründen der Lösungen von Gleichungen (auch mit gebrochenen Zahlen) mit einer Rechenoperation und einem Platzhalter (z. B. mithilfe der Umkehroperation)"
+    },
+    {
+      "id": "outline-entry-5a0217448d87e32b",
+      "parent": "outline-entry-2c76f20a1f8926c6",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-32c2e61be7197a3a",
+      "parent": "outline-entry-5a0217448d87e32b",
+      "position": 0,
+      "label": "Beschreiben der Eigenschaften direkt proportionaler Zusammenhänge und Abgrenzung von Eigenschaften anderer Zuordnungen (auch in Alltagssituationen)"
+    },
+    {
+      "id": "outline-entry-5d6ff898f979c181",
+      "parent": "outline-entry-2c76f20a1f8926c6",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-3a13b27c9264c8ed",
+      "parent": "outline-entry-5d6ff898f979c181",
+      "position": 0,
+      "label": "Darstellen von Zuordnungen, insbesondere direkt proportionale Zuordnungen (auch im Koordinatensystem im 1. Quadranten und mit Worten)"
+    },
+    {
+      "id": "outline-entry-261bd9f428a46be0",
+      "parent": "outline-entry-5d6ff898f979c181",
+      "position": 1,
+      "label": "Wechsel zwischen verschiedenen Darstellungen von Zuordnungen"
+    },
+    {
+      "id": "outline-entry-69a606528a6b3ae1",
+      "parent": "outline-entry-2c76f20a1f8926c6",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften funktionaler Zusammenhänge nutzen"
+    },
+    {
+      "id": "outline-entry-2968a435203ae5aa",
+      "parent": "outline-entry-69a606528a6b3ae1",
+      "position": 0,
+      "label": "Ermitteln von Größen in anwendungsbezogenen, direkt proportionalen Zusammenhängen (inhaltlich und durch Rechnen mit Dreisatz)"
+    },
+    {
+      "id": "outline-entry-5166bc3a5f8c38c2",
+      "parent": "outline-entry-12175023a64676fa",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-8e729b983c4c9293",
+      "parent": "outline-entry-5166bc3a5f8c38c2",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-15540cc3abc12474",
+      "parent": "outline-entry-8e729b983c4c9293",
+      "position": 0,
+      "label": "Erfassen und Strukturieren von selbst erhobenen Messwerten (auch Dezimalzahlen)"
+    },
+    {
+      "id": "outline-entry-027eb1f86d1f8a9d",
+      "parent": "outline-entry-5166bc3a5f8c38c2",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-df4ef8f95cfe73a6",
+      "parent": "outline-entry-027eb1f86d1f8a9d",
+      "position": 0,
+      "label": "Darstellen von Messwerten in Tabellen und Diagrammen"
+    },
+    {
+      "id": "outline-entry-ecad9ef77f90525f",
+      "parent": "outline-entry-027eb1f86d1f8a9d",
+      "position": 1,
+      "label": "Aufbereiten und Präsentieren von Daten in geeigneten Darstellungsformen"
+    },
+    {
+      "id": "outline-entry-126057bc3d190d82",
+      "parent": "outline-entry-5166bc3a5f8c38c2",
+      "position": 2,
+      "label": "Daten: Statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-55e94dba265f4e11",
+      "parent": "outline-entry-126057bc3d190d82",
+      "position": 0,
+      "label": "Ermitteln und Vergleichen von Kennwerten (auch Minimum, Maximum und Spannweite) sowie Informationen aus verschiedenen Darstellungen"
+    },
+    {
+      "id": "outline-entry-e9828316fa0e069f",
+      "parent": "outline-entry-5166bc3a5f8c38c2",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-56d4743d5f519916",
+      "parent": "outline-entry-e9828316fa0e069f",
+      "position": 0,
+      "label": "systematisches Durcharbeiten und Begründen der Vollständigkeit einer Lösung bei kombinatorischen Fragestellungen (z. B. durch systematisches Aufzählen der Möglichkeiten)"
+    },
+    {
+      "id": "outline-entry-df6e497aa7443374",
+      "parent": "outline-entry-5166bc3a5f8c38c2",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-ba50f7230ab8d11a",
+      "parent": "outline-entry-df6e497aa7443374",
+      "position": 0,
+      "label": "zielgerichtetes Verändern von Bedingungen bei Zufallsexperimenten und Spielen sowie Beschreiben der Auswirkung"
+    },
+    {
+      "id": "outline-entry-a7e0a3d41778dafb",
+      "parent": "outline-entry-df6e497aa7443374",
+      "position": 1,
+      "label": "Angeben und Vergleichen der relativen Häufigkeit von Ergebnissen bei einstufigen Zufallsexperimenten mithilfe der Bruchdarstellung"
+    },
+    {
+      "id": "outline-entry-8b893c767b0bf602",
+      "parent": null,
+      "position": 4,
+      "label": "Niveaustufe E",
+      "short": "E"
+    },
+    {
+      "id": "outline-entry-4ff3471095cd7219",
+      "parent": "outline-entry-8b893c767b0bf602",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-d1fab0a61c4d71d3",
+      "parent": "outline-entry-4ff3471095cd7219",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-a9c1097a4e01b765",
+      "parent": "outline-entry-d1fab0a61c4d71d3",
+      "position": 0,
+      "label": "Beschreiben von Prozenten als weitere Darstellungsform für gebrochene Zahlen"
+    },
+    {
+      "id": "outline-entry-85c938b01fd897de",
+      "parent": "outline-entry-d1fab0a61c4d71d3",
+      "position": 1,
+      "label": "Identifizieren von negativen Zahlen (negative ganze Zahlen und negative gebrochene Zahlen) und Verknüpfen mit Alltagssituationen"
+    },
+    {
+      "id": "outline-entry-21ea135821e35bb8",
+      "parent": "outline-entry-d1fab0a61c4d71d3",
+      "position": 2,
+      "label": "Darstellen von rationalen Zahlen mit Ziffern und an der Zahlengeraden (Erweiterung des Zahlenstrahls zur Zahlengeraden)"
+    },
+    {
+      "id": "outline-entry-6224cd782e8f1b56",
+      "parent": "outline-entry-d1fab0a61c4d71d3",
+      "position": 3,
+      "label": "Darstellen des Ergebnisses einer Division als gebrochene Zahl und als Dezimalzahl (auch periodische Dezimalzahlen)"
+    },
+    {
+      "id": "outline-entry-5a2c481764dc1f0d",
+      "parent": "outline-entry-d1fab0a61c4d71d3",
+      "position": 4,
+      "label": "Unterscheiden von Vorzeichen bei rationalen Zahlen und Rechenzeichen"
+    },
+    {
+      "id": "outline-entry-a77f52933212b753",
+      "parent": "outline-entry-4ff3471095cd7219",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-09a5175fddc6c2d1",
+      "parent": "outline-entry-a77f52933212b753",
+      "position": 0,
+      "label": "Vergleichen und Ordnen von; Prozentangaben; rationalen Zahlen"
+    },
+    {
+      "id": "outline-entry-fffe6d87446289d0",
+      "parent": "outline-entry-a77f52933212b753",
+      "position": 1,
+      "label": "Runden von rationalen Zahlen"
+    },
+    {
+      "id": "outline-entry-00dec65872cf2f15",
+      "parent": "outline-entry-a77f52933212b753",
+      "position": 2,
+      "label": "Erklären der Dichtheit der rationalen Zahlen auch an der Zahlengeraden"
+    },
+    {
+      "id": "outline-entry-b88b2599dc5ec54c",
+      "parent": "outline-entry-4ff3471095cd7219",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-1a54e26c8549c9f2",
+      "parent": "outline-entry-b88b2599dc5ec54c",
+      "position": 0,
+      "label": "Beschreiben der Beziehung zwischen Prozentsatz, Prozentwert und Grundwert"
+    },
+    {
+      "id": "outline-entry-e86f9e1547d3252f",
+      "parent": "outline-entry-b88b2599dc5ec54c",
+      "position": 1,
+      "label": "Verwenden von Betrag und Gegenzahl"
+    },
+    {
+      "id": "outline-entry-8564ef0401ef2f6d",
+      "parent": "outline-entry-b88b2599dc5ec54c",
+      "position": 2,
+      "label": "Erläutern der Notwendigkeit der Zahlenbereichserweiterung bezüglich der negativen Zahlen anhand von Beispielen"
+    },
+    {
+      "id": "outline-entry-03637f9ad4dfb02a",
+      "parent": "outline-entry-b88b2599dc5ec54c",
+      "position": 3,
+      "label": "Beschreiben der Beziehung zwischen der Menge der ganzen Zahlen und der Menge der natürlichen Zahlen"
+    },
+    {
+      "id": "outline-entry-cf841ada7cddcfb7",
+      "parent": "outline-entry-4ff3471095cd7219",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-ca74baebffea5a50",
+      "parent": "outline-entry-cf841ada7cddcfb7",
+      "position": 0,
+      "label": "Erweiterung der Vorstellungen zu den Grundrechenoperationen im Bereich der rationalen Zahlen im Sinne von: Addition und Subtraktion als Änderung eines Zustandes; Addition als Zusammenfassung von mehreren Änderungen; Subtraktion als Unterschied (z. B. Abstand zwischen –2 und 5); Subtraktion als Addition der Gegenzahl; Multiplikation mit (–1) als Inversion (Spiegelung am Nullpunkt); Division als Multiplikation mit dem Kehrwert der rationalen Zahl"
+    },
+    {
+      "id": "outline-entry-08809f3c202837b4",
+      "parent": "outline-entry-cf841ada7cddcfb7",
+      "position": 1,
+      "label": "Wechseln der Darstellungsformen (Sachkontexte, Notation, Bild) zu den Grundrechenoperationen im Bereich der rationalen Zahlen"
+    },
+    {
+      "id": "outline-entry-71e73d3a3726c068",
+      "parent": "outline-entry-cf841ada7cddcfb7",
+      "position": 2,
+      "label": "Nutzen von Prozentsätzen als Operatoren"
+    },
+    {
+      "id": "outline-entry-9928d44656f30c80",
+      "parent": "outline-entry-4ff3471095cd7219",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-eba01da1e6d1af08",
+      "parent": "outline-entry-9928d44656f30c80",
+      "position": 0,
+      "label": "Nutzen, Darstellen und Beschreiben von Strategien und Gesetzen bei der Prozentrechnung, z. B. mithilfe des Prozentstreifens (auch Dreisatz und Verhältnisgleichungen)"
+    },
+    {
+      "id": "outline-entry-5a96592cce2dec49",
+      "parent": "outline-entry-9928d44656f30c80",
+      "position": 1,
+      "label": "Prüfen und Übertragen der bekannten operativen Strategien, Gesetze und Verfahren auf das Rechnen mit rationalen Zahlen (auch unter Verwendung eines Taschenrechners)"
+    },
+    {
+      "id": "outline-entry-3192bf5d8a15b43f",
+      "parent": "outline-entry-9928d44656f30c80",
+      "position": 2,
+      "label": "Durchführen von einfachen Rechnungen und Überschlagsrechnungen mit rationalen Zahlen im Kopf"
+    },
+    {
+      "id": "outline-entry-e8aaf1ff601683ce",
+      "parent": "outline-entry-9928d44656f30c80",
+      "position": 3,
+      "label": "Angeben von Ergebnissen mit sinnvoller Genauigkeit (auch beim Rechnen mit rationalen Zahlen)"
+    },
+    {
+      "id": "outline-entry-9fc66afe9781a633",
+      "parent": "outline-entry-9928d44656f30c80",
+      "position": 4,
+      "label": "Überschlagen, Abschätzen und Überprüfen von Rechenergebnissen (auch im Bereich der rationalen Zahlen)"
+    },
+    {
+      "id": "outline-entry-6f4440febd6662f7",
+      "parent": "outline-entry-8b893c767b0bf602",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-33c66e6afe2067f7",
+      "parent": "outline-entry-6f4440febd6662f7",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-45efe77dd641b65b",
+      "parent": "outline-entry-33c66e6afe2067f7",
+      "position": 0,
+      "label": "situationsangemessenes Verwenden von Größen und ihren Einheiten (auch a, ha, km²)"
+    },
+    {
+      "id": "outline-entry-8cf122838e5b6449",
+      "parent": "outline-entry-33c66e6afe2067f7",
+      "position": 1,
+      "label": "Zuordnen von Größenangaben zu vertrauten Objekten (Repräsentanten) (auch a, ha, km²)"
+    },
+    {
+      "id": "outline-entry-75c3eced9aa06d9f",
+      "parent": "outline-entry-33c66e6afe2067f7",
+      "position": 2,
+      "label": "Umwandeln und Ordnen von Einheiten bekannter Größen und Darstellen in unterschiedlichen Schreibweisen (auch a, ha, km²)"
+    },
+    {
+      "id": "outline-entry-f1d2bc2762564503",
+      "parent": "outline-entry-33c66e6afe2067f7",
+      "position": 3,
+      "label": "Nutzung der Zusammenhänge zum Umrechnen von Einheiten; der Länge; des Flächeninhalts; des Volumens; des Geldes; der Masse; der Zeit"
+    },
+    {
+      "id": "outline-entry-da7c460a945af01b",
+      "parent": "outline-entry-6f4440febd6662f7",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-a9548855199c6ba7",
+      "parent": "outline-entry-da7c460a945af01b",
+      "position": 0,
+      "label": "Entnehmen von Maßen an Körpern aus verschiedenen Darstellungen, z. B. Skizzen und Zeichnungen (auch unter Verwendung des Maßstabs)"
+    },
+    {
+      "id": "outline-entry-64e817eec8662f9c",
+      "parent": "outline-entry-da7c460a945af01b",
+      "position": 1,
+      "label": "Durchführen von Messungen in der Umwelt, auch mithilfe digitaler Medien (als Informationsquelle oder Messinstrument)"
+    },
+    {
+      "id": "outline-entry-32cfbad2abb405f3",
+      "parent": "outline-entry-da7c460a945af01b",
+      "position": 2,
+      "label": "Entnehmen von Maßangaben aus Quellenmaterial"
+    },
+    {
+      "id": "outline-entry-a5d747752d7d01e7",
+      "parent": "outline-entry-da7c460a945af01b",
+      "position": 3,
+      "label": "Angeben von Größen mit sinnvoller Genauigkeit"
+    },
+    {
+      "id": "outline-entry-92f9549e6270d109",
+      "parent": "outline-entry-da7c460a945af01b",
+      "position": 4,
+      "label": "Nutzen von Repräsentanten beim Schätzen von Größen"
+    },
+    {
+      "id": "outline-entry-f7c3fe46248a3b75",
+      "parent": "outline-entry-6f4440febd6662f7",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-1d188862be83bdba",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 0,
+      "label": "Verwenden von Größenangaben in Rechnungen (auch Geschwindigkeiten, Dichten)"
+    },
+    {
+      "id": "outline-entry-96922bb8317fb07c",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 1,
+      "label": "Nutzen von Beziehungen zwischen maßstäblich veränderten ebenen geometrischen Objekten, um Maße zu ermitteln (z. B. Rechnen mit Maßstäben)"
+    },
+    {
+      "id": "outline-entry-04ceba1a2c494592",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 2,
+      "label": "Berechnen des Umfangs von beliebigen geradlinig begrenzten Figuren, Kreisen und Kreisteilen (auch unter Verwendung von Pi)"
+    },
+    {
+      "id": "outline-entry-faafb85fdd23d26c",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 3,
+      "label": "Berechnen des Flächeninhalts von Dreiecken, Vierecken, Kreisen auf der Basis von Zerlegungen und Ergänzungen (auch mithilfe von Formelsammlungen)"
+    },
+    {
+      "id": "outline-entry-2fdad2c7fe2f2cd3",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 4,
+      "label": "Begründen der Flächeninhaltsformeln für Parallelogramme und Dreiecke nach dem Prinzip „Grundseite mal Höhe“ auf der Basis von Zerlegungen und Ergänzungen"
+    },
+    {
+      "id": "outline-entry-e95fb8f57d5bdaf9",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 5,
+      "label": "Berechnen des Volumens von geraden Prismen und Kreiszylindern nach dem Prinzip „Grundfläche mal Höhe“ und des Oberflächeninhalts nach dem Prinzip „Addition der Teilflächeninhalte“"
+    },
+    {
+      "id": "outline-entry-4fdc79d6d80c7457",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 6,
+      "label": "Durchführen von Berechnungen und Bewerten der Ergebnisse sowie des gewählten Weges in Bezug auf die Sachsituation"
+    },
+    {
+      "id": "outline-entry-e904460a4723f7f5",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 7,
+      "label": "Angeben von Rechenergebnissen in sinnvoller Genauigkeit"
+    },
+    {
+      "id": "outline-entry-0bb73f3eb1d88bee",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 8,
+      "label": "Verwenden des Satzes von Pythagoras zur Berechnung von Streckenlängen in rechtwinkligen Dreiecken (auch an Körpern und mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-1976abff618b0307",
+      "parent": "outline-entry-f7c3fe46248a3b75",
+      "position": 9,
+      "label": "Verwenden der Umkehrung des Satzes des Pythagoras zur Identifizierung von rechtwinkligen Dreiecken"
+    },
+    {
+      "id": "outline-entry-66b26971ea11b5fa",
+      "parent": "outline-entry-8b893c767b0bf602",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-e99aaba67954f8d3",
+      "parent": "outline-entry-66b26971ea11b5fa",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-14811b2d2ca4319f",
+      "parent": "outline-entry-e99aaba67954f8d3",
+      "position": 0,
+      "label": "Erkennen und Beschreiben geometrischer Strukturen in der Umwelt und im Modell"
+    },
+    {
+      "id": "outline-entry-90e2135dbb7ae5e6",
+      "parent": "outline-entry-e99aaba67954f8d3",
+      "position": 1,
+      "label": "Beschreiben weiterer Eigenschaften der Dreiecksarten (z. B. Symmetrie)"
+    },
+    {
+      "id": "outline-entry-26d63ce8321f79d9",
+      "parent": "outline-entry-e99aaba67954f8d3",
+      "position": 2,
+      "label": "Beschreiben von Eigenschaften (auch Größenangaben) von geraden Prismen und Zylindern"
+    },
+    {
+      "id": "outline-entry-563724c8f9528843",
+      "parent": "outline-entry-e99aaba67954f8d3",
+      "position": 3,
+      "label": "Beschreiben besonderer Linien in Dreiecken und Körpern (z. B. Höhe, Seitenhalbierende, Mittelsenkrechte)"
+    },
+    {
+      "id": "outline-entry-980b361307321fdd",
+      "parent": "outline-entry-66b26971ea11b5fa",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-46b38ab41a458296",
+      "parent": "outline-entry-980b361307321fdd",
+      "position": 0,
+      "label": "Untersuchen und Beschreiben der Größenbeziehungen in ebenen geometrischen Figuren (auch Innenwinkelsumme von Vielecken)"
+    },
+    {
+      "id": "outline-entry-6ee292cae129b42b",
+      "parent": "outline-entry-980b361307321fdd",
+      "position": 1,
+      "label": "Beschreiben von Lage- und Größenbeziehungen geometrischer Objekte (auch unter Nutzung des Satzes von Thales und des Satzes von Pythagoras)"
+    },
+    {
+      "id": "outline-entry-a5cc2adc4c1b1f68",
+      "parent": "outline-entry-980b361307321fdd",
+      "position": 2,
+      "label": "Nutzen von Lage- und Größenbeziehungen zum Formulieren von Aussagen zur Lösbarkeit bei der Konstruktion von Dreiecken (z. B. mithilfe der Dreiecksungleichung)"
+    },
+    {
+      "id": "outline-entry-b180ee8046311b9a",
+      "parent": "outline-entry-66b26971ea11b5fa",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-80ed9f1ed6ad623a",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 0,
+      "label": "Herstellen von Modellen gerader geometrischer Körper (auch Kreiszylinder)"
+    },
+    {
+      "id": "outline-entry-62e469b5ac81b57f",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 1,
+      "label": "Zeichnen von Figuren im Koordinatensystem (vier Quadranten, auch mithilfe von dynamischer Geometriesoftware)"
+    },
+    {
+      "id": "outline-entry-bb4911f9837cf4fc",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 2,
+      "label": "Zeichnen von Netzen und Schrägbildern gerader Prismen (auch mithilfe von dynamischer Geometriesoftware)"
+    },
+    {
+      "id": "outline-entry-b8290b28faf2d644",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 3,
+      "label": "Skizzieren von Netzen und Schrägbildern von Kreiszylindern"
+    },
+    {
+      "id": "outline-entry-478b99312c8cedf1",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 4,
+      "label": "Konstruieren zueinander paralleler bzw. senkrechter Geraden, von Mittelsenkrechten unter Verwendung von Geodreieck und Zirkel"
+    },
+    {
+      "id": "outline-entry-e53029d72a912290",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 5,
+      "label": "Konstruieren von Mittelsenkrechten, Höhen und Seitenhalbierenden in Dreiecken"
+    },
+    {
+      "id": "outline-entry-4d0cf24b675c7870",
+      "parent": "outline-entry-b180ee8046311b9a",
+      "position": 6,
+      "label": "Konstruieren von Dreiecken nach den Kongruenzsätzen"
+    },
+    {
+      "id": "outline-entry-c1006a056f3aba9c",
+      "parent": "outline-entry-66b26971ea11b5fa",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-bf04ec2a5d230bd6",
+      "parent": "outline-entry-c1006a056f3aba9c",
+      "position": 0,
+      "label": "Erkennen und Benennen kongruenter und ähnlicher ebener geometrischer Objekte anhand ihrer Eigenschaften"
+    },
+    {
+      "id": "outline-entry-f8582c9f6af3c558",
+      "parent": "outline-entry-c1006a056f3aba9c",
+      "position": 1,
+      "label": "Beschreiben der Eigenschaften (auch Längenverhältnisse) von Kongruenz- und Ähnlichkeitsabbildungen"
+    },
+    {
+      "id": "outline-entry-702f9ad5fb64c692",
+      "parent": "outline-entry-66b26971ea11b5fa",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-e9012f5dffc22350",
+      "parent": "outline-entry-702f9ad5fb64c692",
+      "position": 0,
+      "label": "Zeichnen von kongruenten sowie maßstäblich vergrößerten und verkleinerten ebenen Figuren zu vorgegebenen ebenen Figuren (auch mithilfe von dynamischer Geometriesoftware)"
+    },
+    {
+      "id": "outline-entry-5a43fbcc97197143",
+      "parent": "outline-entry-8b893c767b0bf602",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-1567786df9201c44",
+      "parent": "outline-entry-5a43fbcc97197143",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-75a5c6652a3fac7b",
+      "parent": "outline-entry-1567786df9201c44",
+      "position": 0,
+      "label": "Darstellen von außer- und innermathematischen Sachverhalten (auch im Zahlenbereich der rationalen Zahlen) durch Terme, lineare Gleichungen und Verhältnisgleichungen"
+    },
+    {
+      "id": "outline-entry-6d9a0f2388d2a93f",
+      "parent": "outline-entry-1567786df9201c44",
+      "position": 1,
+      "label": "Variablen (auch als Parameter) verwenden und deren Bedeutung erklären (z. B. in Formeln und bei der Fortsetzung von Folgen)"
+    },
+    {
+      "id": "outline-entry-e68709a0058be9bf",
+      "parent": "outline-entry-1567786df9201c44",
+      "position": 2,
+      "label": "Angeben von passenden Situationen und grafischen Darstellungen zu vorgegeben Termen und Gleichungen (auch im Zahlenbereich der rationalen Zahlen)"
+    },
+    {
+      "id": "outline-entry-5b4f8f0d5412c9dd",
+      "parent": "outline-entry-5a43fbcc97197143",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-5765ada93cfc0b02",
+      "parent": "outline-entry-5b4f8f0d5412c9dd",
+      "position": 0,
+      "label": "Nutzen von Kommutativ- und Assoziativgesetz zum äquivalenten Umformen von Termen (auch im Zahlbereich der rationalen Zahlen)"
+    },
+    {
+      "id": "outline-entry-6a1983198a0aab3e",
+      "parent": "outline-entry-5b4f8f0d5412c9dd",
+      "position": 1,
+      "label": "Begründen von Gleichungsumformungen"
+    },
+    {
+      "id": "outline-entry-9b577fb8055c54d5",
+      "parent": "outline-entry-5b4f8f0d5412c9dd",
+      "position": 2,
+      "label": "Lösen linearer Gleichungen durch systematisches Probieren, grafisch und durch Äquivalenzumformungen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-f98154f6ccb9b410",
+      "parent": "outline-entry-5b4f8f0d5412c9dd",
+      "position": 3,
+      "label": "Lösen von Verhältnisgleichungen (auch Umstellen von Formeln)"
+    },
+    {
+      "id": "outline-entry-8eb5284f65334f3a",
+      "parent": "outline-entry-5b4f8f0d5412c9dd",
+      "position": 4,
+      "label": "Prüfen einer Lösung (auch durch Einsetzen in die Ausgangsgleichung)"
+    },
+    {
+      "id": "outline-entry-2799b350d56e2451",
+      "parent": "outline-entry-5b4f8f0d5412c9dd",
+      "position": 5,
+      "label": "Untersuchen von Fragen der Lösbarkeit und der Lösungsvielfalt von linearen Gleichungen und Formulierung diesbezüglicher Aussagen"
+    },
+    {
+      "id": "outline-entry-b3642c464cde59db",
+      "parent": "outline-entry-5a43fbcc97197143",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-76bd752f32302339",
+      "parent": "outline-entry-b3642c464cde59db",
+      "position": 0,
+      "label": "Beschreiben, Analysieren, Interpretieren und Vergleichen von Eigenschaften von Zuordnungen und Unterscheidung zwischen direkt und indirekt proportionalen Zuordnungen (auch in Alltagssituationen)"
+    },
+    {
+      "id": "outline-entry-4e7ccdc573ee46d7",
+      "parent": "outline-entry-5a43fbcc97197143",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-a8b4c7941a0993d5",
+      "parent": "outline-entry-4e7ccdc573ee46d7",
+      "position": 0,
+      "label": "Darstellen von Zuordnungen im Koordinatensystem (auch 4 Quadranten)"
+    },
+    {
+      "id": "outline-entry-d5eaff6631b7b27c",
+      "parent": "outline-entry-4e7ccdc573ee46d7",
+      "position": 1,
+      "label": "Übersetzen zwischen symbolischer, sprachlicher, tabellarischer und grafischer Form von direkt proportionalen und indirekt proportionalen Zuordnungen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-1f426e5e5d8ab8b0",
+      "parent": "outline-entry-5a43fbcc97197143",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften funktionaler Zusammenhänge nutzen"
+    },
+    {
+      "id": "outline-entry-79171a41ac5a2ae6",
+      "parent": "outline-entry-1f426e5e5d8ab8b0",
+      "position": 0,
+      "label": "Berechnen von Größen in direkt und indirekt proportionalen Zuordnungen (auch unter Verwendung von Verhältnisgleichungen) in außer- und innermathematischen Kontexten (auch Maßstab und Prozentrechnung, auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-78cc5c024b9ed192",
+      "parent": "outline-entry-8b893c767b0bf602",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-bec172a86eccbd1e",
+      "parent": "outline-entry-78cc5c024b9ed192",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-eb6792fa15ade123",
+      "parent": "outline-entry-bec172a86eccbd1e",
+      "position": 0,
+      "label": "Planen und Durchführen von statistischen Erhebungen nach vorgegebenen Fragestellungen, Merkmalen, Stichproben"
+    },
+    {
+      "id": "outline-entry-89eed09d2fc7e386",
+      "parent": "outline-entry-bec172a86eccbd1e",
+      "position": 1,
+      "label": "Simulationen von zufälligen Vorgängen zur Erstellung von Datensammlungen"
+    },
+    {
+      "id": "outline-entry-2f2d1aa0c4120f92",
+      "parent": "outline-entry-78cc5c024b9ed192",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-a2bb16b5e2ffc721",
+      "parent": "outline-entry-2f2d1aa0c4120f92",
+      "position": 0,
+      "label": "Darstellen von Daten (auch prozentuale Angaben) in Diagrammen (auch Kreisdiagramme)"
+    },
+    {
+      "id": "outline-entry-e02ac65c1235b987",
+      "parent": "outline-entry-2f2d1aa0c4120f92",
+      "position": 1,
+      "label": "Vergleichen von Diagrammarten"
+    },
+    {
+      "id": "outline-entry-354cd554293a417d",
+      "parent": "outline-entry-78cc5c024b9ed192",
+      "position": 2,
+      "label": "Daten: statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-b5b95d7fac962fd1",
+      "parent": "outline-entry-354cd554293a417d",
+      "position": 0,
+      "label": "Ermitteln und Vergleichen von arithmetischem Mittel, Modalwert (häufigster Wert) und Median (Zentralwert) in verschiedenen Darstellungsformen"
+    },
+    {
+      "id": "outline-entry-b2511ec7facacb93",
+      "parent": "outline-entry-354cd554293a417d",
+      "position": 1,
+      "label": "Ermitteln und Vergleichen von absoluter und relativer Häufigkeit (auch in Prozent)"
+    },
+    {
+      "id": "outline-entry-cf0bd47d01b9176a",
+      "parent": "outline-entry-78cc5c024b9ed192",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-176be27a8e4be82a",
+      "parent": "outline-entry-cf0bd47d01b9176a",
+      "position": 0,
+      "label": "systematisches Durcharbeiten und Begründen der Vollständigkeit einer Lösung zu kombinatorischen Fragestellungen (auch mithilfe von Baumdiagrammen)"
+    },
+    {
+      "id": "outline-entry-134223d356f736a0",
+      "parent": "outline-entry-78cc5c024b9ed192",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-a9c02c48cf8b2aaf",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 0,
+      "label": "Angeben der Ergebnismenge"
+    },
+    {
+      "id": "outline-entry-25b42e6db0d0bfb9",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 1,
+      "label": "Zusammenfassen von Ergebnissen bei Zufallsexperimenten zu Ereignissen"
+    },
+    {
+      "id": "outline-entry-7726e511d1808d2b",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 2,
+      "label": "Untersuchen der relativen Häufigkeiten von Ereignissen in Zufallsexperimenten (auch zweistufige) (auch mithilfe von Simulationen und digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-8a0bdb69a6f11bb2",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 3,
+      "label": "Nutzen des Gesetzes der großen Zahlen zur Erklärung des Wahrscheinlichkeitsbegriffs"
+    },
+    {
+      "id": "outline-entry-e6b6ff18a7cc7cc7",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 4,
+      "label": "Begründen der Annahme der Gleichwahrscheinlichkeit von Ergebnissen, z. B. aufgrund von Symmetrien (Regel von Laplace)"
+    },
+    {
+      "id": "outline-entry-f29c95f68426f7d6",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 5,
+      "label": "Berechnen von Wahrscheinlichkeiten von Ereignissen mit der Summenregel"
+    },
+    {
+      "id": "outline-entry-7de9fbbcd1f29b93",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 6,
+      "label": "Vorhersage von relativen Häufigkeiten auf der Grundlage von berechneten Wahrscheinlichkeiten"
+    },
+    {
+      "id": "outline-entry-534ac0c1d07b27b6",
+      "parent": "outline-entry-134223d356f736a0",
+      "position": 7,
+      "label": "Vergleichen von theoretisch ermittelten Wahrscheinlichkeiten mit empirischen Beobachtungen"
+    },
+    {
+      "id": "outline-entry-29c8e7f260965ec7",
+      "parent": null,
+      "position": 5,
+      "label": "Niveaustufe F",
+      "short": "F"
+    },
+    {
+      "id": "outline-entry-bf4ebbd0545a897b",
+      "parent": "outline-entry-29c8e7f260965ec7",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-8bd58bc9d05a4f13",
+      "parent": "outline-entry-bf4ebbd0545a897b",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-c395894acf12861c",
+      "parent": "outline-entry-8bd58bc9d05a4f13",
+      "position": 0,
+      "label": "Darstellen von Potenzen, insbesondere Zehnerpotenzen mit natürlichem Exponenten"
+    },
+    {
+      "id": "outline-entry-a5f4db9f62f7a0cf",
+      "parent": "outline-entry-8bd58bc9d05a4f13",
+      "position": 1,
+      "label": "Darstellen von rationalen Zahlen (auch mithilfe von Zehnerpotenzen mit natürlichen Exponenten)"
+    },
+    {
+      "id": "outline-entry-36cbf08af5e8feb1",
+      "parent": "outline-entry-bf4ebbd0545a897b",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-0c8e1bc028f07d9b",
+      "parent": "outline-entry-36cbf08af5e8feb1",
+      "position": 0,
+      "label": "Vergleichen und Ordnen von rationalen Zahlen (auch Potenzen mit natürlichen Exponenten)"
+    },
+    {
+      "id": "outline-entry-012a3b678f3be497",
+      "parent": "outline-entry-36cbf08af5e8feb1",
+      "position": 1,
+      "label": "Runden von rationalen Zahlen (auch in Potenzschreibweise)"
+    },
+    {
+      "id": "outline-entry-784f3cd8341382bf",
+      "parent": "outline-entry-bf4ebbd0545a897b",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-81c57dd54789edd3",
+      "parent": "outline-entry-784f3cd8341382bf",
+      "position": 0,
+      "label": "Beschreiben der Beziehung der Menge der rationalen Zahlen zu allen bereits bekannten Zahlenbereichen"
+    },
+    {
+      "id": "outline-entry-ee3a6d723cd73260",
+      "parent": "outline-entry-bf4ebbd0545a897b",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-769c42b3ae1c1f06",
+      "parent": "outline-entry-ee3a6d723cd73260",
+      "position": 0,
+      "label": "Darstellen und Beschreiben von Potenzen mit natürlichem Exponenten als fortgesetzte Multiplikation"
+    },
+    {
+      "id": "outline-entry-7eb586c4626fd992",
+      "parent": "outline-entry-ee3a6d723cd73260",
+      "position": 1,
+      "label": "Beschreiben von Quadrat- und Kubikwurzel als Umkehrung der Potenzschreibweise"
+    },
+    {
+      "id": "outline-entry-6652c8a54a8df591",
+      "parent": "outline-entry-bf4ebbd0545a897b",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-d0805387b2ac6b49",
+      "parent": "outline-entry-6652c8a54a8df591",
+      "position": 0,
+      "label": "Nutzen, Darstellen und Beschreiben von Strategien und Gesetzen bei der Prozentrechnung (auch im Zusammenhang mit Rabatt und Zinsen, auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-d15824dfc7a05071",
+      "parent": "outline-entry-6652c8a54a8df591",
+      "position": 1,
+      "label": "Überschlagen, Abschätzen und Überprüfen von Rechenergebnissen im Bereich der rationalen Zahlen (auch im Zusammenhang mit der Prozentrechnung)"
+    },
+    {
+      "id": "outline-entry-7315dbd81884e7d3",
+      "parent": "outline-entry-29c8e7f260965ec7",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-944d4887dbf1f3a7",
+      "parent": "outline-entry-7315dbd81884e7d3",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-68539533dcfb3160",
+      "parent": "outline-entry-944d4887dbf1f3a7",
+      "position": 0,
+      "label": "situationsangemessenes Verwenden von Größen und ihren Einheiten (auch unter Nutzung der Zehnerpotenzen zur Beschreibung von Einheitenvorsätzen von Milli bis Kilo)"
+    },
+    {
+      "id": "outline-entry-0bf998c78dc27a2f",
+      "parent": "outline-entry-944d4887dbf1f3a7",
+      "position": 1,
+      "label": "Umwandeln und Ordnen von Einheiten bekannter Größen und Darstellen in unterschiedlichen Schreibweisen (auch unter Nutzung der Zehnerpotenzen zur Beschreibung von Einheitenvorsätzen)"
+    },
+    {
+      "id": "outline-entry-8a8481a0ae2d1849",
+      "parent": "outline-entry-944d4887dbf1f3a7",
+      "position": 2,
+      "label": "Nutzung der Zusammenhänge zum Umrechnen von Einheiten (auch unter Nutzung von Zehnerpotenzen)"
+    },
+    {
+      "id": "outline-entry-a4994afcd73410be",
+      "parent": "outline-entry-7315dbd81884e7d3",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-f82f01077a881545",
+      "parent": "outline-entry-a4994afcd73410be",
+      "position": 0,
+      "label": "Bestimmen von Größen, besonders in berufsorientierten Kontexten"
+    },
+    {
+      "id": "outline-entry-558ba657135fd04d",
+      "parent": "outline-entry-a4994afcd73410be",
+      "position": 1,
+      "label": "Angeben und Schätzen von Größen mit sinnvoller Genauigkeit, besonders in berufsorientierten Kontexten"
+    },
+    {
+      "id": "outline-entry-1b5217c8b63b1c40",
+      "parent": "outline-entry-7315dbd81884e7d3",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-1dc9bfbb5f6d2e18",
+      "parent": "outline-entry-1b5217c8b63b1c40",
+      "position": 0,
+      "label": "Vertiefen der Kompetenzen zum Rechnen mit Größen im Zusammenhang mit berufsorientierten Kontexten"
+    },
+    {
+      "id": "outline-entry-7595dea855a1a1aa",
+      "parent": "outline-entry-1b5217c8b63b1c40",
+      "position": 1,
+      "label": "Berechnen des Flächeninhaltes von aus Dreiecken, Vierecken und Kreisen zusammengesetzten ebenen Figuren auf der Basis von Zerlegungen und Ergänzungen (auch mithilfe von Formelsammlungen)"
+    },
+    {
+      "id": "outline-entry-80654ce76e0d25a3",
+      "parent": "outline-entry-1b5217c8b63b1c40",
+      "position": 2,
+      "label": "Berechnen von Volumen und Oberflächeninhalt von Körpern (auch von geraden quadratischen Pyramiden, auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-8bd8c718c1706d26",
+      "parent": "outline-entry-1b5217c8b63b1c40",
+      "position": 3,
+      "label": "Berechnen des Volumens zusammengesetzter Körper unter Verwendung des Zerlegungs- und Ergänzungsprinzips"
+    },
+    {
+      "id": "outline-entry-a9c37d9ebb960960",
+      "parent": "outline-entry-1b5217c8b63b1c40",
+      "position": 4,
+      "label": "kritisches Bewerten von Rechenergebnissen sowie Angabe von Rechenergebnissen mit sinnvoller Genauigkeit im Zusammenhang mit berufsorientierten Kontexten"
+    },
+    {
+      "id": "outline-entry-40d14deaf8f2cd03",
+      "parent": "outline-entry-29c8e7f260965ec7",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-63f238fc554c0a04",
+      "parent": "outline-entry-40d14deaf8f2cd03",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-4664f2bb2f7e1e33",
+      "parent": "outline-entry-63f238fc554c0a04",
+      "position": 0,
+      "label": "Erkennen, Benennen und Beschreiben von geometrischen Objekten in der Umwelt und am Modell (auch Teilkörper und -flächen in zusammengesetzten Körpern und Flächen)"
+    },
+    {
+      "id": "outline-entry-87366453f9e16e07",
+      "parent": "outline-entry-63f238fc554c0a04",
+      "position": 1,
+      "label": "Beschreiben von Eigenschaften (auch Größenangaben) geometrischer Flächen und Körper und deren Zusammensetzungen (auch gerade quadratische Pyramiden)"
+    },
+    {
+      "id": "outline-entry-85b1fa8332e491b9",
+      "parent": "outline-entry-40d14deaf8f2cd03",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-14e192c5199580a3",
+      "parent": "outline-entry-85b1fa8332e491b9",
+      "position": 0,
+      "label": "Beschreiben und Nutzen von Lage- und Größenbeziehungen innerhalb von ebenen und räumlichen geometrischen Objekten und deren Zusammensetzungen (auch gerade quadratische Pyramiden) zum Berechnen von Längen, Flächeninhalten und Volumina"
+    },
+    {
+      "id": "outline-entry-3d25c1e0741cbd52",
+      "parent": "outline-entry-40d14deaf8f2cd03",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-8ccc7f323a5020bf",
+      "parent": "outline-entry-3d25c1e0741cbd52",
+      "position": 0,
+      "label": "Herstellen von Modellen geometrischer Körper (auch von geraden quadratischen Pyramiden)"
+    },
+    {
+      "id": "outline-entry-a0533ba003b0ea32",
+      "parent": "outline-entry-3d25c1e0741cbd52",
+      "position": 1,
+      "label": "Zeichnen von Netzen und Schrägbildern geometrischer Körper (auch von geraden quadratischen Pyramiden)"
+    },
+    {
+      "id": "outline-entry-40b67f5e7a76bee9",
+      "parent": "outline-entry-3d25c1e0741cbd52",
+      "position": 2,
+      "label": "Verwenden dynamischer Geometriesoftware zur Konstruktion von ebenen Figuren"
+    },
+    {
+      "id": "outline-entry-73f4cd932770ff8c",
+      "parent": "outline-entry-40d14deaf8f2cd03",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-56969f6b588ede86",
+      "parent": "outline-entry-73f4cd932770ff8c",
+      "position": 0,
+      "label": "Vertiefen und Anwenden der Kenntnisse über Abbildungen zum Lösen von entsprechenden Aufgaben, z. B. im berufsvorbereitenden Kontext"
+    },
+    {
+      "id": "outline-entry-6307d9ed135faa3d",
+      "parent": "outline-entry-40d14deaf8f2cd03",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-540325b40365f793",
+      "parent": "outline-entry-6307d9ed135faa3d",
+      "position": 0,
+      "label": "Anwenden der Fertigkeiten beim Zeichnen von Abbildungen zum Lösen von entsprechenden Aufgaben, z. B. im berufsvorbereitenden Kontext"
+    },
+    {
+      "id": "outline-entry-07c89f7250603fef",
+      "parent": "outline-entry-6307d9ed135faa3d",
+      "position": 1,
+      "label": "Nutzen von Geometriesoftware zum Konstruieren von Abbildungen"
+    },
+    {
+      "id": "outline-entry-3ee6395fb0f66c40",
+      "parent": "outline-entry-29c8e7f260965ec7",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-ff7ccb9fe59201b7",
+      "parent": "outline-entry-3ee6395fb0f66c40",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-47eee7af0f3ab8bf",
+      "parent": "outline-entry-ff7ccb9fe59201b7",
+      "position": 0,
+      "label": "Darstellen von außer- und innermathematischen Sachverhalten durch Terme, Gleichungen und lineare Gleichungssysteme mit zwei Variablen"
+    },
+    {
+      "id": "outline-entry-2d81d5146f98d551",
+      "parent": "outline-entry-ff7ccb9fe59201b7",
+      "position": 1,
+      "label": "Variablen verwenden (auch verschiedene Variablen in linearen Gleichungssystemen)"
+    },
+    {
+      "id": "outline-entry-aca48870e90f0b3f",
+      "parent": "outline-entry-ff7ccb9fe59201b7",
+      "position": 2,
+      "label": "Angeben von passenden Situationen und grafischen Darstellungen zu vorgegeben Termen, Gleichungen und linearen Gleichungssystemen mit zwei Variablen"
+    },
+    {
+      "id": "outline-entry-7c543294f740383f",
+      "parent": "outline-entry-3ee6395fb0f66c40",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-da52a8dda24c96f8",
+      "parent": "outline-entry-7c543294f740383f",
+      "position": 0,
+      "label": "Nutzen von Rechengesetzen zum äquivalenten Umformen von Termen (auch Distributivgesetz zum Ausmultiplizieren von Summen)"
+    },
+    {
+      "id": "outline-entry-99ff81e47c599ee8",
+      "parent": "outline-entry-7c543294f740383f",
+      "position": 1,
+      "label": "Lösen von linearen Gleichungen (auch mit Klammern) und Verhältnisgleichungen"
+    },
+    {
+      "id": "outline-entry-73a20eaa3c1e0b31",
+      "parent": "outline-entry-7c543294f740383f",
+      "position": 2,
+      "label": "Lösen linearer Gleichungssysteme mit zwei Variablen (grafisch und durch systematisches Probieren, auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-0a1efedf152e1853",
+      "parent": "outline-entry-7c543294f740383f",
+      "position": 3,
+      "label": "Untersuchen der Lösbarkeit und der Lösungsvielfalt von Gleichungen und linearen Gleichungssystemen mit zwei Variablen (z. B. grafisch) und Formulierung diesbezüglicher Aussagen und Begründungen"
+    },
+    {
+      "id": "outline-entry-893b65bd40970770",
+      "parent": "outline-entry-3ee6395fb0f66c40",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-709b972cc430a70b",
+      "parent": "outline-entry-893b65bd40970770",
+      "position": 0,
+      "label": "Beschreiben, Analysieren, Interpretieren und Vergleichen von linearen Zusammenhängen und ihrer Darstellungen in Alltagssituationen"
+    },
+    {
+      "id": "outline-entry-dc73f0d066d1e0b0",
+      "parent": "outline-entry-893b65bd40970770",
+      "position": 1,
+      "label": "Bestimmen und Beschreiben von Merkmalen linearer Funktionen der Form y = ax + b (Steigung, Änderungsrate, Nullstelle, y-Achsenabschnitt, Einfluss der Parameter auf den Verlauf des Graphen), auch mithilfe von digitalen Mathematikwerkzeugen"
+    },
+    {
+      "id": "outline-entry-edc3a899cb9b65f1",
+      "parent": "outline-entry-3ee6395fb0f66c40",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-522165a7a1c89d49",
+      "parent": "outline-entry-edc3a899cb9b65f1",
+      "position": 0,
+      "label": "Darstellen von Zuordnungen und linearen Funktionen im Koordinatensystem"
+    },
+    {
+      "id": "outline-entry-fb129000f62e3465",
+      "parent": "outline-entry-edc3a899cb9b65f1",
+      "position": 1,
+      "label": "Übersetzen zwischen sprachlicher, tabellarischer und grafischer Form sowie Funktionsgleichung von linearen Funktionen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-49d57db7387e82fd",
+      "parent": "outline-entry-3ee6395fb0f66c40",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften funktionaler Zusammenhänge nutzen"
+    },
+    {
+      "id": "outline-entry-b4edafb868af9dd7",
+      "parent": "outline-entry-49d57db7387e82fd",
+      "position": 0,
+      "label": "Ermitteln und Nutzen von ausgewählten Punkten linearer Funktionen"
+    },
+    {
+      "id": "outline-entry-0c95cfe829690197",
+      "parent": "outline-entry-29c8e7f260965ec7",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-d07ac21a570a79b2",
+      "parent": "outline-entry-0c95cfe829690197",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-05bbd138cfc049f3",
+      "parent": "outline-entry-d07ac21a570a79b2",
+      "position": 0,
+      "label": "Finden geeigneter Fragestellungen und geeigneter Stichproben für statistische Erhebungen"
+    },
+    {
+      "id": "outline-entry-044b902e71f3266d",
+      "parent": "outline-entry-d07ac21a570a79b2",
+      "position": 1,
+      "label": "Auswahl geeigneter Merkmale"
+    },
+    {
+      "id": "outline-entry-8a3284a784bfd441",
+      "parent": "outline-entry-d07ac21a570a79b2",
+      "position": 2,
+      "label": "Durchführen von gemeinsam geplanten statistischen Erhebungen"
+    },
+    {
+      "id": "outline-entry-612bdbc3485e0f6a",
+      "parent": "outline-entry-0c95cfe829690197",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-e6e1f676d1275020",
+      "parent": "outline-entry-612bdbc3485e0f6a",
+      "position": 0,
+      "label": "Darstellen von Daten (auch in Klassen eingeteilt) in Diagrammen (auch Boxplots und Histogramme), auch unter Verwendung digitaler Mathematikwerkzeuge, z. B. Tabellenkalkulation"
+    },
+    {
+      "id": "outline-entry-cf6ca48b0c42d19a",
+      "parent": "outline-entry-612bdbc3485e0f6a",
+      "position": 1,
+      "label": "Vergleichen verschiedener Darstellungsformen (auch Boxplots)"
+    },
+    {
+      "id": "outline-entry-b186c02034ff6ad3",
+      "parent": "outline-entry-0c95cfe829690197",
+      "position": 2,
+      "label": "Daten: statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-b0122404ca5378a9",
+      "parent": "outline-entry-b186c02034ff6ad3",
+      "position": 0,
+      "label": "Lesen, Verstehen und Beschreiben von Darstellungen statistischer Erhebungen aus dem Alltag"
+    },
+    {
+      "id": "outline-entry-c941a268676cc38c",
+      "parent": "outline-entry-0c95cfe829690197",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-cffd6d64c44554cd",
+      "parent": "outline-entry-c941a268676cc38c",
+      "position": 0,
+      "label": "Vertiefen und Anwenden der erworbenen Kompetenzen auf weitere kombinatorische Fragestellungen"
+    },
+    {
+      "id": "outline-entry-59096905b9b9d8c9",
+      "parent": "outline-entry-0c95cfe829690197",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-1ecb796d5d084c1c",
+      "parent": "outline-entry-59096905b9b9d8c9",
+      "position": 0,
+      "label": "Vertiefen und Anwenden der erworbenen Kompetenzen auf weitere Zufallsexperimente"
+    },
+    {
+      "id": "outline-entry-4ce2de5a81203fd7",
+      "parent": null,
+      "position": 6,
+      "label": "Niveaustufe G",
+      "short": "G"
+    },
+    {
+      "id": "outline-entry-09efdf0fdf7abf9e",
+      "parent": "outline-entry-4ce2de5a81203fd7",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-85c2a25453d38889",
+      "parent": "outline-entry-09efdf0fdf7abf9e",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-f7c8907b3f2ac61e",
+      "parent": "outline-entry-85c2a25453d38889",
+      "position": 0,
+      "label": "Nennen von Pi und einiger Quadratwurzeln natürlicher Zahlen als Beispiele für irrationale Zahlen"
+    },
+    {
+      "id": "outline-entry-3cfba430f96b766b",
+      "parent": "outline-entry-85c2a25453d38889",
+      "position": 1,
+      "label": "Angeben von Näherungswerten für reelle Zahlen"
+    },
+    {
+      "id": "outline-entry-18e5b2551a424fcf",
+      "parent": "outline-entry-09efdf0fdf7abf9e",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-f2ba39a7a4242143",
+      "parent": "outline-entry-18e5b2551a424fcf",
+      "position": 0,
+      "label": "Vergleichen und Ordnen von reellen Zahlen über Näherungswerte"
+    },
+    {
+      "id": "outline-entry-233648b07a0b6d5c",
+      "parent": "outline-entry-18e5b2551a424fcf",
+      "position": 1,
+      "label": "sachgerechtes Runden von reellen Zahlen"
+    },
+    {
+      "id": "outline-entry-102e37ae7a129efa",
+      "parent": "outline-entry-09efdf0fdf7abf9e",
+      "position": 2,
+      "label": "Zahlvorstellungen: Zahlbeziehungen beschreiben"
+    },
+    {
+      "id": "outline-entry-a85384f0bc5514f2",
+      "parent": "outline-entry-102e37ae7a129efa",
+      "position": 0,
+      "label": "Untersuchen und Beschreiben der Teilmengenbeziehungen aller bisher bekannten Zahlenbereiche"
+    },
+    {
+      "id": "outline-entry-eeb5b2edc1202dae",
+      "parent": "outline-entry-102e37ae7a129efa",
+      "position": 1,
+      "label": "Erweitern der bisher behandelten Zahlenbereiche auf die reellen Zahlen"
+    },
+    {
+      "id": "outline-entry-8e91840778c3ee48",
+      "parent": "outline-entry-09efdf0fdf7abf9e",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-fa53abc98171dd87",
+      "parent": "outline-entry-8e91840778c3ee48",
+      "position": 0,
+      "label": "Wechseln der Darstellungsform für Ausdrücke der Form a⁻ⁿ = 1/aⁿ"
+    },
+    {
+      "id": "outline-entry-6787148036583f89",
+      "parent": "outline-entry-8e91840778c3ee48",
+      "position": 1,
+      "label": "Erklären des Zusammenhangs zwischen Potenzieren und Radizieren"
+    },
+    {
+      "id": "outline-entry-7ad969316b6ddc0f",
+      "parent": "outline-entry-09efdf0fdf7abf9e",
+      "position": 4,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-468f4b5399488b22",
+      "parent": "outline-entry-7ad969316b6ddc0f",
+      "position": 0,
+      "label": "Prüfen und Übertragen der bekannten operativen Strategien und Verfahren auf das Rechnen mit reellen Zahlen"
+    },
+    {
+      "id": "outline-entry-fdb97bdff63ffc3b",
+      "parent": "outline-entry-7ad969316b6ddc0f",
+      "position": 1,
+      "label": "Nutzen des Zusammenhangs a⁻ⁿ = 1/aⁿ, um Potenzen mit negativen Exponenten auf bekannte Strukturen zurückzuführen"
+    },
+    {
+      "id": "outline-entry-44216309dc8f8504",
+      "parent": "outline-entry-7ad969316b6ddc0f",
+      "position": 2,
+      "label": "Nutzen, Darstellen und Beschreiben der Potenzgesetze für Potenzen mit ganzzahligen Exponenten"
+    },
+    {
+      "id": "outline-entry-eafb41bdacb31e35",
+      "parent": "outline-entry-7ad969316b6ddc0f",
+      "position": 3,
+      "label": "Ausführen von Rechnungen und Überschlagsrechnungen im Kopf unter Nutzung von Rechengesetzen zum vorteilhaften Rechnen (auch im Bereich der reellen Zahlen)"
+    },
+    {
+      "id": "outline-entry-ec4142c002f71386",
+      "parent": "outline-entry-4ce2de5a81203fd7",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-0d08d12e58591a00",
+      "parent": "outline-entry-ec4142c002f71386",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-b8b22c8c431e5678",
+      "parent": "outline-entry-0d08d12e58591a00",
+      "position": 0,
+      "label": "situationsangemessenes Nutzen von Einheiten zu Größen (auch bei sehr großen und sehr kleinen Größenangaben)"
+    },
+    {
+      "id": "outline-entry-d14530b4740d335e",
+      "parent": "outline-entry-0d08d12e58591a00",
+      "position": 1,
+      "label": "Erweiterung der Nutzung der Zehnerpotenzen zur Beschreibung von Einheitenvorsätzen von Nano bis Tera im Anwendungsbezug"
+    },
+    {
+      "id": "outline-entry-17838e58b62a7522",
+      "parent": "outline-entry-0d08d12e58591a00",
+      "position": 2,
+      "label": "Systematisierung der bisherigen Kenntnisse über Größen und ihre Einheiten sowie die Beziehungen zwischen den verschiedenen Größen (auch aus verschiedenen Unterrichtsfächern) unter Einbeziehung der Zehnerpotenzen"
+    },
+    {
+      "id": "outline-entry-c29cc443c444dce4",
+      "parent": "outline-entry-ec4142c002f71386",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-bb03272666d3b3a2",
+      "parent": "outline-entry-c29cc443c444dce4",
+      "position": 0,
+      "label": "Entnehmen von Maßen und Lagebeziehungen an Körpern aus verschiedenen Darstellungen (auch aus technischen Zeichnungen, z. B. Zweitafelprojektionen)"
+    },
+    {
+      "id": "outline-entry-045eed5b6dfed6e3",
+      "parent": "outline-entry-ec4142c002f71386",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-5aeb3ddd0d397c60",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 0,
+      "label": "Berechnen von Winkelgrößen und Seitenlängen in rechtwinkligen Dreiecken mithilfe von Sinus, Kosinus und Tangens (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-c169c5470bb5f501",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 1,
+      "label": "Berechnen von Winkelgrößen und Seitenlängen in beliebigen Dreiecken durch Zerlegung in rechtwinklige Teildreiecke"
+    },
+    {
+      "id": "outline-entry-3d19219dfed4ed06",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 2,
+      "label": "Berechnen des Volumens von Körpern (auch von geraden Pyramiden, geraden Kreiskegeln und von Kugeln)"
+    },
+    {
+      "id": "outline-entry-3ecbaf5a81a582c7",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 3,
+      "label": "Berechnen des Oberflächeninhalts von Körpern (auch gerade Pyramiden, gerade Kegel und Kugeln, auch unter Nutzung trigonometrischer Beziehungen und mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-7cc5553b4dcdf9c8",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 4,
+      "label": "Berechnen des Volumens und des Oberflächeninhaltes zusammengesetzter Körper mithilfe des Zerlegungs- und Ergänzungsprinzips (auch unter Nutzung von trigonometrischen Beziehungen und von Formelsammlungen)"
+    },
+    {
+      "id": "outline-entry-f9c4945d4e8a908b",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 5,
+      "label": "Nutzen des Sinussatzes, um in beliebigen Dreiecken Winkelgrößen und Seitenlängen zu bestimmen"
+    },
+    {
+      "id": "outline-entry-56d6dfd9fed4ddea",
+      "parent": "outline-entry-045eed5b6dfed6e3",
+      "position": 6,
+      "label": "Nutzen des Kosinussatzes, um in beliebigen Dreiecken Seitenlängen zu bestimmen"
+    },
+    {
+      "id": "outline-entry-cfd5c85a6e25b989",
+      "parent": "outline-entry-4ce2de5a81203fd7",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-5058fe708372b09d",
+      "parent": "outline-entry-cfd5c85a6e25b989",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-1657cf2599f138f5",
+      "parent": "outline-entry-5058fe708372b09d",
+      "position": 0,
+      "label": "Erkennen, Benennen und Beschreiben von geometrischen Objekten (auch Differenz- und Teilflächen sowie Differenz- und Teilkörper)"
+    },
+    {
+      "id": "outline-entry-958470507a6720c3",
+      "parent": "outline-entry-5058fe708372b09d",
+      "position": 1,
+      "label": "Beschreiben von Eigenschaften geometrischer Flächen und Körper und deren Zusammensetzungen (auch gerader Kreiskegel und Pyramiden sowie Kugeln)"
+    },
+    {
+      "id": "outline-entry-ee47fa0dd81c206f",
+      "parent": "outline-entry-cfd5c85a6e25b989",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-2fd54c814cae98b0",
+      "parent": "outline-entry-ee47fa0dd81c206f",
+      "position": 0,
+      "label": "Beschreiben und Nutzen von Lage- und Größenbeziehungen geometrischer Objekte (auch unter Verwendung der bisher bekannten geometrischen Sätze) für Berechnungen und Argumentationen"
+    },
+    {
+      "id": "outline-entry-abc0a4fea1984571",
+      "parent": "outline-entry-cfd5c85a6e25b989",
+      "position": 2,
+      "label": "Geometrische Objekte: Geometrische Objekte darstellen"
+    },
+    {
+      "id": "outline-entry-7f1b0af3e979da46",
+      "parent": "outline-entry-abc0a4fea1984571",
+      "position": 0,
+      "label": "Skizzieren von Schrägbildern (auch von geraden Kreiskegeln und -zylindern, Pyramiden, zusammengesetzten Körpern und Differenzkörpern)"
+    },
+    {
+      "id": "outline-entry-4d61044c532abeb5",
+      "parent": "outline-entry-abc0a4fea1984571",
+      "position": 1,
+      "label": "Verwenden und Anfertigen von gebräuchlichen technischen Darstellungen (z. B. Werkstücke)"
+    },
+    {
+      "id": "outline-entry-38d9a141893fb674",
+      "parent": "outline-entry-abc0a4fea1984571",
+      "position": 2,
+      "label": "Konstruieren geometrischer Figuren (auch unter Nutzung des Satzes des Thales und des Satzes des Pythagoras, auch mithilfe von dynamischer Geometriesoftware)"
+    },
+    {
+      "id": "outline-entry-58d0815fef682bac",
+      "parent": "outline-entry-cfd5c85a6e25b989",
+      "position": 3,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-2023eb77061d9037",
+      "parent": "outline-entry-58d0815fef682bac",
+      "position": 0,
+      "label": "Vertiefen und Anwenden der Kenntnisse über Abbildungen zum Lösen entsprechender Aufgaben in komplexen Sachzusammenhängen (z. B. Modellbau)"
+    },
+    {
+      "id": "outline-entry-62a90cec42649197",
+      "parent": "outline-entry-cfd5c85a6e25b989",
+      "position": 4,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen ausführen"
+    },
+    {
+      "id": "outline-entry-3ee66a86ed722b6d",
+      "parent": "outline-entry-62a90cec42649197",
+      "position": 0,
+      "label": "Zeichnen von maßstäblich vergrößerten oder verkleinerten geometrischen Körpern und deren Zusammensetzungen (z. B. Modellbau)"
+    },
+    {
+      "id": "outline-entry-bb70df8932d799b4",
+      "parent": "outline-entry-4ce2de5a81203fd7",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-060c42817e99b9fd",
+      "parent": "outline-entry-bb70df8932d799b4",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-4a598d4a01f8284b",
+      "parent": "outline-entry-060c42817e99b9fd",
+      "position": 0,
+      "label": "Übersetzungen zwischen verschiedenen Darstellungen (symbolisch, grafisch, sprachlich, auch in Kontexten) von Termen, Gleichungen (auch für quadratische Zusammenhänge) und linearen Gleichungssystemen mit zwei Variablen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-052874ea48035bb6",
+      "parent": "outline-entry-bb70df8932d799b4",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-b73e2f2210b32858",
+      "parent": "outline-entry-052874ea48035bb6",
+      "position": 0,
+      "label": "Umformen von Termen (auch Potenzen mit ganzzahligem Exponenten und auch unter Nutzung der binomischen Formeln)"
+    },
+    {
+      "id": "outline-entry-9d8d78efa7598020",
+      "parent": "outline-entry-052874ea48035bb6",
+      "position": 1,
+      "label": "Lösen von Gleichungen (auch quadratische Gleichungen der Form d = ax² + bx + c) durch systematisches Probieren, rechnerisch und grafisch"
+    },
+    {
+      "id": "outline-entry-8f5ffc4d1210f7e2",
+      "parent": "outline-entry-052874ea48035bb6",
+      "position": 2,
+      "label": "Lösen von linearen Gleichungssystemen mit zwei Variablen (auch rechnerisch)"
+    },
+    {
+      "id": "outline-entry-32b9f6a92931d37c",
+      "parent": "outline-entry-052874ea48035bb6",
+      "position": 3,
+      "label": "Vergleichen der Effektivität verschiedener Lösungsverfahren im Hinblick auf die jeweilige Fragestellung oder das Problem"
+    },
+    {
+      "id": "outline-entry-d6560be15aad4abd",
+      "parent": "outline-entry-052874ea48035bb6",
+      "position": 4,
+      "label": "Untersuchen von Fragen der Lösbarkeit und der Lösungsvielfalt von quadratischen Gleichungen und Formulierung diesbezüglicher Aussagen und Begründungen"
+    },
+    {
+      "id": "outline-entry-4a39e24be25289b1",
+      "parent": "outline-entry-bb70df8932d799b4",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-84629deed9e09b24",
+      "parent": "outline-entry-4a39e24be25289b1",
+      "position": 0,
+      "label": "Beschreiben und Interpretieren funktionaler Zusammenhänge und ihrer Darstellungen in Alltagssituationen"
+    },
+    {
+      "id": "outline-entry-3417e536cebc5712",
+      "parent": "outline-entry-4a39e24be25289b1",
+      "position": 1,
+      "label": "Bestimmen und Beschreiben von Merkmalen (Definitionsbereich, Wertebereich, Form des Graphen, Schnittpunkte mit den Koordinatenachsen, Einfluss der Parameter auf den Verlauf des Graphen (Streckung, Stauchung, Verschiebung), Symmetrie, ggf. Öffnungsrichtung, Scheitelpunkt, Periodizität) folgender Funktionstypen (auch mithilfe von digitalen Mathematikwerkzeugen): quadratische Funktionen der Form y = a (x + d)² + e; trigonometrische Funktionen der Form y = a sin(b x); Exponentialfunktionen der Form y = a b x (b>0, x∈N)"
+    },
+    {
+      "id": "outline-entry-4f2d8f8ee8c65bc5",
+      "parent": "outline-entry-bb70df8932d799b4",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-cc5534d4b34809f7",
+      "parent": "outline-entry-4f2d8f8ee8c65bc5",
+      "position": 0,
+      "label": "Darstellen von Zuordnungen und Funktionen (auch quadratische, trigonometrische und Exponentialfunktionen) im Koordinatensystem (auch bei verschiedenen Einheiten und Einteilungen der Koordinatenachsen), auch mithilfe von digitalen Mathematikwerkzeugen"
+    },
+    {
+      "id": "outline-entry-0077512d5475e921",
+      "parent": "outline-entry-4f2d8f8ee8c65bc5",
+      "position": 1,
+      "label": "Übersetzen zwischen sprachlicher, tabellarischer und grafischer Form sowie Funktionsgleichung der bekannten Funktionen"
+    },
+    {
+      "id": "outline-entry-3d1669f3609b8c51",
+      "parent": "outline-entry-4f2d8f8ee8c65bc5",
+      "position": 2,
+      "label": "Ermitteln der Funktionsgleichung einer linearen Funktion aus zwei gegebenen Punkten"
+    },
+    {
+      "id": "outline-entry-71acb5cf1257aaf9",
+      "parent": "outline-entry-bb70df8932d799b4",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften von Funktionen nutzen"
+    },
+    {
+      "id": "outline-entry-e63d2d88b344fd26",
+      "parent": "outline-entry-71acb5cf1257aaf9",
+      "position": 0,
+      "label": "Gegenüberstellen der entsprechenden Eigenschaften der bekannten Funktionstypen (lineare, quadratische und trigonometrische Funktionen und ggf. Exponentialfunktion) und Systematisierung der Funktionstypen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-e892f389c5ac7779",
+      "parent": "outline-entry-71acb5cf1257aaf9",
+      "position": 1,
+      "label": "Nutzen der Eigenschaften der bekannten Funktionen zum Modellieren von Problemstellungen (z. B. bei Bauwerken und Wurfparabeln, bei Wachstums- und Zerfallsprozessen bzw. bei periodischen Vorgängen wie Schwingungen) auch mithilfe von digitalen Mathematikwerkzeugen"
+    },
+    {
+      "id": "outline-entry-02929b6614528887",
+      "parent": "outline-entry-71acb5cf1257aaf9",
+      "position": 2,
+      "label": "Nutzen von Lösungsprinzipien für lineare Gleichungssysteme zur Berechnung von Schnittpunkten von Funktionsgraphen"
+    },
+    {
+      "id": "outline-entry-9366d9a9e72c6551",
+      "parent": "outline-entry-4ce2de5a81203fd7",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-8625963c3fed0f9d",
+      "parent": "outline-entry-9366d9a9e72c6551",
+      "position": 0,
+      "label": "Daten: Daten erheben"
+    },
+    {
+      "id": "outline-entry-db7e4beb73998781",
+      "parent": "outline-entry-8625963c3fed0f9d",
+      "position": 0,
+      "label": "selbstständiges Planen und Durchführen von statistischen Erhebungen und Simulationen (auch mithilfe von digitalen Mathematikwerkzeugen, z. B. Tabellenkalkulation)"
+    },
+    {
+      "id": "outline-entry-bd2a0c3b1f252cf5",
+      "parent": "outline-entry-9366d9a9e72c6551",
+      "position": 1,
+      "label": "Daten: Daten darstellen"
+    },
+    {
+      "id": "outline-entry-ff8ada56cde069ef",
+      "parent": "outline-entry-bd2a0c3b1f252cf5",
+      "position": 0,
+      "label": "Präsentieren der Ergebnisse von eigenen statistischen Erhebungen in zieladäquaten Darstellungsformen"
+    },
+    {
+      "id": "outline-entry-de0922549fbac979",
+      "parent": "outline-entry-bd2a0c3b1f252cf5",
+      "position": 1,
+      "label": "Diagramme verändern, um vorliegende Manipulationen einer Aussage zu verstehen"
+    },
+    {
+      "id": "outline-entry-f7b039349bd0b72b",
+      "parent": "outline-entry-9366d9a9e72c6551",
+      "position": 2,
+      "label": "Daten: statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-24a6d17f97351e6f",
+      "parent": "outline-entry-f7b039349bd0b72b",
+      "position": 0,
+      "label": "Auswerten, Interpretieren und Beurteilen der Ergebnisse statistischer Erhebungen, z. B. Erkennen von Trends (auch mithilfe von digitalen Mathematikwerkzeugen, z. B. Tabellenkalkulation)"
+    },
+    {
+      "id": "outline-entry-fe14c720fc40381d",
+      "parent": "outline-entry-f7b039349bd0b72b",
+      "position": 1,
+      "label": "Erkennen von typischen Fehlern und Manipulationen bei grafischen Darstellungen"
+    },
+    {
+      "id": "outline-entry-e1c4e56dfb770a68",
+      "parent": "outline-entry-f7b039349bd0b72b",
+      "position": 2,
+      "label": "Argumentieren aus wechselnden Sichtweisen zu verschiedenen Darstellungen"
+    },
+    {
+      "id": "outline-entry-289307d2e3ba4467",
+      "parent": "outline-entry-9366d9a9e72c6551",
+      "position": 3,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-3561fd992b689653",
+      "parent": "outline-entry-289307d2e3ba4467",
+      "position": 0,
+      "label": "Nutzen von kombinatorischen Überlegungen zur Bestimmung der Art und Anzahl von Möglichkeiten in verschiedenen Kontexten zur Berechnung von Wahrscheinlichkeiten (mit und ohne Zurücklegen)"
+    },
+    {
+      "id": "outline-entry-8acdfa36cb59926f",
+      "parent": "outline-entry-9366d9a9e72c6551",
+      "position": 4,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-1e7acc017c8e6069",
+      "parent": "outline-entry-8acdfa36cb59926f",
+      "position": 0,
+      "label": "Ermitteln von (auch bedingten) Wahrscheinlichkeiten (auch bei mehrstufigen Zufallsexperimenten, Laplace- und Nicht-Laplace-Experimenten) unter Nutzung von Baumdiagrammen, Pfadregeln, Vierfeldertafeln, Gegenwahrscheinlichkeiten und dem Urnenmodell"
+    },
+    {
+      "id": "outline-entry-2bd93977ad243fcc",
+      "parent": "outline-entry-8acdfa36cb59926f",
+      "position": 1,
+      "label": "Interpretieren von Wahrscheinlichkeitsaussagen aus dem Alltag"
+    },
+    {
+      "id": "outline-entry-235791a611bfd553",
+      "parent": "outline-entry-8acdfa36cb59926f",
+      "position": 2,
+      "label": "Nutzen von Visualisierungen, um bei einfachen, alltagsnahen Modellierungen bedingte Wahrscheinlichkeiten zu erkennen, mit und ohne digitale Mathematikwerkzeuge"
+    },
+    {
+      "id": "outline-entry-e0ce51b88ddfbc3e",
+      "parent": null,
+      "position": 7,
+      "label": "Niveaustufe H",
+      "short": "H"
+    },
+    {
+      "id": "outline-entry-c953696a4d475182",
+      "parent": "outline-entry-e0ce51b88ddfbc3e",
+      "position": 0,
+      "label": "Zahlen und Operationen"
+    },
+    {
+      "id": "outline-entry-932091060626553d",
+      "parent": "outline-entry-c953696a4d475182",
+      "position": 0,
+      "label": "Zahlvorstellungen: Zahlen auffassen und darstellen"
+    },
+    {
+      "id": "outline-entry-df37eefd6a8879a4",
+      "parent": "outline-entry-932091060626553d",
+      "position": 0,
+      "label": "angemessenes Verwenden ganzer, rationaler und reeller Zahlen zur Darstellung mathematischer Situationen"
+    },
+    {
+      "id": "outline-entry-84c75b4ab95d04c8",
+      "parent": "outline-entry-932091060626553d",
+      "position": 1,
+      "label": "situationsangemessenes Darstellen von Zahlen als Brüche, Dezimalzahlen, Prozentzahlen und in Zehnerpotenzschreibweise"
+    },
+    {
+      "id": "outline-entry-6767f338918fa89a",
+      "parent": "outline-entry-c953696a4d475182",
+      "position": 1,
+      "label": "Zahlvorstellungen: Zahlen ordnen"
+    },
+    {
+      "id": "outline-entry-9074154c45a4aad9",
+      "parent": "outline-entry-6767f338918fa89a",
+      "position": 0,
+      "label": "Beschreiben und Reflektieren eines Verfahrens zur Einschachtelung von Quadratwurzeln oder Pi (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-56ea74b17210525b",
+      "parent": "outline-entry-c953696a4d475182",
+      "position": 2,
+      "label": "Operationsvorstellungen und Rechenstrategien: Operationsvorstellungen entwickeln"
+    },
+    {
+      "id": "outline-entry-f8317bad224510a5",
+      "parent": "outline-entry-56ea74b17210525b",
+      "position": 0,
+      "label": "Wechseln der Darstellungsform für Ausdrücke der Form a^(c/d) = ᵈ√aᶜ"
+    },
+    {
+      "id": "outline-entry-eb0ebbf53686aa9f",
+      "parent": "outline-entry-56ea74b17210525b",
+      "position": 1,
+      "label": "Umformen von Potenzen in Logarithmen und umgekehrt"
+    },
+    {
+      "id": "outline-entry-8c1500547dd46e1a",
+      "parent": "outline-entry-c953696a4d475182",
+      "position": 3,
+      "label": "Operationsvorstellungen und Rechenstrategien: Rechenverfahren und -strategien anwenden"
+    },
+    {
+      "id": "outline-entry-260a504492f0d3c2",
+      "parent": "outline-entry-8c1500547dd46e1a",
+      "position": 0,
+      "label": "Zusammenfassen von Termen mit Wurzeln unter Nutzung der Potenzgesetze"
+    },
+    {
+      "id": "outline-entry-aeabd76177048bb2",
+      "parent": "outline-entry-8c1500547dd46e1a",
+      "position": 1,
+      "label": "Begründen der Wurzelgesetze mithilfe der Potenzgesetze"
+    },
+    {
+      "id": "outline-entry-f4d3f352462b0bcd",
+      "parent": "outline-entry-8c1500547dd46e1a",
+      "position": 2,
+      "label": "Nutzen des Taschenrechners zur Bestimmung von Logarithmen"
+    },
+    {
+      "id": "outline-entry-a0ded3ed362035ef",
+      "parent": "outline-entry-e0ce51b88ddfbc3e",
+      "position": 1,
+      "label": "Größen und Messen"
+    },
+    {
+      "id": "outline-entry-042ac7f0405f90c3",
+      "parent": "outline-entry-a0ded3ed362035ef",
+      "position": 0,
+      "label": "Größenvorstellungen und Messen: Vorstellungen zu Größen und ihren Einheiten nutzen"
+    },
+    {
+      "id": "outline-entry-364af5925527f9ae",
+      "parent": "outline-entry-042ac7f0405f90c3",
+      "position": 0,
+      "label": "Beschreiben des Zusammenhangs zwischen Bogen- und Gradmaß am Einheitskreis"
+    },
+    {
+      "id": "outline-entry-164def4dbf16edf8",
+      "parent": "outline-entry-042ac7f0405f90c3",
+      "position": 1,
+      "label": "Umrechnen von Winkeln im Gradmaß ins Bogenmaß und umgekehrt"
+    },
+    {
+      "id": "outline-entry-9c20ebc4d7e6a2ec",
+      "parent": "outline-entry-a0ded3ed362035ef",
+      "position": 1,
+      "label": "Größenvorstellungen und Messen: Größenangaben bestimmen"
+    },
+    {
+      "id": "outline-entry-48a24bb25f306dd2",
+      "parent": "outline-entry-9c20ebc4d7e6a2ec",
+      "position": 0,
+      "label": "näherungsweises Bestimmen von Flächeninhalt und Umfang krummlinig begrenzter ebener Figuren"
+    },
+    {
+      "id": "outline-entry-3dd98192f7b7f8d6",
+      "parent": "outline-entry-a0ded3ed362035ef",
+      "position": 2,
+      "label": "Rechnen mit Größen: Größen in Sachzusammenhängen berechnen"
+    },
+    {
+      "id": "outline-entry-7ac648fa99a1798e",
+      "parent": "outline-entry-3dd98192f7b7f8d6",
+      "position": 0,
+      "label": "Berechnen des Volumens schiefer Prismen, Zylinder und Pyramiden unter Nutzung des Satzes von Cavalieri (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-8310731e40e4f425",
+      "parent": "outline-entry-3dd98192f7b7f8d6",
+      "position": 1,
+      "label": "Nutzen des Kosinussatzes, um in beliebigen Dreiecken auch Winkelgrößen zu bestimmen"
+    },
+    {
+      "id": "outline-entry-cb09e4e7b6d14872",
+      "parent": "outline-entry-e0ce51b88ddfbc3e",
+      "position": 2,
+      "label": "Raum und Form"
+    },
+    {
+      "id": "outline-entry-c335abc51664d83e",
+      "parent": "outline-entry-cb09e4e7b6d14872",
+      "position": 0,
+      "label": "Geometrische Objekte: Geometrische Objekte und ihre Eigenschaften beschreiben"
+    },
+    {
+      "id": "outline-entry-7ea1606a1e1e70af",
+      "parent": "outline-entry-c335abc51664d83e",
+      "position": 0,
+      "label": "Begründen der Eigenschaften von geometrischen Objekten mithilfe von Symmetrie, einfachen Winkelsätzen, trigonometrischen Beziehungen, dem Satz des Thales und dem Satz des Pythagoras"
+    },
+    {
+      "id": "outline-entry-9dc0774b406a8148",
+      "parent": "outline-entry-cb09e4e7b6d14872",
+      "position": 1,
+      "label": "Geometrische Objekte: Beziehungen zwischen geometrischen Objekten beschreiben"
+    },
+    {
+      "id": "outline-entry-98fa631f585a3668",
+      "parent": "outline-entry-9dc0774b406a8148",
+      "position": 0,
+      "label": "Beschreiben und Nutzen von Lage- und Größenbeziehungen geometrischer Objekte für Berechnungen und Argumentationen (auch unter Verwendung einer Klassifizierung auf der Grundlage von definierenden Eigenschaften)"
+    },
+    {
+      "id": "outline-entry-0edaa94bd7995511",
+      "parent": "outline-entry-cb09e4e7b6d14872",
+      "position": 2,
+      "label": "Geometrische Abbildungen: Geometrische Abbildungen und ihre Eigenschaften nutzen"
+    },
+    {
+      "id": "outline-entry-7bd5d4199a40a715",
+      "parent": "outline-entry-0edaa94bd7995511",
+      "position": 0,
+      "label": "Begründen von Eigenschaften von geometrischen Objekten mithilfe der Eigenschaften von Kongruenz und Ähnlichkeit"
+    },
+    {
+      "id": "outline-entry-ecaed950f19045e2",
+      "parent": "outline-entry-e0ce51b88ddfbc3e",
+      "position": 3,
+      "label": "Gleichungen und Funktionen"
+    },
+    {
+      "id": "outline-entry-2624577719fc793a",
+      "parent": "outline-entry-ecaed950f19045e2",
+      "position": 0,
+      "label": "Terme und Gleichungen: Terme und Gleichungen darstellen"
+    },
+    {
+      "id": "outline-entry-6907defd3ec354dd",
+      "parent": "outline-entry-2624577719fc793a",
+      "position": 0,
+      "label": "Darstellen von außer- und innermathematischen Sachverhalten (auch für potenzielle und exponentielle Zusammenhänge) durch Terme und Gleichungen unter Verwendung von Prozentdarstellungen, Potenzen, Wurzeln, Logarithmen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-12d2472068fb29e7",
+      "parent": "outline-entry-2624577719fc793a",
+      "position": 1,
+      "label": "grafisches Darstellen von Gleichungssystemen (auch mit quadratischen Gleichungen)"
+    },
+    {
+      "id": "outline-entry-425cd0dbbb5cf6ca",
+      "parent": "outline-entry-ecaed950f19045e2",
+      "position": 1,
+      "label": "Terme und Gleichungen: Gleichungen und Gleichungssysteme lösen"
+    },
+    {
+      "id": "outline-entry-de8656080d40aa6a",
+      "parent": "outline-entry-425cd0dbbb5cf6ca",
+      "position": 0,
+      "label": "äquivalentes Umformen von Termen (auch Potenzen mit rationalen Exponenten)"
+    },
+    {
+      "id": "outline-entry-4b1cd0eb75f31189",
+      "parent": "outline-entry-425cd0dbbb5cf6ca",
+      "position": 1,
+      "label": "Lösen von Gleichungen; auch Umformen quadratischer Terme in vollständige Quadrate mithilfe quadratischer Ergänzung; auch Lösen von Exponentialgleichungen mithilfe des Logarithmus; auch Lösen von ausgewählten Gleichungen mit höheren Potenzen (z. B. durch Faktorisieren, Substituieren oder Polynomdivision) und mit Wurzeln"
+    },
+    {
+      "id": "outline-entry-67eaaa2e89c14bf8",
+      "parent": "outline-entry-425cd0dbbb5cf6ca",
+      "position": 2,
+      "label": "Lösen von Gleichungssystemen; auch lineare Gleichungssysteme mit drei Variablen; auch Nutzen des Additionsverfahrens (z. B. bei Rekonstruktion von quadratischen Funktionen)"
+    },
+    {
+      "id": "outline-entry-7e4cc8c73087ef6c",
+      "parent": "outline-entry-ecaed950f19045e2",
+      "position": 2,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen untersuchen"
+    },
+    {
+      "id": "outline-entry-e4d6cfb0cb89c8c3",
+      "parent": "outline-entry-7e4cc8c73087ef6c",
+      "position": 0,
+      "label": "Bestimmen und Beschreiben von Merkmalen von Funktionen, auch folgende Funktionstypen (auch mithilfe von digitalen Mathematikwerkzeugen): quadratische Funktionen der Form y = a x² + b x + c; trigonometrische Funktionen der Form y = a sin(b x + c) + d und y = a cos(b x); Potenzfunktionen der Form y = a x k + b (k∈Z und k∈Q+); Exponentialfunktionen der Form y = a b x + c (b>0)"
+    },
+    {
+      "id": "outline-entry-6626a1e054b5afff",
+      "parent": "outline-entry-7e4cc8c73087ef6c",
+      "position": 1,
+      "label": "Bestimmen und Beschreiben von Umkehrfunktionen zu linearen und Exponentialfunktionen sowie Potenzfunktionen mit ganzzahligem Exponenten"
+    },
+    {
+      "id": "outline-entry-0973d9b755f51e9c",
+      "parent": "outline-entry-7e4cc8c73087ef6c",
+      "position": 2,
+      "label": "Beschreiben des Änderungsverhaltens ausgewählter ganzrationaler Funktionen durch eine Skizze der Ableitungsfunktion und Angeben markanter Punkte (z. B. Hoch-, Tief-, Wendepunkte)"
+    },
+    {
+      "id": "outline-entry-38192ac0dee834f8",
+      "parent": "outline-entry-ecaed950f19045e2",
+      "position": 3,
+      "label": "Zuordnungen und Funktionen: Zuordnungen und Funktionen darstellen"
+    },
+    {
+      "id": "outline-entry-07a96204e8ec4285",
+      "parent": "outline-entry-38192ac0dee834f8",
+      "position": 0,
+      "label": "Wechseln zwischen Funktionsgleichung und sprachlicher, tabellarischer sowie grafischer Form von Funktionen (auch bei Potenzfunktionen mit ganzzahligem Exponenten und Exponentialfunktionen; bei quadratischen Funktionen auch Darstellung als Produkt von Linearfaktoren), auch mithilfe von digitalen Mathematikwerkzeugen"
+    },
+    {
+      "id": "outline-entry-9aea0ac0d5145a1d",
+      "parent": "outline-entry-38192ac0dee834f8",
+      "position": 1,
+      "label": "Bestimmen von Steigungen ganzrationaler Funktionen näherungsweise zeichnerisch"
+    },
+    {
+      "id": "outline-entry-851e3752c5869b87",
+      "parent": "outline-entry-38192ac0dee834f8",
+      "position": 2,
+      "label": "Zuordnen von Bildern von Funktionsgraphen und Graphen der Änderungsfunktion"
+    },
+    {
+      "id": "outline-entry-0e528b58520c04e6",
+      "parent": "outline-entry-ecaed950f19045e2",
+      "position": 4,
+      "label": "Zuordnungen und Funktionen: Eigenschaften von Funktionen nutzen"
+    },
+    {
+      "id": "outline-entry-1529c2f000550823",
+      "parent": "outline-entry-0e528b58520c04e6",
+      "position": 0,
+      "label": "Gegenüberstellen einander entsprechender Eigenschaften der bekannten Funktionsklassen (auch Potenzfunktionen mit ganzzahligem Exponenten und Exponentialfunktionen) und Systematisierung der Funktionstypen"
+    },
+    {
+      "id": "outline-entry-3e09d67f9235c144",
+      "parent": "outline-entry-0e528b58520c04e6",
+      "position": 1,
+      "label": "Nutzen der Eigenschaften der verschiedenen Funktionstypen (auch Potenzfunktionen mit rationalem Exponenten und Exponentialfunktionen) zum Modellieren von Problemstellungen, z. B. zur Beschreibung von Wachstums- und Zerfallsprozessen (auch mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-0b2c875840f0a3e3",
+      "parent": "outline-entry-0e528b58520c04e6",
+      "position": 2,
+      "label": "Nutzen der mittleren und Deuten der lokalen Änderungsrate bei ganzrationalen Funktionen in Anwendungskontexten"
+    },
+    {
+      "id": "outline-entry-f043f65388b7ffe4",
+      "parent": "outline-entry-e0ce51b88ddfbc3e",
+      "position": 4,
+      "label": "Daten und Zufall"
+    },
+    {
+      "id": "outline-entry-f21378f2b415401a",
+      "parent": "outline-entry-f043f65388b7ffe4",
+      "position": 0,
+      "label": "Daten: statistische Erhebungen auswerten"
+    },
+    {
+      "id": "outline-entry-1a747b56dc5f1c95",
+      "parent": "outline-entry-f21378f2b415401a",
+      "position": 0,
+      "label": "Analysieren, Interpretieren von Mittelwerten (arithmetisches Mittel, Median, Modalwerte) und Streumaßen (z. B. Spannweite und Breite der Box bei Boxplots)"
+    },
+    {
+      "id": "outline-entry-16ebe2e5ed5fb7cb",
+      "parent": "outline-entry-f043f65388b7ffe4",
+      "position": 1,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Zählstrategien anwenden"
+    },
+    {
+      "id": "outline-entry-28f183dcec43554e",
+      "parent": "outline-entry-16ebe2e5ed5fb7cb",
+      "position": 0,
+      "label": "Bestimmen von Anzahlen mithilfe von Fakultäten und Binomialkoeffizienten (auch mithilfe digitaler Mathematikwerkzeuge)"
+    },
+    {
+      "id": "outline-entry-fcd2f04a616533e5",
+      "parent": "outline-entry-f043f65388b7ffe4",
+      "position": 2,
+      "label": "Zählstrategien und Wahrscheinlichkeiten: Wahrscheinlichkeiten von Ereignissen bestimmen"
+    },
+    {
+      "id": "outline-entry-18d5af6325a173b3",
+      "parent": "outline-entry-fcd2f04a616533e5",
+      "position": 0,
+      "label": "Nutzen von relativen Häufigkeiten zum Schätzen von Wahrscheinlichkeiten und Begründen mithilfe des Gesetzes der großen Zahlen (auch auf Basis von Simulationen mithilfe von digitalen Mathematikwerkzeugen)"
+    },
+    {
+      "id": "outline-entry-1eb9c2f6828a2408",
+      "parent": "outline-entry-fcd2f04a616533e5",
+      "position": 1,
+      "label": "Nutzen von Wahrscheinlichkeiten zum Vorhersagen von relativen und absoluten Häufigkeiten"
+    }
+  ]
+}

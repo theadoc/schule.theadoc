@@ -1,0 +1,1614 @@
+{
+  "id": "de-ni-sek1-franzoesisch-2025",
+  "curriculum": "de-ni-sek1-franzoesisch",
+  "title": "Kerncurriculum Französisch für die Schulformen des Sekundarbereichs I",
+  "issuer": "Niedersächsisches Kultusministerium",
+  "region": "DE-NI",
+  "state": "Niedersachsen",
+  "subject": "Französisch",
+  "schoolType": "Sekundarbereich I",
+  "levels": "Jahrgang",
+  "label": "Niedersachsen · Französisch · Sek I 6–10 · 2025 · Themenfelder (Kapitel 2.2) und erwartete Kompetenzen (Kapitel 3)",
+  "source": "https://cuvo.nibis.de/index.php?p=detail_view&docid=2235",
+  "entries": [
+    {
+      "id": "outline-entry-fe27f996f7cad920",
+      "parent": null,
+      "position": 0,
+      "label": "Schuljahrgänge 6/7 (A1)",
+      "short": "6/7"
+    },
+    {
+      "id": "outline-entry-c2a969e69f3c5fca",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 0,
+      "label": "Themenfeld: Moi et les autres"
+    },
+    {
+      "id": "outline-entry-d735cc5e1f2df391",
+      "parent": "outline-entry-c2a969e69f3c5fca",
+      "position": 0,
+      "label": "Angaben zur Person"
+    },
+    {
+      "id": "outline-entry-c3374e325d6f6f58",
+      "parent": "outline-entry-d735cc5e1f2df391",
+      "position": 0,
+      "label": "Vorstellung von Personen"
+    },
+    {
+      "id": "outline-entry-2121eecbf303a070",
+      "parent": "outline-entry-d735cc5e1f2df391",
+      "position": 1,
+      "label": "Äußeres, persönliches Befinden, Interessen und Vorlieben"
+    },
+    {
+      "id": "outline-entry-d9be953773f193b1",
+      "parent": "outline-entry-c2a969e69f3c5fca",
+      "position": 1,
+      "label": "Familie"
+    },
+    {
+      "id": "outline-entry-f17465a636c4e0b3",
+      "parent": "outline-entry-d9be953773f193b1",
+      "position": 0,
+      "label": "Familienmitglieder"
+    },
+    {
+      "id": "outline-entry-f6c67672de37e8ea",
+      "parent": "outline-entry-d9be953773f193b1",
+      "position": 1,
+      "label": "Tagesablauf"
+    },
+    {
+      "id": "outline-entry-1431f9878ee64dfb",
+      "parent": "outline-entry-d9be953773f193b1",
+      "position": 2,
+      "label": "Zimmer und Wohnung"
+    },
+    {
+      "id": "outline-entry-a583243ae394a9fc",
+      "parent": "outline-entry-d9be953773f193b1",
+      "position": 3,
+      "label": "Wohnort und -umfeld"
+    },
+    {
+      "id": "outline-entry-aaa916944d0f2bf2",
+      "parent": "outline-entry-d9be953773f193b1",
+      "position": 4,
+      "label": "Haus- und Lieblingstiere"
+    },
+    {
+      "id": "outline-entry-5015354f0e768824",
+      "parent": "outline-entry-c2a969e69f3c5fca",
+      "position": 2,
+      "label": "freundschaftliche Beziehungen"
+    },
+    {
+      "id": "outline-entry-318f8a30c403011f",
+      "parent": "outline-entry-5015354f0e768824",
+      "position": 0,
+      "label": "Verabredungen"
+    },
+    {
+      "id": "outline-entry-99e09252b16761bf",
+      "parent": "outline-entry-5015354f0e768824",
+      "position": 1,
+      "label": "Aktivitäten"
+    },
+    {
+      "id": "outline-entry-83a9fa1933cfad1d",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 1,
+      "label": "Themenfeld: La vie des jeunes"
+    },
+    {
+      "id": "outline-entry-42d1ff871af863a4",
+      "parent": "outline-entry-83a9fa1933cfad1d",
+      "position": 0,
+      "label": "Lebens- und Sichtweisen"
+    },
+    {
+      "id": "outline-entry-7bab4d95103aaa5a",
+      "parent": "outline-entry-42d1ff871af863a4",
+      "position": 0,
+      "label": "Essen und Trinken"
+    },
+    {
+      "id": "outline-entry-33b3f200bdd8742b",
+      "parent": "outline-entry-42d1ff871af863a4",
+      "position": 1,
+      "label": "Kleidung"
+    },
+    {
+      "id": "outline-entry-6291a713b1e7cfac",
+      "parent": "outline-entry-42d1ff871af863a4",
+      "position": 2,
+      "label": "Medien im persönlichen Alltag"
+    },
+    {
+      "id": "outline-entry-ef2a32ef255cba1b",
+      "parent": "outline-entry-83a9fa1933cfad1d",
+      "position": 1,
+      "label": "Freizeit"
+    },
+    {
+      "id": "outline-entry-758c8eeb20d1d1e4",
+      "parent": "outline-entry-ef2a32ef255cba1b",
+      "position": 0,
+      "label": "Freizeitaktivitäten, Hobbys"
+    },
+    {
+      "id": "outline-entry-899997561862ad91",
+      "parent": "outline-entry-ef2a32ef255cba1b",
+      "position": 1,
+      "label": "Wochenend- und Feriengestaltung"
+    },
+    {
+      "id": "outline-entry-4ac97fcbffa650af",
+      "parent": "outline-entry-83a9fa1933cfad1d",
+      "position": 2,
+      "label": "Schule und Ausbildung"
+    },
+    {
+      "id": "outline-entry-5aeef70484331557",
+      "parent": "outline-entry-4ac97fcbffa650af",
+      "position": 0,
+      "label": "Stundenplan, Unterrichtsfächer, Klassenraum"
+    },
+    {
+      "id": "outline-entry-d55f73673c4488a3",
+      "parent": "outline-entry-4ac97fcbffa650af",
+      "position": 1,
+      "label": "Schulalltag"
+    },
+    {
+      "id": "outline-entry-bcebfbfdd70dee2f",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 2,
+      "label": "Themenfeld: La société et le monde"
+    },
+    {
+      "id": "outline-entry-2e3da31bfd49d452",
+      "parent": "outline-entry-bcebfbfdd70dee2f",
+      "position": 0,
+      "label": "gesellschaftliches Miteinander"
+    },
+    {
+      "id": "outline-entry-44655f79580ac33c",
+      "parent": "outline-entry-2e3da31bfd49d452",
+      "position": 0,
+      "label": "Umgang miteinander in verschiedenen Alltagssituationen"
+    },
+    {
+      "id": "outline-entry-d44ecb6b60ed2771",
+      "parent": "outline-entry-2e3da31bfd49d452",
+      "position": 1,
+      "label": "Feiern und Feste im Jahresverlauf"
+    },
+    {
+      "id": "outline-entry-2673b4b8db7c2acb",
+      "parent": "outline-entry-bcebfbfdd70dee2f",
+      "position": 1,
+      "label": "Natur und Umwelt"
+    },
+    {
+      "id": "outline-entry-809ac4860abbfa50",
+      "parent": "outline-entry-2673b4b8db7c2acb",
+      "position": 0,
+      "label": "Wetter"
+    },
+    {
+      "id": "outline-entry-a8ef828190a73c43",
+      "parent": "outline-entry-2673b4b8db7c2acb",
+      "position": 1,
+      "label": "Verkehrsmittel"
+    },
+    {
+      "id": "outline-entry-16fbdb94084ee42b",
+      "parent": "outline-entry-2673b4b8db7c2acb",
+      "position": 2,
+      "label": "Leben auf dem Land und in der Stadt"
+    },
+    {
+      "id": "outline-entry-4456af85e24c7154",
+      "parent": "outline-entry-bcebfbfdd70dee2f",
+      "position": 2,
+      "label": "Europa und die französischsprachige Welt"
+    },
+    {
+      "id": "outline-entry-5323ae2821117fbd",
+      "parent": "outline-entry-4456af85e24c7154",
+      "position": 0,
+      "label": "Städte und Sehenswürdigkeiten"
+    },
+    {
+      "id": "outline-entry-7787aac76699e272",
+      "parent": "outline-entry-4456af85e24c7154",
+      "position": 1,
+      "label": "Regionen und Landschaften"
+    },
+    {
+      "id": "outline-entry-89a7df3117ede015",
+      "parent": "outline-entry-4456af85e24c7154",
+      "position": 2,
+      "label": "Persönlichkeiten aus z. B. Sport, Musik"
+    },
+    {
+      "id": "outline-entry-0e635326387dc073",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 3,
+      "label": "Hörverstehen und audiovisuelles Verstehen"
+    },
+    {
+      "id": "outline-entry-fc1ceb8b3062f158",
+      "parent": "outline-entry-0e635326387dc073",
+      "position": 0,
+      "label": "einfache Anweisungen im Unterrichtsgeschehen und kurze Beiträge verstehen"
+    },
+    {
+      "id": "outline-entry-65cfc830b72d8eeb",
+      "parent": "outline-entry-0e635326387dc073",
+      "position": 1,
+      "label": "in einfachen Gesprächen einige Wörter und Ausdrücke verstehen und sehr einfache Informationen entnehmen, wenn langsam und klar gesprochen wird"
+    },
+    {
+      "id": "outline-entry-7b1fd6ddd764a459",
+      "parent": "outline-entry-0e635326387dc073",
+      "position": 2,
+      "label": "sehr einfachen Hörtexten leicht erkennbare Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-b930d8bd15e91ab4",
+      "parent": "outline-entry-0e635326387dc073",
+      "position": 3,
+      "label": "sehr einfachen audiovisuellen Texten folgen und die konkreten Informationen verstehen"
+    },
+    {
+      "id": "outline-entry-1fca8f2b378e41e8",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 4,
+      "label": "Leseverstehen"
+    },
+    {
+      "id": "outline-entry-81079a5b4ebd10cc",
+      "parent": "outline-entry-1fca8f2b378e41e8",
+      "position": 0,
+      "label": "einfache und kurze persönliche Mitteilungen lesen und verstehen"
+    },
+    {
+      "id": "outline-entry-c849c4584f998154",
+      "parent": "outline-entry-1fca8f2b378e41e8",
+      "position": 1,
+      "label": "sehr einfachen Alltagstexten leicht auffindbare Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-f760c9e5e4bcc15e",
+      "parent": "outline-entry-1fca8f2b378e41e8",
+      "position": 2,
+      "label": "kurze (illustrierte) Geschichten verstehen, die in einfachen Worten verfasst sind"
+    },
+    {
+      "id": "outline-entry-e56cf0bbf90a4c5c",
+      "parent": "outline-entry-1fca8f2b378e41e8",
+      "position": 3,
+      "label": "einfache schriftliche Arbeitsanweisungen in der Zielsprache, ggf. mit muttersprachlicher Unterstützung verstehen"
+    },
+    {
+      "id": "outline-entry-cf3bcd1367b360c7",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 5,
+      "label": "Sprechen: an Gesprächen teilnehmen"
+    },
+    {
+      "id": "outline-entry-6cd01f19e2b4ebeb",
+      "parent": "outline-entry-cf3bcd1367b360c7",
+      "position": 0,
+      "label": "auf Fragen und Anweisungen der Lehrkraft im Unterricht mit einem begrenzten Repertoire an Redemitteln reagieren"
+    },
+    {
+      "id": "outline-entry-6e0ebd2e065ca491",
+      "parent": "outline-entry-cf3bcd1367b360c7",
+      "position": 1,
+      "label": "kurze Kennenlerngespräche (Gruß- und Abschiedsformeln, sich vorstellen und nach dem Befinden fragen) führen"
+    },
+    {
+      "id": "outline-entry-a30dc18627943718",
+      "parent": "outline-entry-cf3bcd1367b360c7",
+      "position": 2,
+      "label": "sich über Vorlieben und Abneigungen austauschen"
+    },
+    {
+      "id": "outline-entry-2b898cc6d44e91e0",
+      "parent": "outline-entry-cf3bcd1367b360c7",
+      "position": 3,
+      "label": "in sehr einfachen Alltagsgesprächen mit elementaren Wendungen agieren und reagieren"
+    },
+    {
+      "id": "outline-entry-ca47b163ba5a5656",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 6,
+      "label": "Sprechen: zusammenhängendes monologisches Sprechen"
+    },
+    {
+      "id": "outline-entry-3120b79607624cfb",
+      "parent": "outline-entry-ca47b163ba5a5656",
+      "position": 0,
+      "label": "sich selbst und andere vorstellen"
+    },
+    {
+      "id": "outline-entry-04d43b2906b7557d",
+      "parent": "outline-entry-ca47b163ba5a5656",
+      "position": 1,
+      "label": "einfache Aspekte des täglichen Lebens in einer Abfolge von einfachen Sätzen beschreiben"
+    },
+    {
+      "id": "outline-entry-e3e19fbe03e0d1fd",
+      "parent": "outline-entry-ca47b163ba5a5656",
+      "position": 2,
+      "label": "ein Objekt benennen und beschreiben, wenn man es anderen zeigt, und dabei elementare Wörter, Wendungen und formelhafte Ausdrücke verwenden"
+    },
+    {
+      "id": "outline-entry-3b6ec6bc861b8abc",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 7,
+      "label": "Schreiben"
+    },
+    {
+      "id": "outline-entry-6b4e4a78a1c61803",
+      "parent": "outline-entry-3b6ec6bc861b8abc",
+      "position": 0,
+      "label": "eine kurze, sehr einfache Nachricht verfassen, um andere über etwas zu informieren oder ihnen eine Frage zu stellen und dabei einfache Wörter und elementare Ausdrücke verwenden"
+    },
+    {
+      "id": "outline-entry-8072cc234554e03b",
+      "parent": "outline-entry-3b6ec6bc861b8abc",
+      "position": 1,
+      "label": "einfache Wendungen und Sätze über sich selbst und andere verfassen"
+    },
+    {
+      "id": "outline-entry-e0a8bb474c65f427",
+      "parent": "outline-entry-3b6ec6bc861b8abc",
+      "position": 2,
+      "label": "in einfachen Wendungen Objekte beschreiben"
+    },
+    {
+      "id": "outline-entry-720262d8f84f242e",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 8,
+      "label": "Sprachmittlung"
+    },
+    {
+      "id": "outline-entry-e85f23103cb191d5",
+      "parent": "outline-entry-720262d8f84f242e",
+      "position": 0,
+      "label": "aus sehr einfachen Texten relevante Informationen von unmittelbarem Interesse (z. B. Zahlen, Namen, Preise) entnehmen, um sie vorwiegend ins Deutsche zu mitteln"
+    },
+    {
+      "id": "outline-entry-ca472eac9e8e8bd6",
+      "parent": "outline-entry-720262d8f84f242e",
+      "position": 1,
+      "label": "die Perspektive des Gegenübers berücksichtigen"
+    },
+    {
+      "id": "outline-entry-f6f3bdf34c04540e",
+      "parent": "outline-entry-720262d8f84f242e",
+      "position": 2,
+      "label": "Gestik, Mimik und Visualisierungen benutzen, um Wortschatzlücken zu kompensieren"
+    },
+    {
+      "id": "outline-entry-68702a4c6ed13428",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 9,
+      "label": "Wortschatz"
+    },
+    {
+      "id": "outline-entry-615a11e934ddeaf9",
+      "parent": "outline-entry-68702a4c6ed13428",
+      "position": 0,
+      "label": "sich, andere und das eigene Lebensumfeld vorzustellen, z. B. Name, Alter, Interessen, Freizeitaktivitäten, einfachste Gemütszustände"
+    },
+    {
+      "id": "outline-entry-e09bd45f16514408",
+      "parent": "outline-entry-68702a4c6ed13428",
+      "position": 1,
+      "label": "Informationen zu einzelnen konkreten Situationen, Personen und Sachen zu geben und zu erfragen, z. B. Familie, Freunde, Wohnumfeld, Schulalltag, Medien"
+    },
+    {
+      "id": "outline-entry-e1bf27cf73345c83",
+      "parent": "outline-entry-68702a4c6ed13428",
+      "position": 2,
+      "label": "einfache Vorschläge zu machen und Verabredungen zu treffen"
+    },
+    {
+      "id": "outline-entry-f167ed7c001ac2b7",
+      "parent": "outline-entry-68702a4c6ed13428",
+      "position": 3,
+      "label": "einfache Alltagssituationen zu bewältigen, z. B. Alltagsrituale wie Begrüßung, Verabschiedung, Einkaufen, Restaurantbesuche, private Feiern"
+    },
+    {
+      "id": "outline-entry-7050305dda5a98e6",
+      "parent": "outline-entry-68702a4c6ed13428",
+      "position": 4,
+      "label": "gegenwärtige und zukünftige Ereignisse in elementarer Form auszudrücken"
+    },
+    {
+      "id": "outline-entry-ff9a116c9000e57b",
+      "parent": "outline-entry-68702a4c6ed13428",
+      "position": 5,
+      "label": "Aussagen durch einfachste Konnektoren zu verbinden, z. B. et, ou, mais, parce que, d’abord, après"
+    },
+    {
+      "id": "outline-entry-d96882df8bb71cca",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 10,
+      "label": "Lexiko-grammatische Einheiten"
+    },
+    {
+      "id": "outline-entry-db8008f3c788c968",
+      "parent": "outline-entry-d96882df8bb71cca",
+      "position": 0,
+      "label": "grundlegendem Unterrichtsvokabular, z. B. allez-y, on y va, c’est parti, ferme la fenêtre"
+    },
+    {
+      "id": "outline-entry-bfbc3e5f00f5d09b",
+      "parent": "outline-entry-d96882df8bb71cca",
+      "position": 1,
+      "label": "ausgewählten Formen regelmäßiger und unregelmäßiger Verben je nach Anwendungssituation, z. B. je voudrais, j’aimerais; il faut (Bedürfnisse und Notwendigkeit); j’ai + Partizip der er-Verben, j’ai fait, j’étais"
+    },
+    {
+      "id": "outline-entry-a55c1fa55f172c5a",
+      "parent": "outline-entry-d96882df8bb71cca",
+      "position": 2,
+      "label": "ausgewählten Präpositionalausdrücken, z. B. à Paris, en France/Allemagne"
+    },
+    {
+      "id": "outline-entry-2a6249227b44e0a7",
+      "parent": "outline-entry-d96882df8bb71cca",
+      "position": 3,
+      "label": "ausgewählten Wörtern und Wendungen zur Angabe von Mengen, z. B. peu de, beaucoup de"
+    },
+    {
+      "id": "outline-entry-becad4d5df484cf4",
+      "parent": "outline-entry-d96882df8bb71cca",
+      "position": 4,
+      "label": "ausgewählten Wörtern und Wendungen mit Relativpronomen, z. B. c’est une personne qui…, c’est une salle où..."
+    },
+    {
+      "id": "outline-entry-b540a78a499cf38c",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 11,
+      "label": "Grammatik"
+    },
+    {
+      "id": "outline-entry-361cfac65313aa88",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 0,
+      "label": "den Singular und den Plural der Nomen"
+    },
+    {
+      "id": "outline-entry-09d758f10d696dc2",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 1,
+      "label": "den bestimmten und den unbestimmten Artikel"
+    },
+    {
+      "id": "outline-entry-070cd89d04fdcf22",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 2,
+      "label": "einfache Aussagesätze"
+    },
+    {
+      "id": "outline-entry-b381bd8b7e9dfd1c",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 3,
+      "label": "einfache Fragesätze, die Fragepronomen qui, que, où, quand, comment, pourquoi, combien"
+    },
+    {
+      "id": "outline-entry-dc32f0b8fa9dd92a",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 4,
+      "label": "die Verneinung mit ne … pas"
+    },
+    {
+      "id": "outline-entry-f082b83271fed45e",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 5,
+      "label": "Farben, petit, grand, weitere ausgewählte Adjektive"
+    },
+    {
+      "id": "outline-entry-8f039040be3308a3",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 6,
+      "label": "Possessivbegleiter"
+    },
+    {
+      "id": "outline-entry-bbbce82708e8d721",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 7,
+      "label": "regelmäßige Verben auf -er im Präsens"
+    },
+    {
+      "id": "outline-entry-0576a02865848239",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 8,
+      "label": "avoir, être, faire, aller und ausgewählte häufig gebrauchte unregelmäßige Verben, z. B. Modalverben im Präsens"
+    },
+    {
+      "id": "outline-entry-fc6981e17f97c23e",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 9,
+      "label": "futur composé"
+    },
+    {
+      "id": "outline-entry-67b1176282cb4523",
+      "parent": "outline-entry-b540a78a499cf38c",
+      "position": 10,
+      "label": "elementare Präpositionen, z. B. lokale Präpositionen, de/à +Artikel"
+    },
+    {
+      "id": "outline-entry-14b30df9c4dfb142",
+      "parent": "outline-entry-fe27f996f7cad920",
+      "position": 12,
+      "label": "Aussprache und Intonation"
+    },
+    {
+      "id": "outline-entry-0dafe65d17795ed4",
+      "parent": "outline-entry-14b30df9c4dfb142",
+      "position": 0,
+      "label": "ein begrenztes Spektrum von Lauten sowie die Betonung von einfachen, vertrauten Wörtern und Wendungen korrekt kopieren"
+    },
+    {
+      "id": "outline-entry-99a8981cf0690e6c",
+      "parent": "outline-entry-14b30df9c4dfb142",
+      "position": 1,
+      "label": "die prosodischen Merkmale eines begrenzten Repertoires einfacher Wörter und Wendungen bzw. von Sätzen verständlich verwenden, wenngleich sich ein sehr starker Einfluss auf Betonung, Intonation und/oder Rhythmus durch andere Sprachen bemerkbar macht"
+    },
+    {
+      "id": "outline-entry-bfc0813fca7e9a77",
+      "parent": null,
+      "position": 1,
+      "label": "Schuljahrgänge 8/9 (A2)",
+      "short": "8/9"
+    },
+    {
+      "id": "outline-entry-f72540672e995804",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 0,
+      "label": "Themenfeld: Moi et les autres"
+    },
+    {
+      "id": "outline-entry-36dab5b428808f06",
+      "parent": "outline-entry-f72540672e995804",
+      "position": 0,
+      "label": "Angaben zur Person"
+    },
+    {
+      "id": "outline-entry-d77bb079131fa03e",
+      "parent": "outline-entry-36dab5b428808f06",
+      "position": 0,
+      "label": "Stärken und Schwächen"
+    },
+    {
+      "id": "outline-entry-8d28dfa2dc66ce95",
+      "parent": "outline-entry-36dab5b428808f06",
+      "position": 1,
+      "label": "Träume, Hoffnungen und Ängste"
+    },
+    {
+      "id": "outline-entry-23b25302579af3a5",
+      "parent": "outline-entry-36dab5b428808f06",
+      "position": 2,
+      "label": "Vorbilder"
+    },
+    {
+      "id": "outline-entry-9e3c1a2da51b9fdd",
+      "parent": "outline-entry-f72540672e995804",
+      "position": 1,
+      "label": "Familie"
+    },
+    {
+      "id": "outline-entry-1831cb5febd5ddc9",
+      "parent": "outline-entry-9e3c1a2da51b9fdd",
+      "position": 0,
+      "label": "Familienmodelle"
+    },
+    {
+      "id": "outline-entry-5765e25e475dc9f0",
+      "parent": "outline-entry-9e3c1a2da51b9fdd",
+      "position": 1,
+      "label": "Zusammenleben in der Familie"
+    },
+    {
+      "id": "outline-entry-8167be91d8cf009c",
+      "parent": "outline-entry-9e3c1a2da51b9fdd",
+      "position": 2,
+      "label": "familiäre Konflikte und Auseinandersetzungen"
+    },
+    {
+      "id": "outline-entry-00599aec16bf5f51",
+      "parent": "outline-entry-f72540672e995804",
+      "position": 2,
+      "label": "freundschaftliche Beziehungen"
+    },
+    {
+      "id": "outline-entry-b5b17babd61ed7ed",
+      "parent": "outline-entry-00599aec16bf5f51",
+      "position": 0,
+      "label": "Freundschaft und Liebe"
+    },
+    {
+      "id": "outline-entry-76b82259a0de12c7",
+      "parent": "outline-entry-00599aec16bf5f51",
+      "position": 1,
+      "label": "Akzeptanz und Ausgrenzung"
+    },
+    {
+      "id": "outline-entry-9a7dcdcf013f7236",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 1,
+      "label": "Themenfeld: La vie des jeunes"
+    },
+    {
+      "id": "outline-entry-cf8f04e2bc86db9d",
+      "parent": "outline-entry-9a7dcdcf013f7236",
+      "position": 0,
+      "label": "Lebens- und Sichtweisen"
+    },
+    {
+      "id": "outline-entry-84582bbf52562d74",
+      "parent": "outline-entry-cf8f04e2bc86db9d",
+      "position": 0,
+      "label": "Gesundheit und Ernährung"
+    },
+    {
+      "id": "outline-entry-b6cb0845d224aa29",
+      "parent": "outline-entry-cf8f04e2bc86db9d",
+      "position": 1,
+      "label": "Konsumverhalten"
+    },
+    {
+      "id": "outline-entry-9df777cf491f4a75",
+      "parent": "outline-entry-cf8f04e2bc86db9d",
+      "position": 2,
+      "label": "Auseinandersetzung mit Medien und deren Nutzung"
+    },
+    {
+      "id": "outline-entry-6641ab7e303ce5d5",
+      "parent": "outline-entry-9a7dcdcf013f7236",
+      "position": 1,
+      "label": "Freizeit"
+    },
+    {
+      "id": "outline-entry-4655db88b0e25fa6",
+      "parent": "outline-entry-6641ab7e303ce5d5",
+      "position": 0,
+      "label": "kulturelle und soziale Angebote"
+    },
+    {
+      "id": "outline-entry-826640b206236a21",
+      "parent": "outline-entry-6641ab7e303ce5d5",
+      "position": 1,
+      "label": "Ferienarbeit, Jobben"
+    },
+    {
+      "id": "outline-entry-68b6ab63a6cf9892",
+      "parent": "outline-entry-9a7dcdcf013f7236",
+      "position": 2,
+      "label": "Schule und Ausbildung"
+    },
+    {
+      "id": "outline-entry-2124b7268bfef72d",
+      "parent": "outline-entry-68b6ab63a6cf9892",
+      "position": 0,
+      "label": "Vorstellungen von der eigenen Zukunft"
+    },
+    {
+      "id": "outline-entry-fe53e3be2febd169",
+      "parent": "outline-entry-68b6ab63a6cf9892",
+      "position": 1,
+      "label": "Berufe und Bewerbungen"
+    },
+    {
+      "id": "outline-entry-c1451b28d330f847",
+      "parent": "outline-entry-68b6ab63a6cf9892",
+      "position": 2,
+      "label": "Auslandsaufenthalte"
+    },
+    {
+      "id": "outline-entry-8b59c390107b5173",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 2,
+      "label": "Themenfeld: La société et le monde"
+    },
+    {
+      "id": "outline-entry-ffc745615d30e2f2",
+      "parent": "outline-entry-8b59c390107b5173",
+      "position": 0,
+      "label": "gesellschaftliches Miteinander"
+    },
+    {
+      "id": "outline-entry-b6d0a30ee476e8a1",
+      "parent": "outline-entry-ffc745615d30e2f2",
+      "position": 0,
+      "label": "soziales und politisches Engagement"
+    },
+    {
+      "id": "outline-entry-a9d1ecd9a6ea8316",
+      "parent": "outline-entry-ffc745615d30e2f2",
+      "position": 1,
+      "label": "Migration und multi-/plurikulturelle Gesellschaft, kulturelle Vielfalt"
+    },
+    {
+      "id": "outline-entry-7c5685f4b31c3764",
+      "parent": "outline-entry-8b59c390107b5173",
+      "position": 1,
+      "label": "Natur und Umwelt"
+    },
+    {
+      "id": "outline-entry-a1982e10dac899d2",
+      "parent": "outline-entry-7c5685f4b31c3764",
+      "position": 0,
+      "label": "Klima- und Umweltschutz, Nachhaltigkeit"
+    },
+    {
+      "id": "outline-entry-8cff1d16abc9b602",
+      "parent": "outline-entry-7c5685f4b31c3764",
+      "position": 1,
+      "label": "Mobilität und Tourismus"
+    },
+    {
+      "id": "outline-entry-0ba182c39da8023b",
+      "parent": "outline-entry-8b59c390107b5173",
+      "position": 2,
+      "label": "Europa und die französischsprachige Welt"
+    },
+    {
+      "id": "outline-entry-744774189e07f315",
+      "parent": "outline-entry-0ba182c39da8023b",
+      "position": 0,
+      "label": "Leben in ausgewählten Metropolen, Regionen und Ländern"
+    },
+    {
+      "id": "outline-entry-734e3f6866812ffb",
+      "parent": "outline-entry-0ba182c39da8023b",
+      "position": 1,
+      "label": "deutsch-französische Beziehungen"
+    },
+    {
+      "id": "outline-entry-1532ac34c4106591",
+      "parent": "outline-entry-0ba182c39da8023b",
+      "position": 2,
+      "label": "historische und aktuelle Ereignisse und Persönlichkeiten"
+    },
+    {
+      "id": "outline-entry-28ca7fa32b0ac2f2",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 3,
+      "label": "Hörverstehen und audiovisuelles Verstehen"
+    },
+    {
+      "id": "outline-entry-152ab1b02101dd01",
+      "parent": "outline-entry-28ca7fa32b0ac2f2",
+      "position": 0,
+      "label": "grundlegende Anweisungen im Unterrichtsgeschehen verstehen und Beiträgen die wesentlichen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-350d6d9dfcc1edd9",
+      "parent": "outline-entry-28ca7fa32b0ac2f2",
+      "position": 1,
+      "label": "einfachen Gesprächen des Alltags folgen und die relevanten Informationen im Großen und Ganzen verstehen, wenn langsam und deutlich gesprochen wird"
+    },
+    {
+      "id": "outline-entry-a00cdfbf84722b16",
+      "parent": "outline-entry-28ca7fa32b0ac2f2",
+      "position": 2,
+      "label": "einfachen Hörtexten die wesentlichen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-90a9a88d7626388b",
+      "parent": "outline-entry-28ca7fa32b0ac2f2",
+      "position": 3,
+      "label": "einfachen audiovisuellen Texten folgen und ihnen gezielt Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-b0d50dca9ba9af0b",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 4,
+      "label": "Leseverstehen"
+    },
+    {
+      "id": "outline-entry-8b773e310a24cd31",
+      "parent": "outline-entry-b0d50dca9ba9af0b",
+      "position": 0,
+      "label": "einfache persönliche Mitteilungen lesen und verstehen"
+    },
+    {
+      "id": "outline-entry-afaab23a9fa8bd07",
+      "parent": "outline-entry-b0d50dca9ba9af0b",
+      "position": 1,
+      "label": "einfachen Alltagstexten die wesentlichen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-bc9ea4d232d132f9",
+      "parent": "outline-entry-b0d50dca9ba9af0b",
+      "position": 2,
+      "label": "Texte verstehen, in denen Menschen, Orte, Alltagsleben oder Kultur beschrieben werden, sofern sie in einfacher Sprache verfasst sind"
+    },
+    {
+      "id": "outline-entry-c5ae9d94f957b7d9",
+      "parent": "outline-entry-b0d50dca9ba9af0b",
+      "position": 3,
+      "label": "einfache, in der Zielsprache schriftlich verfasste Arbeitsanweisungen verstehen"
+    },
+    {
+      "id": "outline-entry-f9c0419d500f95de",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 5,
+      "label": "Sprechen: an Gesprächen teilnehmen"
+    },
+    {
+      "id": "outline-entry-682f159558eb2a47",
+      "parent": "outline-entry-f9c0419d500f95de",
+      "position": 0,
+      "label": "im Unterricht in einfachen Situationen mit einem begrenzten Repertoire an Redemitteln interagieren"
+    },
+    {
+      "id": "outline-entry-f58422749e6498b5",
+      "parent": "outline-entry-f9c0419d500f95de",
+      "position": 1,
+      "label": "sehr kurze Alltagsgespräche führen"
+    },
+    {
+      "id": "outline-entry-486afbfd4e47fe3d",
+      "parent": "outline-entry-f9c0419d500f95de",
+      "position": 2,
+      "label": "sich in einfachen routinemäßigen Situationen, in denen es um einen Austausch von Informationen, Erlebnissen und Meinungen geht, verständigen"
+    },
+    {
+      "id": "outline-entry-88b0e55e2cef8126",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 6,
+      "label": "Sprechen: zusammenhängendes monologisches Sprechen"
+    },
+    {
+      "id": "outline-entry-c0ca7aad8a9601a3",
+      "parent": "outline-entry-88b0e55e2cef8126",
+      "position": 0,
+      "label": "Menschen, Orte, Dinge und Alltagsroutinen beschreiben"
+    },
+    {
+      "id": "outline-entry-d9a250a8553515ad",
+      "parent": "outline-entry-88b0e55e2cef8126",
+      "position": 1,
+      "label": "Vorlieben oder Abneigungen sowie die eigenen Stärken und Schwächen ausdrücken"
+    },
+    {
+      "id": "outline-entry-9d7b5595da07e740",
+      "parent": "outline-entry-88b0e55e2cef8126",
+      "position": 2,
+      "label": "über Aktivitäten, z. B. am Wochenende oder in den Ferien sprechen"
+    },
+    {
+      "id": "outline-entry-042e3acff9590f07",
+      "parent": "outline-entry-88b0e55e2cef8126",
+      "position": 3,
+      "label": "ihre Meinung mit einfachen Worten vorstellen"
+    },
+    {
+      "id": "outline-entry-411a5a2181ae6900",
+      "parent": "outline-entry-88b0e55e2cef8126",
+      "position": 4,
+      "label": "sehr kurze einfache Präsentationen vortragen"
+    },
+    {
+      "id": "outline-entry-88f522416c0408cb",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 7,
+      "label": "Schreiben"
+    },
+    {
+      "id": "outline-entry-d3549ee21dc82682",
+      "parent": "outline-entry-88f522416c0408cb",
+      "position": 0,
+      "label": "kurze, einfache, formelhafte Notizen abfassen, wenn es um unmittelbar notwendige Dinge geht"
+    },
+    {
+      "id": "outline-entry-35d00b1e5f42c275",
+      "parent": "outline-entry-88f522416c0408cb",
+      "position": 1,
+      "label": "einfache Texte zu alltäglichen Anlässen verfassen"
+    },
+    {
+      "id": "outline-entry-ad55c98fe8f19cbf",
+      "parent": "outline-entry-88f522416c0408cb",
+      "position": 2,
+      "label": "eigene Eindrücke und Meinungen zu Themen von persönlichem Interesse äußern und dabei elementare Alltagswörter und Ausdrücke verwenden"
+    },
+    {
+      "id": "outline-entry-0239b254fa115449",
+      "parent": "outline-entry-88f522416c0408cb",
+      "position": 3,
+      "label": "kurze fiktive Biografien, einfache Gedichte und Fortsetzungen zu einer Geschichte verfassen"
+    },
+    {
+      "id": "outline-entry-9176d5a38dd3d89d",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 8,
+      "label": "Sprachmittlung"
+    },
+    {
+      "id": "outline-entry-2acbbbccbbb53a5a",
+      "parent": "outline-entry-9176d5a38dd3d89d",
+      "position": 0,
+      "label": "aus einfachen Texten (z. B. Mitteilung, Rezept, Anleitung) spezifische Informationen zu vertrauten Themen von unmittelbarem Interesse mündlich und zunehmend auch schriftlich mitteln"
+    },
+    {
+      "id": "outline-entry-a204ed54ee6ce807",
+      "parent": "outline-entry-9176d5a38dd3d89d",
+      "position": 1,
+      "label": "die für den Adressaten /die Adressatin relevanten Informationen auswählen"
+    },
+    {
+      "id": "outline-entry-3fc1a9c6706031c2",
+      "parent": "outline-entry-9176d5a38dd3d89d",
+      "position": 2,
+      "label": "ihre Aussagen adressaten- und situationsgerecht formulieren"
+    },
+    {
+      "id": "outline-entry-e000a7b8f4b3c535",
+      "parent": "outline-entry-9176d5a38dd3d89d",
+      "position": 3,
+      "label": "Kompensationsstrategien anwenden (Verwendung von Beispielen, Gebrauch von Antonymen, Synonymen und Internationalismen, Vereinfachung von Strukturen etc.)"
+    },
+    {
+      "id": "outline-entry-5e93bbe2a578e0ab",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 9,
+      "label": "Wortschatz"
+    },
+    {
+      "id": "outline-entry-a6d204188ed73e07",
+      "parent": "outline-entry-5e93bbe2a578e0ab",
+      "position": 0,
+      "label": "sich zu alltäglichen Themen ihres erweiterten Umfeldes zu äußern, z. B. Zusammenleben in der Familie, Freundschaft und Liebe, Konsumverhalten, Reisen, Jobben"
+    },
+    {
+      "id": "outline-entry-bc2d04c86c2d45cf",
+      "parent": "outline-entry-5e93bbe2a578e0ab",
+      "position": 1,
+      "label": "Gefühle und persönliche Wertungen auszudrücken"
+    },
+    {
+      "id": "outline-entry-5ed63d152f757324",
+      "parent": "outline-entry-5e93bbe2a578e0ab",
+      "position": 2,
+      "label": "mithilfe von memorierten Sätzen, Wortgruppen und Redeformeln Stellung zu nehmen und in begrenztem Rahmen zu argumentieren"
+    },
+    {
+      "id": "outline-entry-71985a8525f753a6",
+      "parent": "outline-entry-5e93bbe2a578e0ab",
+      "position": 3,
+      "label": "konkrete gegenwärtige, zukünftige und vergangene Handlungen, Sachverhalte und Ereignisse in einfacher Form auszudrücken"
+    },
+    {
+      "id": "outline-entry-c81be5cfa99eeba9",
+      "parent": "outline-entry-5e93bbe2a578e0ab",
+      "position": 4,
+      "label": "Aussagen durch ein erweitertes Repertoire an einfachen Konnektoren zu verbinden, z. B. quand, pendant, hier, autrefois"
+    },
+    {
+      "id": "outline-entry-c493a15f8f284c6f",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 10,
+      "label": "Lexiko-grammatische Einheiten"
+    },
+    {
+      "id": "outline-entry-57b5cf3e013dc3ac",
+      "parent": "outline-entry-c493a15f8f284c6f",
+      "position": 0,
+      "label": "Formen des conditionnel présent regelmäßiger und unregelmäßiger Verben, z. B. on pourrait; à ta place, je ferais"
+    },
+    {
+      "id": "outline-entry-4a3a8360ea979827",
+      "parent": "outline-entry-c493a15f8f284c6f",
+      "position": 1,
+      "label": "Wörtern und Wendungen mit den Pronomen en, y, z. B. j'en prends deux kilos, j'y vais"
+    },
+    {
+      "id": "outline-entry-78dd85cc90ff2fe8",
+      "parent": "outline-entry-c493a15f8f284c6f",
+      "position": 2,
+      "label": "Wörtern und Wendungen der indirekten Rede, z. B. elle dit que…, elle demande si/où/pourquoi…"
+    },
+    {
+      "id": "outline-entry-5b40511a94794bef",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 11,
+      "label": "Grammatik"
+    },
+    {
+      "id": "outline-entry-c08bcbfc77c93594",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 0,
+      "label": "weitere frequente regelmäßige und unregelmäßige Verben"
+    },
+    {
+      "id": "outline-entry-78e16a46861921c0",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 1,
+      "label": "weitere Verneinungen"
+    },
+    {
+      "id": "outline-entry-c78898753a2526d5",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 2,
+      "label": "passé composé mit avoir und être"
+    },
+    {
+      "id": "outline-entry-c2a26c579c4a5a3a",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 3,
+      "label": "imparfait"
+    },
+    {
+      "id": "outline-entry-1a0b68f2687e3264",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 4,
+      "label": "passé composé und imparfait in ausgewählten Anwendungssituationen"
+    },
+    {
+      "id": "outline-entry-c57c8c797fe9e461",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 5,
+      "label": "Präpositionen in frequenten Anwendungssituationen, z. B. bei Ländern und Städten, bei jouer à/de"
+    },
+    {
+      "id": "outline-entry-9c2090200653a18e",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 6,
+      "label": "frequente Adjektive und ihre Vergleichsformen (Komparativ und Superlativ)"
+    },
+    {
+      "id": "outline-entry-d4a192a87f7aebe7",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 7,
+      "label": "Mengenangaben mit de, z. B. beaucoup de, peu de, un kilo de, une bouteille de"
+    },
+    {
+      "id": "outline-entry-28aab14a9341d26c",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 8,
+      "label": "die Relativpronomen qui, que, où"
+    },
+    {
+      "id": "outline-entry-6059c185383a3ab9",
+      "parent": "outline-entry-5b40511a94794bef",
+      "position": 9,
+      "label": "direkte /indirekte Objektpronomen"
+    },
+    {
+      "id": "outline-entry-753afc96d0e195a6",
+      "parent": "outline-entry-bfc0813fca7e9a77",
+      "position": 12,
+      "label": "Aussprache und Intonation"
+    },
+    {
+      "id": "outline-entry-7065341a5ada843e",
+      "parent": "outline-entry-753afc96d0e195a6",
+      "position": 0,
+      "label": "vertraute Wörter klar aussprechen, wenngleich ein starker Einfluss anderer Sprachen die Verständlichkeit beeinträchtigen kann"
+    },
+    {
+      "id": "outline-entry-ed95de7253802c57",
+      "parent": "outline-entry-753afc96d0e195a6",
+      "position": 1,
+      "label": "prosodische Merkmale von Alltagswörtern und Wendungen verständlich verwenden, auch wenn sich ein starker Einfluss auf Betonung, Intonation und/oder Rhythmus durch andere Sprachen bemerkbar macht"
+    },
+    {
+      "id": "outline-entry-5241c01b769c8563",
+      "parent": null,
+      "position": 2,
+      "label": "Schuljahrgang 10 (A2, in Teilen B1)",
+      "short": "10"
+    },
+    {
+      "id": "outline-entry-4d131858631fe87a",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 0,
+      "label": "Themenfeld: Moi et les autres"
+    },
+    {
+      "id": "outline-entry-fd08e75e5fb67b5d",
+      "parent": "outline-entry-4d131858631fe87a",
+      "position": 0,
+      "label": "Angaben zur Person"
+    },
+    {
+      "id": "outline-entry-274d41f0033d9087",
+      "parent": "outline-entry-fd08e75e5fb67b5d",
+      "position": 0,
+      "label": "Stärken und Schwächen"
+    },
+    {
+      "id": "outline-entry-a864468e7941ace5",
+      "parent": "outline-entry-fd08e75e5fb67b5d",
+      "position": 1,
+      "label": "Träume, Hoffnungen und Ängste"
+    },
+    {
+      "id": "outline-entry-a4f4fc8582a477c0",
+      "parent": "outline-entry-fd08e75e5fb67b5d",
+      "position": 2,
+      "label": "Vorbilder"
+    },
+    {
+      "id": "outline-entry-6449d09f74463328",
+      "parent": "outline-entry-4d131858631fe87a",
+      "position": 1,
+      "label": "Familie"
+    },
+    {
+      "id": "outline-entry-8e390fc6424456ad",
+      "parent": "outline-entry-6449d09f74463328",
+      "position": 0,
+      "label": "Familienmodelle"
+    },
+    {
+      "id": "outline-entry-7593b68749384230",
+      "parent": "outline-entry-6449d09f74463328",
+      "position": 1,
+      "label": "Zusammenleben in der Familie"
+    },
+    {
+      "id": "outline-entry-dc23fe84554fe973",
+      "parent": "outline-entry-6449d09f74463328",
+      "position": 2,
+      "label": "familiäre Konflikte und Auseinandersetzungen"
+    },
+    {
+      "id": "outline-entry-e5e277a2ade7cc48",
+      "parent": "outline-entry-4d131858631fe87a",
+      "position": 2,
+      "label": "freundschaftliche Beziehungen"
+    },
+    {
+      "id": "outline-entry-7298b79fd5074238",
+      "parent": "outline-entry-e5e277a2ade7cc48",
+      "position": 0,
+      "label": "Freundschaft und Liebe"
+    },
+    {
+      "id": "outline-entry-cbfef61ebe6e0a21",
+      "parent": "outline-entry-e5e277a2ade7cc48",
+      "position": 1,
+      "label": "Akzeptanz und Ausgrenzung"
+    },
+    {
+      "id": "outline-entry-d087d3e1d3d55687",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 1,
+      "label": "Themenfeld: La vie des jeunes"
+    },
+    {
+      "id": "outline-entry-450fa290bd380340",
+      "parent": "outline-entry-d087d3e1d3d55687",
+      "position": 0,
+      "label": "Lebens- und Sichtweisen"
+    },
+    {
+      "id": "outline-entry-5828b5de1f33b434",
+      "parent": "outline-entry-450fa290bd380340",
+      "position": 0,
+      "label": "Gesundheit und Ernährung"
+    },
+    {
+      "id": "outline-entry-f891911449a0ad38",
+      "parent": "outline-entry-450fa290bd380340",
+      "position": 1,
+      "label": "Konsumverhalten"
+    },
+    {
+      "id": "outline-entry-c730a03bb797d77a",
+      "parent": "outline-entry-450fa290bd380340",
+      "position": 2,
+      "label": "Auseinandersetzung mit Medien und deren Nutzung"
+    },
+    {
+      "id": "outline-entry-9e2eb111f3aeb799",
+      "parent": "outline-entry-d087d3e1d3d55687",
+      "position": 1,
+      "label": "Freizeit"
+    },
+    {
+      "id": "outline-entry-c67bf5e25f98127f",
+      "parent": "outline-entry-9e2eb111f3aeb799",
+      "position": 0,
+      "label": "kulturelle und soziale Angebote"
+    },
+    {
+      "id": "outline-entry-40ef232a8123e5c4",
+      "parent": "outline-entry-9e2eb111f3aeb799",
+      "position": 1,
+      "label": "Ferienarbeit, Jobben"
+    },
+    {
+      "id": "outline-entry-2d9f4fdcb1ca4507",
+      "parent": "outline-entry-d087d3e1d3d55687",
+      "position": 2,
+      "label": "Schule und Ausbildung"
+    },
+    {
+      "id": "outline-entry-569d8ba283f4bc6d",
+      "parent": "outline-entry-2d9f4fdcb1ca4507",
+      "position": 0,
+      "label": "Vorstellungen von der eigenen Zukunft"
+    },
+    {
+      "id": "outline-entry-09febce5bbab3697",
+      "parent": "outline-entry-2d9f4fdcb1ca4507",
+      "position": 1,
+      "label": "Berufe und Bewerbungen"
+    },
+    {
+      "id": "outline-entry-ba6347d84565fbbb",
+      "parent": "outline-entry-2d9f4fdcb1ca4507",
+      "position": 2,
+      "label": "Auslandsaufenthalte"
+    },
+    {
+      "id": "outline-entry-ceb44c03dbd2159d",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 2,
+      "label": "Themenfeld: La société et le monde"
+    },
+    {
+      "id": "outline-entry-9d398c857a282a59",
+      "parent": "outline-entry-ceb44c03dbd2159d",
+      "position": 0,
+      "label": "gesellschaftliches Miteinander"
+    },
+    {
+      "id": "outline-entry-8fe6c79428227723",
+      "parent": "outline-entry-9d398c857a282a59",
+      "position": 0,
+      "label": "soziales und politisches Engagement"
+    },
+    {
+      "id": "outline-entry-4b73433bab7ffa98",
+      "parent": "outline-entry-9d398c857a282a59",
+      "position": 1,
+      "label": "Migration und multi-/plurikulturelle Gesellschaft, kulturelle Vielfalt"
+    },
+    {
+      "id": "outline-entry-f4575611a2106df9",
+      "parent": "outline-entry-ceb44c03dbd2159d",
+      "position": 1,
+      "label": "Natur und Umwelt"
+    },
+    {
+      "id": "outline-entry-4dbac09286da740c",
+      "parent": "outline-entry-f4575611a2106df9",
+      "position": 0,
+      "label": "Klima- und Umweltschutz, Nachhaltigkeit"
+    },
+    {
+      "id": "outline-entry-f012ddf08abfbbb1",
+      "parent": "outline-entry-f4575611a2106df9",
+      "position": 1,
+      "label": "Mobilität und Tourismus"
+    },
+    {
+      "id": "outline-entry-b8d4c50be6ab8805",
+      "parent": "outline-entry-ceb44c03dbd2159d",
+      "position": 2,
+      "label": "Europa und die französischsprachige Welt"
+    },
+    {
+      "id": "outline-entry-c4743476affa6089",
+      "parent": "outline-entry-b8d4c50be6ab8805",
+      "position": 0,
+      "label": "Leben in ausgewählten Metropolen, Regionen und Ländern"
+    },
+    {
+      "id": "outline-entry-deb43eb6106f22aa",
+      "parent": "outline-entry-b8d4c50be6ab8805",
+      "position": 1,
+      "label": "deutsch-französische Beziehungen"
+    },
+    {
+      "id": "outline-entry-77ac6165fef91a8c",
+      "parent": "outline-entry-b8d4c50be6ab8805",
+      "position": 2,
+      "label": "historische und aktuelle Ereignisse und Persönlichkeiten"
+    },
+    {
+      "id": "outline-entry-4028755e76138c68",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 3,
+      "label": "Hörverstehen und audiovisuelles Verstehen"
+    },
+    {
+      "id": "outline-entry-d36fb3d83b62fa81",
+      "parent": "outline-entry-4028755e76138c68",
+      "position": 0,
+      "label": "Anweisungen im Unterrichtsgeschehen verstehen und Beiträgen die wesentlichen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-64bf21bf693e241a",
+      "parent": "outline-entry-4028755e76138c68",
+      "position": 1,
+      "label": "strukturell unkomplizierten Gesprächen folgen und die Hauptpunkte verstehen, sofern deutlich artikuliert und in Standardsprache gesprochen wird"
+    },
+    {
+      "id": "outline-entry-916da9af755b1625",
+      "parent": "outline-entry-4028755e76138c68",
+      "position": 2,
+      "label": "unkomplizierten Hörtexten die wesentlichen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-a00845270a0cb19e",
+      "parent": "outline-entry-4028755e76138c68",
+      "position": 3,
+      "label": "unkomplizierten audiovisuellen Texten folgen und ihnen die wesentlichen Informationen entnehmen"
+    },
+    {
+      "id": "outline-entry-3ccf83cd84ab35b4",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 4,
+      "label": "Leseverstehen"
+    },
+    {
+      "id": "outline-entry-60d14eab6403d26f",
+      "parent": "outline-entry-3ccf83cd84ab35b4",
+      "position": 0,
+      "label": "detailliertere, persönliche Mitteilungen verstehen, in denen über vertraute Themen gesprochen wird"
+    },
+    {
+      "id": "outline-entry-b190928e58d88bb2",
+      "parent": "outline-entry-3ccf83cd84ab35b4",
+      "position": 1,
+      "label": "in unkomplizierten Sachtexten, auch zur Berufsorientierung, die wesentlichen Aspekte erfassen"
+    },
+    {
+      "id": "outline-entry-fdf0fb391ea16fbc",
+      "parent": "outline-entry-3ccf83cd84ab35b4",
+      "position": 2,
+      "label": "einfache literarische Texte verstehen und ihnen Informationen zu Personen, Handlung und Gefühlen entnehmen"
+    },
+    {
+      "id": "outline-entry-3b82732e1227b0ab",
+      "parent": "outline-entry-3ccf83cd84ab35b4",
+      "position": 3,
+      "label": "komplexere, in der Zielsprache verfasste Aufgabenstellungen verstehen"
+    },
+    {
+      "id": "outline-entry-c8ed2f5b5d11c227",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 5,
+      "label": "Sprechen: an Gesprächen teilnehmen"
+    },
+    {
+      "id": "outline-entry-5192302306643e90",
+      "parent": "outline-entry-c8ed2f5b5d11c227",
+      "position": 0,
+      "label": "im Unterricht in routinemäßigen Situationen mit einem erweiterten Repertoire an Redemitteln interagieren und kooperieren"
+    },
+    {
+      "id": "outline-entry-17953a096157399c",
+      "parent": "outline-entry-c8ed2f5b5d11c227",
+      "position": 1,
+      "label": "an informellen und formellen Gesprächen, auch im beruflichen Kontext, teilnehmen"
+    },
+    {
+      "id": "outline-entry-e40ed15607242ea0",
+      "parent": "outline-entry-c8ed2f5b5d11c227",
+      "position": 2,
+      "label": "in Alltagsgesprächen Vorschläge machen und begründen, persönliche Meinungen und Standpunkte äußern bzw. erfragen"
+    },
+    {
+      "id": "outline-entry-9ac144da0af799ee",
+      "parent": "outline-entry-c8ed2f5b5d11c227",
+      "position": 3,
+      "label": "Gefühle wie Überraschung, Freude, Trauer, Interesse und Gleichgültigkeit ausdrücken und auf entsprechende Gefühlsäußerungen reagieren"
+    },
+    {
+      "id": "outline-entry-9cb20df4ffa5fb02",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 6,
+      "label": "Sprechen: zusammenhängendes monologisches Sprechen"
+    },
+    {
+      "id": "outline-entry-822596ca2d6ff04f",
+      "parent": "outline-entry-9cb20df4ffa5fb02",
+      "position": 0,
+      "label": "über Aspekte des eigenen alltäglichen Lebensbereiches berichten"
+    },
+    {
+      "id": "outline-entry-36577873ffbaf977",
+      "parent": "outline-entry-9cb20df4ffa5fb02",
+      "position": 1,
+      "label": "über ein Ereignis oder eine Tätigkeit berichten"
+    },
+    {
+      "id": "outline-entry-e466385177feb673",
+      "parent": "outline-entry-9cb20df4ffa5fb02",
+      "position": 2,
+      "label": "Meinungen und Vorstellungen ausdrücken und mit einfachen Wendungen begründen"
+    },
+    {
+      "id": "outline-entry-d59dd5ae93637329",
+      "parent": "outline-entry-9cb20df4ffa5fb02",
+      "position": 3,
+      "label": "eine unkomplizierte Präsentation klar und adressatengerecht vortragen"
+    },
+    {
+      "id": "outline-entry-a012907b5e2bc117",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 7,
+      "label": "Schreiben"
+    },
+    {
+      "id": "outline-entry-ae19f3527ad46eee",
+      "parent": "outline-entry-a012907b5e2bc117",
+      "position": 0,
+      "label": "einfache Informationen von unmittelbarer Bedeutung geben oder erfragen und dabei deutlich machen, was sie für wichtig halten"
+    },
+    {
+      "id": "outline-entry-96d54dce344c08c2",
+      "parent": "outline-entry-a012907b5e2bc117",
+      "position": 1,
+      "label": "einen persönlichen Brief verfassen und darin über Erfahrungen, Gefühle, Ereignisse berichten"
+    },
+    {
+      "id": "outline-entry-d33ddcc70ae7ebf9",
+      "parent": "outline-entry-a012907b5e2bc117",
+      "position": 2,
+      "label": "eine einfache Geschichte erzählen"
+    },
+    {
+      "id": "outline-entry-661df61d52d6c146",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 8,
+      "label": "Sprachmittlung"
+    },
+    {
+      "id": "outline-entry-2f449b8aeb78d45b",
+      "parent": "outline-entry-661df61d52d6c146",
+      "position": 0,
+      "label": "aus einfachen Texten zu vertrauten Themen spezifische Informationen vorwiegend schriftlich ins Französische mitteln"
+    },
+    {
+      "id": "outline-entry-3f00e33ef8cd92b0",
+      "parent": "outline-entry-661df61d52d6c146",
+      "position": 1,
+      "label": "die für den Adressaten /die Adressatin relevanten Informationen auswählen"
+    },
+    {
+      "id": "outline-entry-d15a2e545320000f",
+      "parent": "outline-entry-661df61d52d6c146",
+      "position": 2,
+      "label": "ihre Aussage adressaten- und situationsgerecht formulieren"
+    },
+    {
+      "id": "outline-entry-2126d44e60bafb93",
+      "parent": "outline-entry-661df61d52d6c146",
+      "position": 3,
+      "label": "Kompensationsstrategien anwenden (Verwendung von Beispielen, Gebrauch von Antonymen, Synonymen und Internationalismen, Vereinfachung von Strukturen, Paraphrasierung etc.)"
+    },
+    {
+      "id": "outline-entry-df510e0c2aa3d587",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 9,
+      "label": "Wortschatz"
+    },
+    {
+      "id": "outline-entry-4f4e6ffdc2e35e4b",
+      "parent": "outline-entry-df510e0c2aa3d587",
+      "position": 0,
+      "label": "sich zu den meisten Themen ihres erweiterten Umfeldes sowie zu vertrauten gesellschaftlichen und kulturellen Themenbereichen zu äußern"
+    },
+    {
+      "id": "outline-entry-e1de14621dff4741",
+      "parent": "outline-entry-df510e0c2aa3d587",
+      "position": 1,
+      "label": "gegenwärtige, zukünftige und vergangene Handlungen, Sachverhalte und Ereignisse auszudrücken"
+    },
+    {
+      "id": "outline-entry-cb14f493439f968c",
+      "parent": "outline-entry-df510e0c2aa3d587",
+      "position": 2,
+      "label": "zunehmend differenziert Gefühle und persönliche Wertungen zu äußern, zu argumentieren und zu diskutieren"
+    },
+    {
+      "id": "outline-entry-93f2a1627519eef9",
+      "parent": "outline-entry-df510e0c2aa3d587",
+      "position": 3,
+      "label": "Vorschläge, Ratschläge und Bitten auszudrücken"
+    },
+    {
+      "id": "outline-entry-43bd7aae0cd25459",
+      "parent": "outline-entry-df510e0c2aa3d587",
+      "position": 4,
+      "label": "Aussagen durch ein erweitertes Repertoire an Konnektoren zu verbinden"
+    },
+    {
+      "id": "outline-entry-60eb661331b88a73",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 10,
+      "label": "Lexiko-grammatische Einheiten"
+    },
+    {
+      "id": "outline-entry-c68d25f41ed73059",
+      "parent": "outline-entry-60eb661331b88a73",
+      "position": 0,
+      "label": "Formen des gérondif, z. B. en mangeant, en travaillant"
+    },
+    {
+      "id": "outline-entry-1f356d99e9e8f366",
+      "parent": "outline-entry-60eb661331b88a73",
+      "position": 1,
+      "label": "frequente Auslöser und Formen des subjonctif, z. B. il faut que, je voudrais que"
+    },
+    {
+      "id": "outline-entry-d589db588ee28e8a",
+      "parent": "outline-entry-60eb661331b88a73",
+      "position": 2,
+      "label": "Wendungen mit den Pronomen en, y, z. B. j’en parle, j’y pense, je m’en occupe, j’y vais"
+    },
+    {
+      "id": "outline-entry-fa65c028a63def40",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 11,
+      "label": "Grammatik"
+    },
+    {
+      "id": "outline-entry-3d740f32b620e535",
+      "parent": "outline-entry-fa65c028a63def40",
+      "position": 0,
+      "label": "futur simple"
+    },
+    {
+      "id": "outline-entry-1e6f87df32f82350",
+      "parent": "outline-entry-fa65c028a63def40",
+      "position": 1,
+      "label": "conditionnel présent"
+    },
+    {
+      "id": "outline-entry-dded2276ad7e6428",
+      "parent": "outline-entry-fa65c028a63def40",
+      "position": 2,
+      "label": "Bedingungssätze Typ II (imparfait + conditionnel présent) und Typ I (présent + futur)"
+    },
+    {
+      "id": "outline-entry-3faa312936c23ae4",
+      "parent": "outline-entry-fa65c028a63def40",
+      "position": 3,
+      "label": "frequente Infinitivkonstruktionen: pour faire qc, sans faire qc"
+    },
+    {
+      "id": "outline-entry-d8dafec3b9ca4839",
+      "parent": "outline-entry-fa65c028a63def40",
+      "position": 4,
+      "label": "frequente Adverbien und ihre Vergleichsformen"
+    },
+    {
+      "id": "outline-entry-8f64f9ef1f9a6909",
+      "parent": "outline-entry-5241c01b769c8563",
+      "position": 12,
+      "label": "Aussprache und Intonation"
+    },
+    {
+      "id": "outline-entry-f2170eb8f1379481",
+      "parent": "outline-entry-8f64f9ef1f9a6909",
+      "position": 0,
+      "label": "sich zumeist einer durchgängig verständlichen Aussprache bedienen, wenngleich einzelne weniger vertraute Laute und Wörter noch falsch ausgesprochen werden"
+    },
+    {
+      "id": "outline-entry-6ce203479909a427",
+      "parent": "outline-entry-8f64f9ef1f9a6909",
+      "position": 1,
+      "label": "auf verständliche Weise Inhalte übermitteln, auch wenn ein starker Einfluss auf Betonung, Intonation und/oder Rhythmus durch andere Sprachen bemerkbar ist"
+    }
+  ]
+}

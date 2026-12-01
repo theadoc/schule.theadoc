@@ -22,8 +22,19 @@ export type DraftDetail = {
   preview: string | null;
   validation: string | null;
 };
-export type Edition = { id: string; subject: string; label: string; source: string };
-export type Entry = { id: string; edition: string; parent: string | null; position: number; label: string };
+export type Edition = {
+  id: string;
+  /** Subject, plus the Land when another curriculum has the same subject: "Mathematik · Niedersachsen". */
+  name: string;
+  subject: string;
+  state: string;
+  schoolType: string;
+  /** What the top-level entries are: "Jahrgang", "Niveaustufe". */
+  levels: string;
+  label: string;
+  source: string;
+};
+export type Entry = { id: string; edition: string; parent: string | null; position: number; label: string; short?: string };
 export type CurriculumData = { curricula: Edition[]; entries: Entry[]; public: Record<string, number> };
 export type Profile = { byline: string; editions: string[]; chosen: boolean };
 export type Connection = { id: string; name: string };

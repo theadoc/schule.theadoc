@@ -63,20 +63,26 @@ Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporär
 
 ## Übungskatalog und Demos
 
-Die Werkstatt ordnet Entwürfe Themen aus den niedersächsischen Kerncurricula für
-das Gymnasium (Schuljahrgänge 5–10) zu und filtert danach:
+Die Werkstatt ordnet Entwürfe Themen aus Kerncurricula und Rahmenlehrplänen
+zu und filtert danach:
 
-| Fach | Kerncurriculum | Gliederung |
-| --- | --- | --- |
-| Mathematik | [Kerncurriculum Mathematik 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1779) | Lernbereiche (Kapitel 3.3), Aufbereitung aus Gestalts |
-| Physik | [Kerncurriculum Naturwissenschaften 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1061) | Doppeljahrgang › Themenbereich › Fachwissen (Kapitel 2.3.3) |
+| Land | Fach | Lehrplan | Gliederung |
+| --- | --- | --- | --- |
+| Berlin-Brandenburg | Mathematik | [Rahmenlehrplan 1–10, Teil C Mathematik, Fassung 2023](https://bildungsserver.berlin-brandenburg.de/rlp-online/c-faecher/mathematik/) | Niveaustufe A–H › Themenbereich › Tabellenspalte › Inhalt (Kapitel 3) |
+| Niedersachsen | Französisch | [Kerncurriculum Französisch Sek I 2025](https://cuvo.nibis.de/index.php?p=detail_view&docid=2235) | Schuljahrgänge 6/7, 8/9, 10 › Themenfeld oder Kompetenzbereich › Kompetenz (Kapitel 2.2 und 3) |
+| Niedersachsen | Mathematik | [Kerncurriculum Mathematik Gymnasium 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1779) | Lernbereiche (Kapitel 3.3), Aufbereitung aus Gestalts |
+| Niedersachsen | Physik | [Kerncurriculum Naturwissenschaften Gymnasium 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1061) | Doppeljahrgang › Themenbereich › Fachwissen (Kapitel 2.3.3) |
 
-Jedes Kerncurriculum liegt als eigenständige Datei in `curricula/`, mit Metadaten
-(Fach, Quelle, Bezeichnung) und Themenbaum. `src/curriculum.rs` bettet die Dateien
-ein und gleicht sie beim Start mit der Datenbank ab. Ein weiteres Fach braucht nur
-eine neue Datei und einen Eintrag in `SOURCES`. Die Physik-Datei erzeugt
-`curricula/tools/de-ni-gym-physik-2015.py` aus dem PDF des Kerncurriculums. Die IDs
-der Einträge bleiben dabei stabil.
+Jeder Lehrplan liegt als eigenständige Datei in `curricula/`, mit Metadaten
+(Land, Fach, Quelle, Bezeichnung, Art der obersten Stufe) und Themenbaum. Die
+obersten Einträge tragen eine Kurzform (`short`, etwa „5/6“ oder „D“) für Pfade
+und Filter. Teilen sich zwei Lehrpläne ein Fach, nennt die Werkstatt das Land
+mit („Mathematik · Berlin-Brandenburg“). `src/curriculum.rs` bettet die Dateien
+ein und gleicht sie beim Start mit der Datenbank ab. Ein weiterer Lehrplan
+braucht nur eine neue Datei und einen Eintrag in `SOURCES`. Die Skripte in
+`curricula/tools/` erzeugen die Dateien für Physik, Französisch und Berlin aus
+den PDFs der Lehrpläne (`pdftotext`, `pdftocairo`); die Quelle steht jeweils im
+Skript. Die IDs der Einträge bleiben dabei stabil.
 
 Eine Katalogfreigabe enthält eine Auswahl der gespeicherten Themen sowie einen
 öffentlichen Namen. Lehrkräfte übernehmen den veröffentlichten Stand in ihre

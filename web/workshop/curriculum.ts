@@ -1,4 +1,4 @@
-// Curriculum reference data: editions (one per subject for now) and topic trees.
+// Curriculum reference data: editions (Kerncurricula, Rahmenlehrpläne) and topic trees.
 import type { CurriculumData, Edition } from "./api";
 
 export type Topic = {
@@ -6,6 +6,8 @@ export type Topic = {
   edition: string;
   parent: string | null;
   label: string;
+  /** Short label of a top-level entry, e.g. "7/8" or "D". */
+  short: string;
   /** "Physik › Doppelschuljahrgang 7/8 › …" for tooltips and search. */
   path: string;
   children: string[];
@@ -16,8 +18,6 @@ export type EditionNode = Edition & { roots: string[]; count: number };
 
 export const RELEVANCE: [number, string][] = [[3, "Kernthema"], [2, "Passt dazu"], [1, "Am Rande"]];
 export const DEFAULT_RELEVANCE = 2;
-
-export const gradeShort = (label: string) => label.replace(/^Doppelschuljahrgang\s*/, "");
 
 export class Curriculum {
   editions = new Map<string, EditionNode>();
@@ -31,7 +31,8 @@ export class Curriculum {
       const edition = this.editions.get(entry.edition)!;
       this.topics.set(entry.id, {
         ...entry,
-        path: (parent ? parent.path : edition.subject) + " › " + entry.label,
+        short: entry.short ?? entry.label,
+        path: (parent ? parent.path : edition.name) + " › " + entry.label,
         children: [],
         count: counts[entry.id] || 0,
       });
@@ -45,18 +46,20 @@ export class Curriculum {
   topic = (id: string) => this.topics.get(id)!;
   edition = (id: string) => this.editions.get(this.topic(id).edition)!;
   subject = (id: string) => this.edition(id).subject;
+  /** The edition's display name, see Edition.name. */
+  editionName = (id: string) => this.edition(id).name;
 
   root(id: string) {
     while (this.topic(id).parent) id = this.topic(id).parent!;
     return id;
   }
 
-  /** The year group ("7/8") of an entry. */
-  grade = (id: string) => gradeShort(this.topic(this.root(id)).label);
+  /** The year group ("7/8") or level ("D") of an entry. */
+  grade = (id: string) => this.topic(this.root(id)).short;
 
-  /** "Physik · 7/8 · Dauermagnete": subject and year group give context to a label. */
+  /** "Physik · 7/8 · Dauermagnete": curriculum and year group give context to a label. */
   name(id: string) {
-    const parts = [this.subject(id), this.grade(id)];
+    const parts = [this.editionName(id), this.grade(id)];
     if (this.root(id) !== id) parts.push(this.topic(id).label);
     return parts.join(" · ");
   }

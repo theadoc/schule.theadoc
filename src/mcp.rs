@@ -87,7 +87,8 @@ fn topic(entry: &curriculum::Entry) -> Value {
     })
 }
 
-fn find_topics(args: &Value) -> Result<Value> {
+/// `mine` are the teacher's own curricula ("Meine Kerncurricula").
+fn find_topics(args: &Value, mine: &[String]) -> Result<Value> {
     const LIMIT: usize = 40;
     let scope = args["scope"].as_str().filter(|s| !s.is_empty());
     if scope.is_some_and(|s| curriculum::edition(s).is_none()) {
@@ -105,9 +106,14 @@ fn find_topics(args: &Value) -> Result<Value> {
         }));
     }
     Ok(match scope {
-        None => json!({"curricula": curriculum::editions().iter().map(|e| json!({
-            "id": e.id, "subject": e.subject, "label": e.label, "source": e.source
-        })).collect::<Vec<_>>()}),
+        None => json!({
+            "curricula": curriculum::editions().iter().map(|e| json!({
+                "id": e.id, "name": e.name, "subject": e.subject, "state": e.state,
+                "schoolType": e.school_type, "levels": e.levels, "label": e.label,
+                "source": e.source, "mine": mine.contains(&e.id)
+            })).collect::<Vec<_>>(),
+            "hint": "mine: Die Lehrkraft hat diesen Lehrplan gewählt. Ordne zuerst dort zu; die Länder haben eigene Lehrpläne."
+        }),
         Some(scope) => json!({
             "path": curriculum::breadcrumb(scope),
             "subtopics": curriculum::children(scope).map(topic).collect::<Vec<_>>()
@@ -195,7 +201,7 @@ fn tools() -> Value {
         ),
         described(
             "find_topics",
-            "Einträge der Kerncurricula finden. Ohne Argumente: die verfügbaren Lehrpläne. Mit scope (Lehrplan- oder Eintrags-ID) ohne query: die direkten Untereinträge. Mit query: Einträge, deren Pfad alle Wörter enthält, optional innerhalb von scope. Lies die Geschwister eines Treffers, bevor du dich festlegst; sie zeigen, wie fein der Lehrplan unterscheidet.",
+            "Einträge der Kerncurricula und Rahmenlehrpläne finden. Ohne Argumente: die verfügbaren Lehrpläne, mit denen der Lehrkraft markiert. Mit scope (Lehrplan- oder Eintrags-ID) ohne query: die direkten Untereinträge. Mit query: Einträge, deren Pfad alle Wörter enthält, optional innerhalb von scope. Lies die Geschwister eines Treffers, bevor du dich festlegst; sie zeigen, wie fein der Lehrplan unterscheidet.",
             true,
             json!({
                 "query": {"type": "string", "description": "Suchwörter, z. B. „bruch vergleich“."},
@@ -240,7 +246,10 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
                 json!({"id": app.db.create(owner, field("title")?, args["brief"].as_str().unwrap_or(""))?, "version": 1}),
             );
         }
-        "find_topics" => return find_topics(args),
+        "find_topics" => {
+            let mine = crate::profile::load(&app.db.conn(), owner)?.editions;
+            return find_topics(args, &mine);
+        }
         "report_preview_error" => {
             let message: String = field("message")?.trim().chars().take(500).collect();
             if message.is_empty() {
