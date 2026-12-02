@@ -21,7 +21,7 @@ pub fn page(title: &str, body: &str, script: &str) -> Html<String> {
     Html(format!(
         r#"<!doctype html><html lang="de"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} · Thia Interaktiv</title><script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
+    <title>{title} · schule.theadoc</title><script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
     <body>{body}{script}</body></html>"#
     ))
 }

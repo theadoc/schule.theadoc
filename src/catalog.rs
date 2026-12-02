@@ -138,7 +138,7 @@ macro_rules! demo {
 }
 const DEMOS: [(&str, [(&str, &str); 3]); 3] =
     [demo!("runden"), demo!("brueche"), demo!("symmetrie")];
-const DEMO_BYLINE: &str = "Thia Interaktiv";
+const DEMO_BYLINE: &str = "schule.theadoc";
 
 #[derive(Deserialize)]
 struct Demo {
@@ -449,7 +449,7 @@ fn page(title: &str, body: &str) -> Response {
         ""
     };
     let body = format!(
-        r#"<header class="top"><a class="brand" href="/catalog">Thia Interaktiv</a><nav><a href="/workshop">Werkstatt</a><a href="/catalog" aria-current="page">Übungskatalog</a><a href="/workshop?view=einstellungen">Einstellungen</a></nav></header><main class="page">{body}</main>"#
+        r#"<header class="top"><a class="brand" href="/catalog">schule.theadoc</a><nav><a href="/workshop">Werkstatt</a><a href="/catalog" aria-current="page">Übungskatalog</a><a href="/workshop?view=einstellungen">Einstellungen</a></nav></header><main class="page">{body}</main>"#
     );
     workshop::page(&escape(title), &body, script).into_response()
 }

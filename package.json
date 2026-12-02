@@ -1,5 +1,5 @@
 {
-  "name": "thia-interaktiv-web",
+  "name": "schule.theadoc",
   "private": true,
   "scripts": {
     "check": "tsc -p tsconfig.json",

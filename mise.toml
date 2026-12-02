@@ -1,5 +1,5 @@
 [tasks.setup]
-description = "Build Thia Interaktiv and its Rust dependencies"
+description = "Build schule.theadoc and its Rust dependencies"
 run = "npm ci && cargo build --locked"
 
 [tasks.dev]

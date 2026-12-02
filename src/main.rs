@@ -237,7 +237,7 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             return Ok(());
         }
         [] => {}
-        _ => return Err("Aufruf: thia-interaktiv [teacher E-MAIL | seed-demos E-MAIL]".into()),
+        _ => return Err("Aufruf: schule-theadoc [teacher E-MAIL | seed-demos E-MAIL]".into()),
     }
 
     let teacher = origin("THIA_TEACHER_ORIGIN", "http://localhost:3000")?;

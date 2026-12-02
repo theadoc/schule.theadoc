@@ -85,7 +85,7 @@ test("teacher publishes, revises and disables a German exercise written only ove
   const lesson = `http://127.0.0.1:${lessonPort}`;
   const resource = teacher + "/mcp";
   const origin = { Origin: teacher };
-  const executable = process.env.THIA_BINARY || "target/debug/thia-interaktiv";
+  const executable = process.env.THIA_BINARY || "target/debug/schule-theadoc";
   const env = {
     ...process.env,
     THIA_DATABASE: join(directory, "interaktiv.sqlite3"),
@@ -428,7 +428,7 @@ addEventListener("message", async event => {
     await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry: "unknown" }] } }), 400);
     await response(workshop.request.put(endpoint + "/placements", { headers: origin, data: { placements: [{ entry, relevance: 4 }] } }), 400);
     const listing = async () => (await (await response(workshop.request.post(endpoint + "/catalog", {
-      headers: origin, data: { version, byline: "Thia Interaktiv", consent: true },
+      headers: origin, data: { version, byline: "schule.theadoc", consent: true },
     }), 200)).json()).id;
     const id = await listing();
     const url = teacher + "/catalog/" + id;
@@ -451,7 +451,7 @@ addEventListener("message", async event => {
     }), 409);
     await otherWorkshop.reload();
     await otherWorkshop.getByRole("button", { name: "In meine Werkstatt übernehmen" }).click();
-    await otherWorkshop.getByText("Übernommen von Thia Interaktiv").waitFor();
+    await otherWorkshop.getByText("Übernommen von schule.theadoc").waitFor();
     await ready(otherWorkshop);
     await otherWorkshop.getByRole("button", { name: "Veröffentlichen", exact: true }).click();
     const link = otherWorkshop.getByRole("link", { name: "Übung öffnen" });

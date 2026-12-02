@@ -122,7 +122,7 @@ fn session_cookie(app: &App, value: &str, seconds: i64) -> String {
 
 fn login_page(message: &str, next: &str, status: StatusCode) -> Response {
     let body = format!(
-        r#"<main class="login"><h1>Thia Interaktiv</h1>
+        r#"<main class="login"><h1>schule.theadoc</h1>
     <p>Workshop für Lehrkräfte</p>{message}
     <form action="/login" method="post">
     <input type="hidden" name="next" value="{}">
@@ -138,7 +138,7 @@ fn login_page(message: &str, next: &str, status: StatusCode) -> Response {
 
 fn signup_page(message: &str, next: &str, email: &str, status: StatusCode) -> Response {
     let body = format!(
-        r#"<main class="login"><h1>Thia Interaktiv</h1>
+        r#"<main class="login"><h1>schule.theadoc</h1>
     <p>Konto für Lehrkräfte anlegen</p>{message}
     <form action="/signup" method="post">
     <input type="hidden" name="next" value="{}">

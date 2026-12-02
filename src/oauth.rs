@@ -32,7 +32,7 @@ fn resource(app: &App) -> String {
 async fn protected_resource(State(app): State<App>) -> Json<Value> {
     Json(json!({
         "resource": resource(&app), "authorization_servers": [app.teacher], "scopes_supported": [SCOPE],
-        "bearer_methods_supported": ["header"], "resource_name": "Thia Interaktiv"
+        "bearer_methods_supported": ["header"], "resource_name": "schule.theadoc"
     }))
 }
 

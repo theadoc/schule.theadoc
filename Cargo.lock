@@ -1463,7 +1463,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "thia-interaktiv"
+name = "schule-theadoc"
 version = "0.1.0"
 dependencies = [
  "argon2",

@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 
 teacher_port=${THIA_TUNNEL_TEACHER_PORT:-3000}
 lesson_port=${THIA_TUNNEL_LESSON_PORT:-3001}
-binary=target/debug/thia-interaktiv
+binary=target/debug/schule-theadoc
 
 command -v cloudflared >/dev/null || {
   echo "cloudflared is not installed: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/" >&2

@@ -16,7 +16,7 @@ function App() {
   return (
     <>
       <header class="top">
-        <a class="brand" href="/workshop">Thia Interaktiv</a>
+        <a class="brand" href="/workshop">schule.theadoc</a>
         <nav>
           <NavLink to="drafts" href="/workshop">Werkstatt</NavLink>
           <a href="/catalog">Übungskatalog</a>

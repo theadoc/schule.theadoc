@@ -84,7 +84,7 @@ chmod 0644 /etc/thia-interaktiv.env
 
 cat >/etc/systemd/system/thia-interaktiv.service <<'UNIT'
 [Unit]
-Description=Thia Interaktiv workshop and lesson service
+Description=schule.theadoc workshop and lesson service
 After=network.target
 
 [Service]

@@ -1,4 +1,4 @@
-# Thia Interaktiv
+# schule.theadoc
 
 Lehrkräfte beschreiben eine Übung im Workshop und lassen die Projektdateien über einen Web-Agenten mit MCP erstellen. Sie prüfen die Vorschau und geben einen Link frei. Lernende öffnen den Link direkt. Antworten und Lernfortschritt bleiben auf dem Gerät.
 
@@ -59,7 +59,7 @@ npx playwright install chromium
 npm test
 ```
 
-Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporären Lehrkraftkonten. `npm test` baut vorher mit `cargo build --locked` und verwendet standardmäßig `target/debug/thia-interaktiv`. `npm run check` prüft die Typen der Werkstatt. `THIA_BINARY` und `THIA_BROWSER` können eigene Pfade für Dienst und Chromium angeben. Die durchgeführten Prüfungen stehen im [Implementierungsplan](implementation_plan.md).
+Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporären Lehrkraftkonten. `npm test` baut vorher mit `cargo build --locked` und verwendet standardmäßig `target/debug/schule-theadoc`. `npm run check` prüft die Typen der Werkstatt. `THIA_BINARY` und `THIA_BROWSER` können eigene Pfade für Dienst und Chromium angeben. Die durchgeführten Prüfungen stehen im [Implementierungsplan](implementation_plan.md).
 
 ## Übungskatalog und Demos
 
@@ -99,7 +99,7 @@ thia-interaktiv-seed-demos lehrkraft@example.org         # auf dem VPS
 
 Das Kommando legt pro Demo einen Entwurf dieses Kontos an, ordnet den
 Lehrplaneintrag aus `draft.json` zu und veröffentlicht ihn im Katalog unter
-**Thia Interaktiv**. Ein erneuter Aufruf aktualisiert die vorhandenen Entwürfe
+**schule.theadoc**. Ein erneuter Aufruf aktualisiert die vorhandenen Entwürfe
 und Katalogeinträge, statt neue anzulegen. Der Weg über Agent und Vorschau
 entfällt dabei; für einen vollständigen Durchlauf auf Staging bleibt er von Hand
 möglich.

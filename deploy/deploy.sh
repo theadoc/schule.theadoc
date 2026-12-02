@@ -25,9 +25,9 @@ engine=$(command -v docker || command -v podman)
     --env CARGO_HOME=/src/target/bookworm/cargo-home \
     --env CARGO_TARGET_DIR=/src/target/bookworm \
     docker.io/library/rust:1.91.1-bookworm \
-    cargo build --locked --release --bin thia-interaktiv
+    cargo build --locked --release --bin schule-theadoc
 
-binary=target/bookworm/release/thia-interaktiv
+binary=target/bookworm/release/schule-theadoc
 remote=$(ssh "$target" mktemp -d)
 scp "$binary" deploy/ubuntu.sh "$target:$remote/"
-ssh "$target" "bash $remote/ubuntu.sh $remote/thia-interaktiv $teacher_host $lesson_host && rm -rf $remote"
+ssh "$target" "bash $remote/ubuntu.sh $remote/schule-theadoc $teacher_host $lesson_host && rm -rf $remote"
