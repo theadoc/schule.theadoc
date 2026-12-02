@@ -47,8 +47,10 @@ Over HTTPS the session cookie is named `__Host-thia_session`, so other subdomain
 The service runs on the VPS that theadoc-infra prepares, next to theadoc and Olymp: the workshop at `https://schule.theadoc.de`, exercises at `https://uebung.theadoc.de`. To deploy, run this on a machine with Docker or Podman:
 
 ```sh
-bash deploy/deploy.sh root@theadoc.de schule.theadoc.de uebung.theadoc.de
+mise run deploy      # or: bash deploy/deploy.sh root@theadoc.de schule.theadoc.de uebung.theadoc.de
 ```
+
+The mise task refuses to deploy a checkout with uncommitted changes.
 
 The script installs the npm packages in a `node:24-bookworm` container and builds the binary in a `rust:1.91.1-bookworm` container; the VPS compiles nothing. It copies the binary over SSH and runs `deploy/install.sh`, which installs the systemd service `schule-theadoc` with its own system user and settings in `/etc/schule-theadoc.env`. The database is `/var/lib/schule-theadoc/schule.sqlite3`, and theadoc-infra snapshots it nightly. The script also downloads a pinned Chrome Headless Shell to `/opt/schule-theadoc` and grants it, through an AppArmor profile, the user namespaces its sandbox needs on Ubuntu 24.04 and newer. Caddy gets `/etc/caddy/sites/schule.caddy`. Create teacher accounts on the VPS with `schule-teacher teacher@example.org`.
 
