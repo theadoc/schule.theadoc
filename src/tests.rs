@@ -140,6 +140,7 @@ async fn connect(router: &Router, email: &str, client: &str) -> (String, Value) 
     let cookie_header = res.headers()[header::SET_COOKIE].to_str().unwrap();
     assert!(cookie_header.contains("HttpOnly; SameSite=Lax"));
     assert!(cookie_header.ends_with("; Secure"));
+    assert!(cookie_header.starts_with("__Host-thia_session="));
     let cookie = cookie_header.split(';').next().unwrap().to_owned();
     let body = text(
         request(router, "GET", &authorize, &[("cookie", &cookie)], "").await,
@@ -259,7 +260,8 @@ fn test_app() -> App {
             "https://*.claudemcpcontent.com".into(),
         ],
         preview_key: random(),
-        login_rate: Mutex::default(),
+        login_rate: Keyed::default(),
+        login_failures: Keyed::default(),
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
@@ -1108,6 +1110,88 @@ async fn oauth_mcp_ownership_and_immutable_publication() {
     assert_eq!(
         rpc(&teacher, other, "tools/list", json!({})).await.status(),
         StatusCode::OK
+    );
+}
+
+#[tokio::test]
+async fn failed_sign_ins_lock_only_that_account() {
+    let app = test_app();
+    auth::create_teacher(&app.db, A, PASSWORD).unwrap();
+    auth::create_teacher(&app.db, B, PASSWORD).unwrap();
+    let (teacher, _) = routers(&app);
+    let attempt = async |email: &str, password: &str, client: &str| {
+        request(
+            &teacher,
+            "POST",
+            "/login",
+            &[
+                ("content-type", "application/x-www-form-urlencoded"),
+                ("origin", TEACHER),
+                ("x-forwarded-for", client),
+            ],
+            &form(&[("email", email), ("password", password), ("next", "")]),
+        )
+        .await
+        .status()
+    };
+    // Different addresses, so only the per-account limit applies.
+    for n in 0..10 {
+        let client = format!("192.0.2.{n}");
+        assert_eq!(
+            attempt(A, "falsches Passwort!", &client).await,
+            StatusCode::UNAUTHORIZED
+        );
+    }
+    assert_eq!(
+        attempt(A, PASSWORD, "198.51.100.1").await,
+        StatusCode::TOO_MANY_REQUESTS
+    );
+    assert_eq!(
+        attempt(B, PASSWORD, "198.51.100.1").await,
+        StatusCode::SEE_OTHER
+    );
+}
+
+#[tokio::test]
+async fn sign_ins_are_limited_per_client_address() {
+    let app = test_app();
+    auth::create_teacher(&app.db, A, PASSWORD).unwrap();
+    let (teacher, _) = routers(&app);
+    let attempt = async |email: &str, client: &str| {
+        request(
+            &teacher,
+            "POST",
+            "/login",
+            &[
+                ("content-type", "application/x-www-form-urlencoded"),
+                ("origin", TEACHER),
+                ("x-forwarded-for", client),
+            ],
+            &form(&[
+                ("email", email),
+                ("password", "falsches Passwort!"),
+                ("next", ""),
+            ]),
+        )
+        .await
+        .status()
+    };
+    // Unknown accounts, so only the per-address limit applies.
+    for n in 0..30 {
+        let email = format!("niemand-{n}@example.test");
+        assert_eq!(
+            attempt(&email, "2001:db8:1:1::1").await,
+            StatusCode::UNAUTHORIZED
+        );
+    }
+    // Same /64 network, another address.
+    assert_eq!(
+        attempt("niemand@example.test", "2001:db8:1:1::2").await,
+        StatusCode::TOO_MANY_REQUESTS
+    );
+    assert_eq!(
+        attempt("niemand@example.test", "2001:db8:1:2::1").await,
+        StatusCode::UNAUTHORIZED
     );
 }
 

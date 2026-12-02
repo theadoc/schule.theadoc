@@ -1,7 +1,12 @@
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier, password_hash::SaltString};
+use std::{
+    convert::Infallible,
+    net::{IpAddr, SocketAddr},
+};
+
 use axum::{
     Form, Router,
-    extract::{FromRequestParts, State},
+    extract::{ConnectInfo, FromRequestParts, State},
     http::{HeaderMap, StatusCode, header, request::Parts},
     response::{IntoResponse, Redirect, Response},
     routing::{get, post},
@@ -12,7 +17,15 @@ use serde::Deserialize;
 use crate::{App, Error, Result, allow, db::Db, hash, now, random, token};
 
 const SESSION_LIFE: i64 = 7 * 86_400;
+/// Over HTTPS the `__Host-` prefix keeps sibling subdomains from setting the cookie.
+const SECURE_COOKIE: &str = "__Host-thia_session";
 const COOKIE: &str = "thia_session";
+/// Sign-in attempts per client address and minute. Generous, because a school
+/// shares one IPv4 address.
+const LOGIN_PER_CLIENT: u32 = 30;
+/// Failed sign-ins per account within `LOGIN_FAILURE_WINDOW` before it rejects attempts.
+const LOGIN_FAILURES: u32 = 10;
+const LOGIN_FAILURE_WINDOW: i64 = 15 * 60;
 const DUMMY_HASH: &str = "$argon2id$v=19$m=19456,t=2,p=1$JL1ZNQrPcDpjM0K4p+5VUA$IqI36VX8KpbJB8Wg2nKEg0jUW3omLnnSM0yUDaJO4qQ";
 
 pub struct Teacher(pub String);
@@ -66,18 +79,27 @@ pub fn create_teacher(
     Ok(())
 }
 
-fn session(headers: &HeaderMap) -> Option<&str> {
+fn cookie_name(app: &App) -> &'static str {
+    if app.teacher.starts_with("https:") {
+        SECURE_COOKIE
+    } else {
+        COOKIE
+    }
+}
+
+fn session<'a>(app: &App, headers: &'a HeaderMap) -> Option<&'a str> {
+    let name = cookie_name(app);
     headers
         .get(header::COOKIE)?
         .to_str()
         .ok()?
         .split(';')
         .filter_map(|pair| pair.trim().split_once('='))
-        .find_map(|(name, value)| (name == COOKIE).then_some(value))
+        .find_map(|(key, value)| (key == name).then_some(value))
 }
 
 pub fn signed_in(app: &App, headers: &HeaderMap) -> Result<Option<Teacher>> {
-    let Some(session) = session(headers) else {
+    let Some(session) = session(app, headers) else {
         return Ok(None);
     };
     Ok(app
@@ -95,6 +117,37 @@ impl FromRequestParts<App> for Teacher {
     type Rejection = Error;
     async fn from_request_parts(parts: &mut Parts, app: &App) -> Result<Self> {
         signed_in(app, &parts.headers)?.ok_or_else(Error::unauthorized)
+    }
+}
+
+/// The client's address for rate limits. Behind the local reverse proxy it is
+/// the proxy's last `X-Forwarded-For` entry. IPv6 clients count per /64 network.
+pub struct Client(String);
+
+impl<S: Sync> FromRequestParts<S> for Client {
+    type Rejection = Infallible;
+    async fn from_request_parts(parts: &mut Parts, _: &S) -> std::result::Result<Self, Infallible> {
+        let peer = parts
+            .extensions
+            .get::<ConnectInfo<SocketAddr>>()
+            .map(|info| info.0.ip());
+        let forwarded = || -> Option<IpAddr> {
+            let header = parts.headers.get("x-forwarded-for")?.to_str().ok()?;
+            header.rsplit(',').next()?.trim().parse().ok()
+        };
+        let ip = match peer {
+            Some(ip) if !ip.is_loopback() => Some(ip),
+            _ => forwarded().or(peer),
+        };
+        Ok(Client(match ip {
+            Some(IpAddr::V6(ip)) if ip.to_ipv4_mapped().is_none() => {
+                let s = ip.segments();
+                format!("{:x}:{:x}:{:x}:{:x}::/64", s[0], s[1], s[2], s[3])
+            }
+            Some(IpAddr::V6(ip)) => ip.to_ipv4_mapped().unwrap().to_string(),
+            Some(ip) => ip.to_string(),
+            None => "unknown".into(),
+        }))
     }
 }
 
@@ -117,7 +170,8 @@ fn session_cookie(app: &App, value: &str, seconds: i64) -> String {
     } else {
         ""
     };
-    format!("{COOKIE}={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={seconds}{secure}")
+    let name = cookie_name(app);
+    format!("{name}={value}; Path=/; HttpOnly; SameSite=Lax; Max-Age={seconds}{secure}")
 }
 
 fn login_page(message: &str, next: &str, status: StatusCode) -> Response {
@@ -204,6 +258,7 @@ struct Login {
 
 async fn login(
     State(app): State<App>,
+    Client(client): Client,
     headers: HeaderMap,
     Form(form): Form<Login>,
 ) -> Result<Response> {
@@ -216,14 +271,18 @@ async fn login(
             StatusCode::TOO_MANY_REQUESTS,
         ));
     };
-    if !allow(&app.login_rate, 60, 60) {
+    let email = normalize_email(&form.email);
+    if !app.login_rate.allow(&client, 60, LOGIN_PER_CLIENT)
+        || app
+            .login_failures
+            .blocked(&email, LOGIN_FAILURE_WINDOW, LOGIN_FAILURES)
+    {
         return Ok(login_page(
-            "<p role='alert'>Zu viele Anmeldeversuche. Bitte warte kurz.</p>",
+            "<p role='alert'>Zu viele Anmeldeversuche. Bitte warte einige Minuten.</p>",
             next,
             StatusCode::TOO_MANY_REQUESTS,
         ));
     }
-    let email = normalize_email(&form.email);
     let account: Option<(String, String)> = app
         .db
         .conn()
@@ -248,6 +307,7 @@ async fn login(
     .map_err(Error::internal)?;
     drop(slot);
     let Some(id) = verified else {
+        app.login_failures.record(&email, LOGIN_FAILURE_WINDOW);
         return Ok(login_page(
             "<p role='alert'>E-Mail oder Passwort stimmt nicht.</p>",
             next,
@@ -261,7 +321,7 @@ fn start_session(app: &App, headers: &HeaderMap, teacher: &str, next: &str) -> R
     let value = token();
     let db = app.db.conn();
     db.execute("DELETE FROM sessions WHERE expires <= ?1", [now()])?;
-    if let Some(old) = session(headers) {
+    if let Some(old) = session(app, headers) {
         db.execute("DELETE FROM sessions WHERE hash = ?1", [hash(old)])?;
     }
     db.execute(
@@ -338,7 +398,7 @@ async fn signup(
 
 async fn logout(State(app): State<App>, headers: HeaderMap) -> Result<impl IntoResponse> {
     cookie_mutation(&app, &headers)?;
-    if let Some(value) = session(&headers) {
+    if let Some(value) = session(&app, &headers) {
         app.db
             .conn()
             .execute("DELETE FROM sessions WHERE hash = ?1", [hash(value)])?;

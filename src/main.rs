@@ -12,8 +12,10 @@ mod project;
 mod workshop;
 
 use std::{
+    collections::HashMap,
     env,
     io::{BufRead, IsTerminal},
+    net::SocketAddr,
     sync::{Arc, Mutex},
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -48,7 +50,10 @@ struct Settings {
     /// Origins of MCP Apps hosts allowed to embed the chat preview, `*.` for any subdomain.
     chat_hosts: Vec<String>,
     preview_key: [u8; 32],
-    login_rate: Mutex<(i64, u32)>,
+    /// Sign-in attempts per client address.
+    login_rate: Keyed,
+    /// Failed sign-ins per account.
+    login_failures: Keyed,
     password_slots: tokio::sync::Semaphore,
     registration_rate: Mutex<(i64, u32)>,
     signup_rate: Mutex<(i64, u32)>,
@@ -105,6 +110,44 @@ fn token() -> String {
 }
 fn hash(value: &str) -> String {
     URL_SAFE_NO_PAD.encode(Sha256::digest(value.as_bytes()))
+}
+
+/// Fixed-window counters per key, such as a client address or an account.
+#[derive(Default)]
+struct Keyed(Mutex<HashMap<String, (i64, u32)>>);
+
+impl Keyed {
+    /// Whether `key` already reached `limit` events in its current window.
+    fn blocked(&self, key: &str, seconds: i64, limit: u32) -> bool {
+        let map = self.0.lock().unwrap();
+        map.get(key)
+            .is_some_and(|&(start, count)| now() - start < seconds && count >= limit)
+    }
+
+    fn record(&self, key: &str, seconds: i64) {
+        let now = now();
+        let mut map = self.0.lock().unwrap();
+        if map.len() >= 10_000 {
+            map.retain(|_, entry| now - entry.0 < seconds);
+            if map.len() >= 100_000 {
+                map.clear();
+            }
+        }
+        let entry = map.entry(key.to_owned()).or_insert((now, 0));
+        if now - entry.0 >= seconds {
+            *entry = (now, 0);
+        }
+        entry.1 = entry.1.saturating_add(1);
+    }
+
+    /// Counts one event for `key` unless that would exceed `limit` per window.
+    fn allow(&self, key: &str, seconds: i64, limit: u32) -> bool {
+        if self.blocked(key, seconds, limit) {
+            return false;
+        }
+        self.record(key, seconds);
+        true
+    }
 }
 
 fn allow(rate: &Mutex<(i64, u32)>, seconds: i64, limit: u32) -> bool {
@@ -252,7 +295,8 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         lesson: lesson.origin().ascii_serialization(),
         chat_hosts,
         preview_key: random(),
-        login_rate: Mutex::default(),
+        login_rate: Keyed::default(),
+        login_failures: Keyed::default(),
         password_slots: tokio::sync::Semaphore::new(2),
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
@@ -272,7 +316,10 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         app.teacher
     );
     tokio::try_join!(
-        axum::serve(teacher_socket, teacher_router),
+        axum::serve(
+            teacher_socket,
+            teacher_router.into_make_service_with_connect_info::<SocketAddr>()
+        ),
         axum::serve(lesson_socket, lesson_router)
     )?;
     Ok(())
