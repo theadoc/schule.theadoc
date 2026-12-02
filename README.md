@@ -1,52 +1,56 @@
 # schule.theadoc
 
-Lehrkräfte beschreiben eine Übung im Workshop und lassen die Projektdateien über einen Web-Agenten mit MCP erstellen. Sie prüfen die Vorschau und geben einen Link frei. Lernende öffnen den Link direkt. Antworten und Lernfortschritt bleiben auf dem Gerät.
+Teachers describe an exercise in the workshop and have a web agent create the project files over MCP. They check the preview and share a link. Students open the link directly. Answers and progress stay on the device.
 
-## Lokal starten
+The interface and the generated exercises are German. Code and documentation are English.
 
-Voraussetzungen sind mise, Rust ab 1.91, Node.js mit npm und ein C-Compiler für das eingebundene SQLite. Die Werkstatt ist in Preact und TypeScript geschrieben (`web/workshop`); `build.rs` bündelt sie beim Kompilieren mit esbuild aus `node_modules`, deshalb installiert `mise run setup` zuerst die npm-Pakete.
+## Run locally
+
+You need mise, Rust 1.91 or newer, Node.js with npm and a C compiler for the bundled SQLite. The workshop is written in Preact and TypeScript (`web/workshop`). `build.rs` bundles it with esbuild from `node_modules` at compile time, so `mise run setup` installs the npm packages first.
 
 ```sh
 mise run setup
 mise run dev
 ```
 
-Lehrkräfte können sich unter `/signup` selbst mit E-Mail-Adresse und Passwort registrieren. Eine Bestätigungsmail gibt es noch nicht. Alternativ legt der Betreiber Konten mit `cargo run --locked -- teacher lehrkraft@example.org` an. Der Befehl fragt das Passwort verdeckt ab und erwartet mindestens zwölf Zeichen. Öffne [den Workshop](http://localhost:3000/workshop) und melde dich an. Eine Seite unter einer anderen Adresse als `THIA_TEACHER_ORIGIN` (etwa `127.0.0.1` statt `localhost`) leitet dorthin weiter. Unter **Einstellungen** legst du deinen öffentlichen Namen für den Übungskatalog und deine Kerncurricula fest; andere Kerncurricula bleiben beim Zuordnen über „Weitere …“ erreichbar. Veröffentlichte Katalogeinträge findest du im [Übungskatalog](http://localhost:3000/catalog). Einzelne Übungen öffnest du über ihre Freigabelinks.
+Teachers can sign up at `/signup` with an email address and a password. There is no confirmation email yet. The operator can also create accounts with `cargo run --locked -- teacher teacher@example.org`, which prompts for the password and requires at least twelve characters. Open [the workshop](http://localhost:3000/workshop) and sign in. A page on another address than `THIA_TEACHER_ORIGIN` (such as `127.0.0.1` instead of `localhost`) redirects there. Under **Einstellungen** a teacher sets their public name for the exercise catalog and their curricula; other curricula stay reachable through „Weitere …“ when assigning topics. Published catalog entries are in the [exercise catalog](http://localhost:3000/catalog). Single exercises open through their share links.
 
-Lege einen Entwurf mit einem Titel an. Unter **Web-Agent verbinden** findest du die MCP-Adresse. Bei einem Web-Agenten mit Remote-MCP und OAuth fügst du sie als benutzerdefinierten Connector hinzu und bestätigst den Zugriff im Workshop. Claude im Web braucht dafür eine öffentlich erreichbare HTTPS-Adresse. Lokal startet `mise run tunnel` den Dienst hinter zwei Cloudflare-Quick-Tunneln (`cloudflared` nötig) und zeigt die MCP-Adresse an; sie ändert sich bei jedem Start. [Claude-Hilfe zu Remote-MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+Create a draft with a title. **Web-Agent verbinden** shows the MCP address. For a web agent with remote MCP and OAuth, add it as a custom connector and confirm access in the workshop. Claude on the web needs a public HTTPS address for this. Locally, `mise run tunnel` runs the service behind two Cloudflare quick tunnels (requires `cloudflared`) and prints the MCP address, which changes on every start. [Claude help on remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-Beschreibe dem Agenten im Chat, was die Übung leisten soll, und nenne den Titel des Entwurfs. Der Agent liest den [Dateivertrag](web/contract.md) über `open_draft`, bearbeitet die Dateien und prüft sie mit `check`. Der Server meldet jede Änderung per Server-Sent Events, und der Workshop lädt die Vorschau sofort neu. Nach **Veröffentlichen** kann die Lehrkraft den Link kopieren oder deaktivieren. **Erneut veröffentlichen** übernimmt den neuen Stand unter derselben Adresse. Eine deaktivierte Übung liefert beim Öffnen und Neuladen einen Hinweis.
+Describe the exercise to the agent in the chat and name the draft's title. The agent reads the [file contract](web/contract.md) through `open_draft`, edits the files and checks them with `check`. The server reports every change over server-sent events, and the workshop reloads the preview at once. After **Veröffentlichen** the teacher can copy or deactivate the link. **Erneut veröffentlichen** puts the new state under the same address. A deactivated exercise shows a notice when opened or reloaded.
 
 ## Deployment
 
-`cargo build --release --locked` erstellt ein Binärprogramm mit eingebetteten Webdateien. Starte es als Dienst mit Zugriff auf eine dauerhafte SQLite-Datei. Für zwei öffentliche HTTPS-Hostnamen terminiert beispielsweise Caddy TLS und leitet Workshop und Übungen an die jeweiligen Listener weiter. Verwende den konfigurierten Workshop-Host auch als OAuth- und MCP-Adresse.
+`cargo build --release --locked` produces one binary with the web files embedded. Run it as a service with access to a persistent SQLite file. For the two public HTTPS hostnames, a reverse proxy such as Caddy terminates TLS and forwards workshop and exercises to their listeners. Use the workshop host as the OAuth and MCP address as well.
 
-| Variable | Lokaler Standard | Einstellung im Deployment |
+| Variable | Local default | In deployment |
 | --- | --- | --- |
-| `THIA_DATABASE` | `data/interaktiv.sqlite3` | Pfad im dauerhaften Datenverzeichnis |
-| `THIA_TEACHER_ORIGIN` | `http://localhost:3000` | `https://workshop.example.org` |
-| `THIA_LESSON_ORIGIN` | `http://127.0.0.1:3001` | `https://uebungen.example.net` |
-| `THIA_TEACHER_BIND` | `127.0.0.1:3000` | Interner Listener für den Workshop-Host |
-| `THIA_LESSON_BIND` | `127.0.0.1:3001` | Interner Listener für den Übungs-Host |
-| `THIA_PREVIEW_BROWSER` | neueste `chromium-headless-shell` aus dem Playwright-Cache | Pfad zu Chrome Headless Shell; leer schaltet die Browser-Vorschau ab |
-| `THIA_PREVIEW_NO_SANDBOX` | – (lokal ohne Sandbox, wie Playwright) | `1` nur, falls die Chromium-Sandbox nicht startet |
-| `THIA_CHAT_HOSTS` | `https://claude.ai https://*.claudemcpcontent.com https://chatgpt.com https://*.oaiusercontent.com` | Origins der Chat-Apps, die die Vorschau einbetten dürfen; leer schaltet die Chat-Vorschau ab |
+| `THIA_DATABASE` | `data/interaktiv.sqlite3` | path in the persistent data directory |
+| `THIA_TEACHER_ORIGIN` | `http://localhost:3000` | `https://schule.theadoc.de` |
+| `THIA_LESSON_ORIGIN` | `http://127.0.0.1:3001` | `https://uebung.theadoc.de` |
+| `THIA_TEACHER_BIND` | `127.0.0.1:3000` | internal listener for the workshop host |
+| `THIA_LESSON_BIND` | `127.0.0.1:3001` | internal listener for the exercise host |
+| `THIA_PREVIEW_BROWSER` | newest `chromium-headless-shell` in the Playwright cache | path to Chrome Headless Shell; empty turns the browser preview off |
+| `THIA_PREVIEW_NO_SANDBOX` | – (locally without sandbox, like Playwright) | `1` only if the Chromium sandbox does not start |
+| `THIA_CHAT_HOSTS` | `https://claude.ai https://*.claudemcpcontent.com https://chatgpt.com https://*.oaiusercontent.com` | origins of chat apps allowed to embed the preview; empty turns the chat preview off |
 
-Das MCP-Werkzeug `preview` startet Entwürfe in einem Headless-Chromium, führt Eingaben aus und liefert dem Modell Bildschirmfoto, Elementzustände und Laufzeitfehler. Der Dienst steuert den Browser über eine Pipe; der Browser löst keine Namen auf und bekommt jede Antwort aus dem Speicher des Dienstes. Er startet beim ersten Aufruf, bearbeitet höchstens zwei Vorschauen gleichzeitig und beendet sich nach fünf Minuten ohne Aufruf. Lokal genügt `npx playwright install chromium-headless-shell`.
+The MCP tool `preview` opens drafts in headless Chromium, performs inputs and returns a screenshot, element states and runtime errors to the model. The service drives the browser over a pipe; the browser resolves no names and gets every response from the service's memory. It starts on the first call, runs at most two previews at a time and exits after five minutes without calls. Locally, `npx playwright install chromium-headless-shell` is enough.
 
-Das MCP-Werkzeug `show_preview` zeigt der Lehrkraft den Entwurf direkt im Chat (MCP Apps, z. B. Claude und ChatGPT). Die eingebettete Seite lädt den gewohnten Übungsrahmen vom Übungs-Host; Laufzeitfehler landen wie im Workshop beim Entwurf. Fortschritt wird dort nicht gespeichert, veröffentlicht wird weiterhin im Workshop. Chats ohne MCP Apps erhalten nur einen Hinweis auf den Workshop.
+The MCP tool `show_preview` shows the draft to the teacher directly in the chat (MCP Apps, e.g. Claude and ChatGPT). The embedded page loads the usual exercise frame from the exercise host; runtime errors reach the draft as in the workshop. Progress is not saved there, and publishing still happens in the workshop. Chats without MCP Apps only get a pointer to the workshop.
 
-Die Hosts müssen verschieden sein, damit der veröffentlichte Übungscode nie auf der Origin mit der Workshop-Sitzung läuft. Die Datenbank enthält Lehrkraftkonten, Entwürfe, unveränderliche Veröffentlichungen und Freigaben. Sichere sie per SQLite-Backup. Eine gemeinsame Quelle oder Laufzeit aus einem anderen Produkt-Repository ist nicht erforderlich.
+The hosts must differ, so published exercise code never runs on the origin of the workshop session. The database holds teacher accounts, drafts, immutable publications and share links. Back it up with SQLite's backup command. No shared source or runtime from another product repository is needed.
 
-### Ubuntu-VPS
+Over HTTPS the session cookie is named `__Host-thia_session`, so other subdomains cannot set it. Sign-ins are limited to 30 per minute per client address (IPv6 per /64 network) and to 10 failures per account in 15 minutes. Behind the proxy, the last `X-Forwarded-For` entry counts as the client address.
 
-Der Dienst läuft derzeit neben Olymp auf `64.226.75.240`: Workshop unter `https://thia.koljasam.com`, Übungen unter `https://uebungen.koljasam.com`. Beide A-Records zeigen auf den VPS. Für ein neues Deployment führst du im Repository Folgendes aus:
+### Server
+
+The service runs on the VPS that theadoc-infra prepares, next to theadoc and Olymp: the workshop at `https://schule.theadoc.de`, exercises at `https://uebung.theadoc.de`. To deploy, run this on a machine with Docker or Podman:
 
 ```sh
-bash deploy/deploy.sh root@64.226.75.240 thia.koljasam.com uebungen.koljasam.com
+bash deploy/deploy.sh root@theadoc.de schule.theadoc.de uebung.theadoc.de
 ```
 
-Das Skript installiert die npm-Pakete in einem Container mit `node:24-bookworm` und baut das Binärprogramm in einem Container mit `rust:1.91.1-bookworm`, weil der VPS zu wenig Speicher zum Kompilieren hat. Danach kopiert es das Programm per SSH und führt `deploy/ubuntu.sh` aus. Dieses Skript installiert den systemd-Dienst `thia-interaktiv` mit eigenem Systembenutzer und Einstellungen in `/etc/thia-interaktiv.env`. Die Datenbank liegt in `/var/lib/thia-interaktiv`. Außerdem lädt es eine festgelegte Version von Chrome Headless Shell nach `/opt/thia-interaktiv` und erlaubt ihr per AppArmor-Profil die Benutzer-Namespaces, die ihre Sandbox unter Ubuntu ab 24.04 braucht. Caddy bekommt eine eigene Datei `/etc/caddy/conf.d/thia-interaktiv.caddy`. Andere Sites im `Caddyfile` bleiben erhalten. Lehrkraftkonten legst du auf dem VPS mit `thia-interaktiv-teacher lehrkraft@example.org` an.
+The script installs the npm packages in a `node:24-bookworm` container and builds the binary in a `rust:1.91.1-bookworm` container; the VPS compiles nothing. It copies the binary over SSH and runs `deploy/install.sh`, which installs the systemd service `schule-theadoc` with its own system user and settings in `/etc/schule-theadoc.env`. The database is `/var/lib/schule-theadoc/schule.sqlite3`, and theadoc-infra snapshots it nightly. The script also downloads a pinned Chrome Headless Shell to `/opt/schule-theadoc` and grants it, through an AppArmor profile, the user namespaces its sandbox needs on Ubuntu 24.04 and newer. Caddy gets `/etc/caddy/sites/schule.caddy`. Create teacher accounts on the VPS with `schule-teacher teacher@example.org`.
 
 ## Tests
 
@@ -59,47 +63,28 @@ npx playwright install chromium
 npm test
 ```
 
-Der Playwright-Test startet den Dienst mit zwei Loopback-Listenern und temporären Lehrkraftkonten. `npm test` baut vorher mit `cargo build --locked` und verwendet standardmäßig `target/debug/schule-theadoc`. `npm run check` prüft die Typen der Werkstatt. `THIA_BINARY` und `THIA_BROWSER` können eigene Pfade für Dienst und Chromium angeben. Die durchgeführten Prüfungen stehen im [Implementierungsplan](implementation_plan.md).
+The Playwright test starts the service with two loopback listeners and temporary teacher accounts. `npm test` builds with `cargo build --locked` first and uses `target/debug/schule-theadoc` by default. `npm run check` type-checks the workshop. `THIA_BINARY` and `THIA_BROWSER` override the paths for the service and Chromium. The checks performed are listed in the [implementation plan](implementation_plan.md).
 
-## Übungskatalog und Demos
+## Exercise catalog and demos
 
-Die Werkstatt ordnet Entwürfe Themen aus Kerncurricula und Rahmenlehrplänen
-zu und filtert danach:
+The workshop assigns drafts to topics from Kerncurricula and Rahmenlehrpläne and filters by them:
 
-| Land | Fach | Lehrplan | Gliederung |
+| State | Subject | Curriculum | Structure |
 | --- | --- | --- | --- |
-| Berlin-Brandenburg | Mathematik | [Rahmenlehrplan 1–10, Teil C Mathematik, Fassung 2023](https://bildungsserver.berlin-brandenburg.de/rlp-online/c-faecher/mathematik/) | Niveaustufe A–H › Themenbereich › Tabellenspalte › Inhalt (Kapitel 3) |
-| Niedersachsen | Französisch | [Kerncurriculum Französisch Sek I 2025](https://cuvo.nibis.de/index.php?p=detail_view&docid=2235) | Schuljahrgänge 6/7, 8/9, 10 › Themenfeld oder Kompetenzbereich › Kompetenz (Kapitel 2.2 und 3) |
-| Niedersachsen | Mathematik | [Kerncurriculum Mathematik Gymnasium 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1779) | Lernbereiche (Kapitel 3.3), Aufbereitung aus Gestalts |
-| Niedersachsen | Physik | [Kerncurriculum Naturwissenschaften Gymnasium 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1061) | Doppeljahrgang › Themenbereich › Fachwissen (Kapitel 2.3.3) |
+| Berlin-Brandenburg | Mathematik | [Rahmenlehrplan 1–10, Teil C Mathematik, Fassung 2023](https://bildungsserver.berlin-brandenburg.de/rlp-online/c-faecher/mathematik/) | Niveaustufe A–H › Themenbereich › table column › content (chapter 3) |
+| Niedersachsen | Französisch | [Kerncurriculum Französisch Sek I 2025](https://cuvo.nibis.de/index.php?p=detail_view&docid=2235) | Schuljahrgänge 6/7, 8/9, 10 › Themenfeld or Kompetenzbereich › Kompetenz (chapters 2.2 and 3) |
+| Niedersachsen | Mathematik | [Kerncurriculum Mathematik Gymnasium 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1779) | Lernbereiche (chapter 3.3), prepared from Gestalts |
+| Niedersachsen | Physik | [Kerncurriculum Naturwissenschaften Gymnasium 2015](https://cuvo.nibis.de/index.php?p=detail_view&docid=1061) | Doppeljahrgang › Themenbereich › Fachwissen (chapter 2.3.3) |
 
-Jeder Lehrplan liegt als eigenständige Datei in `curricula/`, mit Metadaten
-(Land, Fach, Quelle, Bezeichnung, Art der obersten Stufe) und Themenbaum. Die
-obersten Einträge tragen eine Kurzform (`short`, etwa „5/6“ oder „D“) für Pfade
-und Filter. Teilen sich zwei Lehrpläne ein Fach, nennt die Werkstatt das Land
-mit („Mathematik · Berlin-Brandenburg“). `src/curriculum.rs` bettet die Dateien
-ein und gleicht sie beim Start mit der Datenbank ab. Ein weiterer Lehrplan
-braucht nur eine neue Datei und einen Eintrag in `SOURCES`. Die Skripte in
-`curricula/tools/` erzeugen die Dateien für Physik, Französisch und Berlin aus
-den PDFs der Lehrpläne (`pdftotext`, `pdftocairo`); die Quelle steht jeweils im
-Skript. Die IDs der Einträge bleiben dabei stabil.
+Each curriculum is a self-contained file in `curricula/` with metadata (state, subject, source, name, kind of the top level) and a topic tree. Top-level entries carry a short form (`short`, such as "5/6" or "D") for paths and filters. When two curricula share a subject, the workshop adds the state ("Mathematik · Berlin-Brandenburg"). `src/curriculum.rs` embeds the files and syncs them with the database at startup. Another curriculum needs only a new file and an entry in `SOURCES`. The scripts in `curricula/tools/` generate the Physik, Französisch and Berlin files from the curriculum PDFs (`pdftotext`, `pdftocairo`); each script names its source. Entry IDs stay stable.
 
-Eine Katalogfreigabe enthält eine Auswahl der gespeicherten Themen sowie einen
-öffentlichen Namen. Lehrkräfte übernehmen den veröffentlichten Stand in ihre
-Werkstatt und erstellen dort bei Bedarf einen eigenen Link für Lernende.
+A catalog release holds a selection of the saved topics and a public name. Teachers copy the published state into their workshop and create their own student link there if needed.
 
-Die Demos unter `demos/` sind ins Binärprogramm eingebettet. Lege zuerst ein
-reguläres Konto mit dem `teacher`-Kommando an und veröffentliche die Demos dann
-in einem Schritt:
+The demos in `demos/` are embedded in the binary. First create a regular account with the `teacher` command, then publish all demos in one step:
 
 ```sh
-cargo run --locked -- seed-demos lehrkraft@example.org   # lokal
-thia-interaktiv-seed-demos lehrkraft@example.org         # auf dem VPS
+cargo run --locked -- seed-demos teacher@example.org   # locally
+schule-seed-demos teacher@example.org                  # on the VPS
 ```
 
-Das Kommando legt pro Demo einen Entwurf dieses Kontos an, ordnet den
-Lehrplaneintrag aus `draft.json` zu und veröffentlicht ihn im Katalog unter
-**schule.theadoc**. Ein erneuter Aufruf aktualisiert die vorhandenen Entwürfe
-und Katalogeinträge, statt neue anzulegen. Der Weg über Agent und Vorschau
-entfällt dabei; für einen vollständigen Durchlauf auf Staging bleibt er von Hand
-möglich.
+The command creates one draft per demo for that account, assigns the curriculum entry from `draft.json` and publishes it in the catalog under **schule.theadoc**. Running it again updates the existing drafts and catalog entries instead of adding new ones. This skips the agent and preview steps; a full run through them on staging stays possible by hand.

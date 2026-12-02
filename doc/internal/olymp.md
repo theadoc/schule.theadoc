@@ -1,5 +1,5 @@
-# Olymp und schule.theadoc
+# Olymp and schule.theadoc
 
-schule.theadoc hat derzeit keine Olymp-Anbindung. Lehrkraftkonten und Veröffentlichungen liegen in der eigenen SQLite-Datenbank. Antworten und Lernfortschritt bleiben auf dem Gerät. Die Variablen `THIA_TEACHER_ORIGIN` und `THIA_LESSON_ORIGIN` konfigurieren die Workshop- und Übungsadressen.
+schule.theadoc has no Olymp integration yet. Teacher accounts and publications live in its own SQLite database. Answers and progress stay on the device. `THIA_TEACHER_ORIGIN` and `THIA_LESSON_ORIGIN` configure the workshop and exercise addresses.
 
-Der aktuelle Olymp-Dienst ist unter `https://gestalter.koljasam.com` erreichbar. Falls schule.theadoc später Lernfortschritt synchronisiert, sollte der Browser `/v1/` auf derselben öffentlichen Origin aufrufen. Ein Reverse Proxy leitet diese Anfragen mit unverändertem Pfad an die separat konfigurierte Olymp-Origin weiter. Bei einem Olymp-Domainwechsel wird dann das Proxy-Ziel aktualisiert. Bei einem Umzug derselben Olymp-Instanz müssen die SQLite-Datenbank und die zugehörige Datei `opaque-setup-v1` gemeinsam übernommen werden.
+Olymp runs at `https://olymp.theadoc.de`. If schule.theadoc later syncs progress, the browser should call `/v1/` on its own public origin, and a reverse proxy forwards those requests with the path unchanged to the Olymp origin, as theadoc does. When Olymp moves to another domain, only the proxy target changes. When the same Olymp instance moves to another server, its SQLite database and the matching `opaque-setup-v1` file must move together.
