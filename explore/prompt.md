@@ -29,7 +29,7 @@ For each chosen idea:
 1. `new_draft` with the title "[Agent] " followed by a short German title, and a German `brief` that states the idea, the target group and why it was chosen.
 2. `open_draft` and follow the contract it returns exactly.
 3. Write the files, then run `check`.
-4. Run `preview` and play the exercise with `actions`: a correct path, at least two typical wrong answers from your research, and once with `width` 390. Fix what you find and preview again. Stop after six previews per draft.
+4. Run `preview` and play the exercise with `actions` (`click`, `fill`, `submit`, `drag`, `key`): a correct path, at least two typical wrong answers from your research, the keyboard path for anything draggable, and once with `width` 390. Fix what you find and preview again. Stop after six previews per draft.
 
 Do not call `show_preview`; nobody is watching the chat.
 
