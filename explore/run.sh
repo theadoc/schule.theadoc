@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sends one headless Claude Code session per curriculum entry through the
+# Sends one headless agent session per curriculum entry through the
 # stages in explore/prompt.md. See explore/README.md.
 #
 #   explore/run.sh de-ni-gym-mathe-2015 [ENTRY-ID]
@@ -10,15 +10,53 @@ usage="usage: $0 CURRICULUM [ENTRY-ID]"
 curriculum=${1:?$usage}
 node=${2:-}
 limit=${EXPLORE_LIMIT:-3}
+agent=${EXPLORE_AGENT:-claude}
 budget=${EXPLORE_BUDGET:-5}
 server=${SCHULE_MCP:-schule}
 cd "$(dirname "$0")/.."
+
+case "$agent" in
+  claude|codex) ;;
+  *) echo "Invalid EXPLORE_AGENT: $agent (expected claude or codex)" >&2; exit 2 ;;
+esac
+command -v "$agent" >/dev/null || { echo "$agent is not installed or on PATH." >&2; exit 1; }
+if [[ $agent == codex && -n ${EXPLORE_BUDGET:-} ]]; then
+  echo "EXPLORE_BUDGET only applies to Claude Code. Unset it to run Codex." >&2
+  exit 2
+fi
 
 run=explore/runs/${EXPLORE_RUN:-$(date +%F)-$curriculum${node:+-${node: -8}}}
 mkdir -p "$run/logs"
 template=$(<explore/prompt.md)
 model=()
 [[ -n ${EXPLORE_MODEL:-} ]] && model=(--model "$EXPLORE_MODEL")
+
+run_agent() {
+  local prompt=$1 notes=$2
+  if [[ $agent == claude ]]; then
+    claude -p "$prompt" "${model[@]}" \
+      --max-budget-usd "$budget" \
+      --allowedTools "mcp__$server" WebSearch WebFetch Read "Write($run/**)" "Edit($run/**)" \
+      --output-format stream-json --verbose
+    return
+  fi
+
+  local report="$run/logs/${notes##*/}"
+  : >"$report" || return
+  codex --ask-for-approval never --search exec --sandbox read-only --json \
+    "${model[@]}" --output-last-message "$report" \
+    "$prompt" || return
+  if ! awk -v entry="${notes##*/}" '
+    NR == 1 && $0 == "---" { header = 1 }
+    NR == 2 && $0 == "entry: " substr(entry, 1, length(entry) - 3) { matches = 1 }
+    NR == 7 && $0 == "---" { closed = 1 }
+    END { exit !(header && matches && closed && NR > 7) }
+  ' "$report"; then
+    echo "Codex returned an invalid report (see $report)." >&2
+    return 1
+  fi
+  mv -- "$report" "$notes"
+}
 
 index() {
   {
@@ -41,15 +79,17 @@ while IFS=$'\t' read -r entry path; do
     echo "skip   $path (notes exist)"
     continue
   fi
-  echo "start  $path"
+  echo "start  $path ($agent)"
   prompt=${template//'{{CURRICULUM}}'/$curriculum}
   prompt=${prompt//'{{ENTRY}}'/$entry}
   prompt=${prompt//'{{PATH}}'/$path}
-  prompt=${prompt//'{{NOTES}}'/$notes}
-  if claude -p "$prompt" "${model[@]}" \
-    --max-budget-usd "$budget" \
-    --allowedTools "mcp__$server" WebSearch WebFetch Read "Write($run/**)" "Edit($run/**)" \
-    --output-format stream-json --verbose </dev/null >"$run/logs/$entry.jsonl"; then
+  if [[ $agent == codex ]]; then
+    delivery="Return the complete notes as your final response, starting with the raw YAML header in stage 7. Do not wrap the report in a code fence. Use only the $server MCP server, web search, and local file reads."
+  else
+    delivery="Write the complete notes to $notes."
+  fi
+  prompt=${prompt//'{{NOTES}}'/$delivery}
+  if run_agent "$prompt" "$notes" </dev/null >"$run/logs/$entry.jsonl"; then
     echo "done   $path"
   else
     echo "failed $path (see $run/logs/$entry.jsonl)" >&2

@@ -7,26 +7,31 @@ This folder is tooling for development. The deployed binary only contains files 
 ## Setup
 
 1. Create a separate teacher account so agent drafts stay out of real lists, for example `cargo run --locked -- teacher agent@example.org`, and start the service with `mise run dev`.
-2. Add the MCP server to Claude Code under the name `schule` and sign in once as that account (see the main README): `claude mcp add --transport http schule http://localhost:3000/mcp`, then `/mcp` in a session. Headless runs reuse the sign-in for 30 days.
+2. Connect your agent to the workshop as that account. Headless runs reuse the sign-in for 30 days.
+
+   - Claude Code uses `claude mcp add --transport http schule http://localhost:3000/mcp`, followed by `/mcp` in a session.
+   - Codex uses `codex mcp add schule --url http://localhost:3000/mcp`, followed by `codex mcp login schule`.
 
 ## Run
 
 ```sh
 explore/topics.sh de-ni-gym-mathe-2015 outline-entry-53e34430738ceba0   # see which entries a node covers
 mise run explore -- de-ni-gym-mathe-2015 outline-entry-53e34430738ceba0
+EXPLORE_AGENT=codex mise run explore -- de-ni-gym-mathe-2015 outline-entry-53e34430738ceba0
 ```
 
 Without an entry ID the run covers the whole curriculum. It processes the leaf entries one after another, each in a fresh session.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
+| `EXPLORE_AGENT` | `claude` | command-line agent, `claude` or `codex` |
 | `EXPLORE_LIMIT` | `3` | entries per run |
-| `EXPLORE_BUDGET` | `5` | maximum US dollars per entry |
-| `EXPLORE_MODEL` | Claude Code's default | model for the sessions |
+| `EXPLORE_BUDGET` | `5` for Claude Code | maximum US dollars per entry in Claude Code; leave unset with Codex |
+| `EXPLORE_MODEL` | selected agent's default | model for the sessions |
 | `EXPLORE_RUN` | date, curriculum and node | name of the run folder; reuse it to continue a run |
-| `SCHULE_MCP` | `schule` | name of the MCP server in Claude Code |
+| `SCHULE_MCP` | `schule` | name of the MCP server in the selected agent's configuration |
 
-The agent may only use the schule.theadoc tools, web search and reading files, and may only write into its run folder.
+Claude Code receives its tool allowlist and writes the notes in the run folder. Codex runs with live web search and a read-only filesystem sandbox. The runner saves its final response as notes. Codex loads its configured MCP servers, and the prompt directs it to use the workshop server.
 
 ## Results
 

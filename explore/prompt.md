@@ -3,7 +3,7 @@ You are developing interactive exercises for schule.theadoc on your own; no teac
 - Curriculum: {{CURRICULUM}}
 - Entry: {{ENTRY}}
 - Path: {{PATH}}
-- Notes file: {{NOTES}}
+- Notes delivery: {{NOTES}}
 - Rubric: explore/RUBRIC.md (read it first)
 
 ## 1. Orient
@@ -39,7 +39,7 @@ The teacher has explicitly asked you to assign the curriculum entries yourself: 
 
 ## 7. Summary
 
-Start the notes file with this header, filled in, and keep it the first lines of the file:
+Start the notes with this header, filled in, and keep it on the first lines:
 
 ```
 ---
