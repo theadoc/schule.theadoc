@@ -31,7 +31,7 @@ Without an entry ID the run covers the whole curriculum. It processes the leaf e
 | `EXPLORE_RUN` | date, curriculum and node | name of the run folder; reuse it to continue a run |
 | `SCHULE_MCP` | `schule` | name of the MCP server in the selected agent's configuration |
 
-Claude Code receives its tool allowlist and writes the notes in the run folder. Codex runs with live web search and a read-only filesystem sandbox. The runner saves its final response as notes. Codex loads its configured MCP servers, and the prompt directs it to use the workshop server.
+Both launchers preapprove the workshop tools used for research, draft creation, file writes, preview and curriculum placement for that invocation. Claude Code uses `dontAsk` with explicit tool permissions and writes its notes in the run folder. Codex runs with live web search and a read-only filesystem sandbox, and the runner saves its final response as notes. The Codex approval settings apply to the selected workshop server.
 
 ## Results
 

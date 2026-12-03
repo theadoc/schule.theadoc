@@ -13,6 +13,7 @@ limit=${EXPLORE_LIMIT:-3}
 agent=${EXPLORE_AGENT:-claude}
 budget=${EXPLORE_BUDGET:-5}
 server=${SCHULE_MCP:-schule}
+workshop_tools=(find_topics new_draft open_draft read_file write_file check preview set_placements)
 cd "$(dirname "$0")/.."
 
 case "$agent" in
@@ -34,16 +35,23 @@ model=()
 run_agent() {
   local prompt=$1 notes=$2
   if [[ $agent == claude ]]; then
+    local claude_server=${server//[^a-zA-Z0-9_-]/_}
+    local claude_tools=("${workshop_tools[@]/#/mcp__${claude_server}__}")
     claude -p "$prompt" "${model[@]}" \
       --max-budget-usd "$budget" \
-      --allowedTools "mcp__$server" WebSearch WebFetch Read "Write($run/**)" "Edit($run/**)" \
+      --permission-mode dontAsk \
+      --allowedTools "${claude_tools[@]}" WebSearch WebFetch Read "Write($run/**)" "Edit($run/**)" \
       --output-format stream-json --verbose
     return
   fi
 
   local report="$run/logs/${notes##*/}"
   : >"$report" || return
+  local enabled_tools
+  enabled_tools=$(printf '"%s",' "${workshop_tools[@]}")
   codex --ask-for-approval never --search exec --sandbox read-only --json \
+    -c "mcp_servers.$server.enabled_tools=[${enabled_tools%,}]" \
+    -c "mcp_servers.$server.default_tools_approval_mode=\"approve\"" \
     "${model[@]}" --output-last-message "$report" \
     "$prompt" || return
   if ! awk -v entry="${notes##*/}" '
