@@ -4,6 +4,7 @@ mod catalog;
 mod curriculum;
 mod db;
 mod lesson;
+mod libs;
 mod mcp;
 mod oauth;
 mod preview;
@@ -214,7 +215,9 @@ async fn headers(request: Request, next: Next) -> Response {
     let mut response = next.run(request).await;
     let indexable = catalog_page && response.status() == StatusCode::OK;
     let h = response.headers_mut();
-    h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+    // Versioned library files set their own long-lived Cache-Control.
+    h.entry(header::CACHE_CONTROL)
+        .or_insert(HeaderValue::from_static("no-store"));
     h.entry(header::REFERRER_POLICY)
         .or_insert(HeaderValue::from_static("no-referrer"));
     if !indexable {
@@ -230,7 +233,7 @@ async fn headers(request: Request, next: Next) -> Response {
     h.insert("x-dns-prefetch-control", HeaderValue::from_static("off"));
     h.insert(
         "permissions-policy",
-        HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=(), usb=()"),
+        HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), display-capture=(), screen-wake-lock=(), publickey-credentials-get=()"),
     );
     response
 }

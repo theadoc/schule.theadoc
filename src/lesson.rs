@@ -283,6 +283,7 @@ pub fn routes() -> Router<App> {
             "/catalog/{id}/{revision}/frame",
             get(crate::catalog::preview),
         )
+        .route("/lib/{*path}", get(crate::libs::serve))
         .route(
             "/player.js",
             get(|| async {

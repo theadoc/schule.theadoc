@@ -1589,3 +1589,49 @@ async fn preview_runs_exercise_in_headless_browser() {
         report.failure
     );
 }
+
+#[tokio::test]
+async fn pinned_libraries_are_served_for_exercise_frames() {
+    let app = test_app();
+    let (_, lesson) = routers(&app);
+    let map: Value = serde_json::from_str(&libs::import_map(LESSON)).unwrap();
+    for specifier in [
+        "three",
+        "three/addons/controls/OrbitControls.js",
+        "d3",
+        "katex",
+    ] {
+        assert!(libs::allowed(specifier));
+        let url = map["imports"][specifier].as_str().unwrap();
+        let path = url.strip_prefix(LESSON).unwrap();
+        let res = request(&lesson, "GET", path, &[], "").await;
+        assert_eq!(res.status(), StatusCode::OK, "{path}");
+        assert_eq!(
+            res.headers()[header::CONTENT_TYPE],
+            "text/javascript; charset=utf-8"
+        );
+        assert_eq!(
+            res.headers()[header::CACHE_CONTROL],
+            "public, max-age=31536000, immutable"
+        );
+        assert_eq!(res.headers()[header::ACCESS_CONTROL_ALLOW_ORIGIN], "*");
+    }
+    assert!(!libs::allowed("three/addons/loaders/GLTFLoader.js"));
+    let css = format!("/lib/{}", libs::KATEX_CSS);
+    let res = request(&lesson, "GET", &css, &[], "").await;
+    let font = text(res, StatusCode::OK).await;
+    let font = font
+        .split("url(fonts/")
+        .nth(1)
+        .unwrap()
+        .split(')')
+        .next()
+        .unwrap();
+    let font = css.replace("katex.min.css", &format!("fonts/{font}"));
+    assert!(font.ends_with(".woff2"));
+    let res = request(&lesson, "GET", &font, &[], "").await;
+    assert_eq!(res.status(), StatusCode::OK);
+    assert_eq!(res.headers()[header::CONTENT_TYPE], "font/woff2");
+    let res = request(&lesson, "GET", "/lib/three@0.0.0/three.js", &[], "").await;
+    assert_eq!(res.status(), StatusCode::NOT_FOUND);
+}

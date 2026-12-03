@@ -7,9 +7,12 @@
   },
   "devDependencies": {
     "@preact/signals": "2.11.4",
+    "d3": "7.9.0",
     "esbuild": "0.28.2",
+    "katex": "0.19.1",
     "playwright": "1.63.0",
     "preact": "11.2.0",
+    "three": "0.187.0",
     "typescript": "7.0.2"
   }
 }
