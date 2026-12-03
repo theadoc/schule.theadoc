@@ -38,3 +38,5 @@ Both launchers preapprove the workshop tools used for research, draft creation, 
 Each run gets a folder in `runs/` (not committed): one notes file per entry with research, ideas, scores and a self-review, `INDEX.md` with one row per entry, and the session logs in `logs/`. An entry with a notes file is skipped, so a run can be repeated with the same `EXPLORE_RUN` to continue it; delete a notes file to redo that entry.
 
 Start with a few entries and read everything before running more. Tighten [RUBRIC.md](RUBRIC.md) and [prompt.md](prompt.md) where the agent was too lenient with itself.
+
+To compare a revised prompt or rubric on the same entry, use a fresh `EXPLORE_RUN` name so the runner processes it again. If `web/contract.md` changed, restart the local service with `mise run dev` before the run. The service embeds the contract at build time.
