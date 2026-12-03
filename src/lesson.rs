@@ -19,7 +19,6 @@ use crate::{
 };
 
 const FRAME_JS: &str = include_str!("../web/frame.js");
-const WORKER_JS: &str = include_str!("../web/worker.js");
 const PLAYER_JS: &str = include_str!("../web/player.js");
 
 fn preview_mac(app: &App, id: &str, version: i64, expires: i64) -> Hmac<Sha256> {
@@ -114,7 +113,13 @@ async fn preview(
     let files = serde_json::from_str(&draft.1).map_err(Error::internal)?;
     let package = project::bundle(&files).map_err(Error::bad)?;
     Ok(match grant.host {
-        None => frame(Embed::by(&app.teacher), &draft.0, &package, true),
+        None => frame(
+            Embed::by(&app.teacher),
+            &app.lesson,
+            &draft.0,
+            &package,
+            true,
+        ),
         // frame-ancestors checks every ancestor, including the chat page itself.
         Some(host) => frame(
             Embed {
@@ -122,6 +127,7 @@ async fn preview(
                 ancestors: &app.chat_hosts.join(" "),
                 chat: true,
             },
+            &app.lesson,
             &draft.0,
             &package,
             true,
@@ -150,8 +156,15 @@ impl<'a> Embed<'a> {
     }
 }
 
-pub(crate) fn frame(embed: Embed, title: &str, package: &Package, preview: bool) -> Response {
-    let (policy, html) = frame_document(embed, title, package, preview);
+/// `libraries` is the origin that serves /lib/, normally the exercise host.
+pub(crate) fn frame(
+    embed: Embed,
+    libraries: &str,
+    title: &str,
+    package: &Package,
+    preview: bool,
+) -> Response {
+    let (policy, html) = frame_document(embed, libraries, title, package, preview);
     (
         [(
             header::CONTENT_SECURITY_POLICY,
@@ -162,33 +175,49 @@ pub(crate) fn frame(embed: Embed, title: &str, package: &Package, preview: bool)
         .into_response()
 }
 
-/// The exercise frame as (Content-Security-Policy, HTML).
+/// The exercise frame as (Content-Security-Policy, HTML). The exercise runs
+/// with full DOM access; the frame's opaque origin, its CSP without any
+/// network access and the bootstrap in frame.js keep it from reaching out.
 pub(crate) fn frame_document(
     embed: Embed,
+    libraries: &str,
     title: &str,
     package: &Package,
     preview: bool,
 ) -> (String, String) {
     let nonce = token();
-    let config = json!({
-        "parent": embed.parent, "chat": embed.chat, "css": package.css, "source": package.script,
-        "worker": WORKER_JS, "nonce": nonce, "preview": preview
-    })
-    .to_string()
-    .replace('<', "\\u003c");
+    let script = |json: String| json.replace('<', "\\u003c");
+    let config = script(
+        json!({
+            "parent": embed.parent, "chat": embed.chat, "css": package.css, "source": package.script,
+            "assets": package.assets, "nonce": nonce, "preview": preview
+        })
+        .to_string(),
+    );
+    let imports = script(crate::libs::import_map(libraries));
+    let katex = if package.imports.iter().any(|name| name == "katex") {
+        format!(
+            r#"<link rel="stylesheet" href="{libraries}/lib/{}">"#,
+            crate::libs::KATEX_CSS
+        )
+    } else {
+        String::new()
+    };
     let title = project::escape(title);
     let html = format!(
         r#"<!doctype html><html lang="de"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title}</title>
-    <style nonce="{nonce}">html{{color-scheme:light}}body{{margin:0;color:#22253b;font:1rem/1.55 system-ui,sans-serif}}main{{display:block}}[hidden]{{display:none!important}}img{{max-width:100%;height:auto}}input,button,select,textarea{{font:inherit}}</style>
+    <style nonce="{nonce}">html{{color-scheme:light}}body{{margin:0;color:#22253b;font:1rem/1.55 system-ui,sans-serif}}main{{display:block}}[hidden]{{display:none!important}}img{{max-width:100%;height:auto}}input,button,select,textarea{{font:inherit}}</style>{katex}
+    <script type="importmap" nonce="{nonce}">{imports}</script>
     <script nonce="{nonce}">const config = {config};{FRAME_JS}</script></head>
     <body><div id="thia-exercise">{}</div><p id="thia-error" role="alert" hidden>Die Übung konnte nicht ausgeführt werden.</p></body></html>"#,
         package.html
     );
-    // Allow local submit events while form-action blocks form navigation.
+    // Inline styles are harmless without any way out of the frame; d3 and KaTeX use them.
+    // form-action blocks form navigation while submit events still fire.
     let policy = format!(
-        "default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; img-src data:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {}; sandbox allow-scripts allow-forms",
+        "default-src 'none'; script-src 'nonce-{nonce}' {libraries}/lib/; style-src 'unsafe-inline' {libraries}/lib/; font-src {libraries}/lib/; img-src data: blob:; connect-src 'none'; worker-src 'none'; frame-src 'none'; object-src 'none'; media-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors {}; sandbox allow-scripts allow-forms",
         embed.ancestors
     );
     (policy, html)
@@ -265,7 +294,7 @@ async fn published_frame(
         .optional();
     match row {
         Ok(Some((true, title, packed))) => match serde_json::from_str(&packed) {
-            Ok(package) => frame(Embed::by(&app.lesson), &title, &package, false),
+            Ok(package) => frame(Embed::by(&app.lesson), &app.lesson, &title, &package, false),
             Err(e) => unavailable(Error::internal(e).0),
         },
         Ok(Some((false, _, _))) => unavailable(StatusCode::GONE),

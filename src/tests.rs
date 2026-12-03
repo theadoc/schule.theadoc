@@ -21,11 +21,12 @@ const ORIGINAL: &str = r#"<main><h1>Brüche vergleichen</h1><p>Welcher Bruch ist
 <img src="assets/punkt.png" alt="Punkt"><form id="frage"><label for="antwort">Deine Antwort</label>
 <input id="antwort" required><button>Prüfen</button></form><output id="feedback"></output></main>"#;
 const SCRIPT: &str = r#"
+const $ = id => document.getElementById(id);
 const saved = thia.load();
-if (saved) thia.set("antwort", {value: saved.antwort});
-thia.on("frage", "submit", async () => {
-  const {value} = await thia.read("antwort");
-  thia.set("feedback", {text: value === "1/2" ? "Richtig!" : "Versuch es noch einmal."});
+if (saved) $("antwort").value = saved.antwort;
+$("frage").addEventListener("submit", () => {
+  const value = $("antwort").value;
+  $("feedback").textContent = value === "1/2" ? "Richtig!" : "Versuch es noch einmal.";
   thia.save({antwort: value});
 });
 "#;
@@ -1355,7 +1356,7 @@ fn demo_projects_bundle_and_reference_seeded_topics() {
             )
             .unwrap()
         );
-        let files = ["index.html", "exercise.js", "lesson.json"]
+        let files = ["index.html", "exercise.js", "lesson.json", "style.css"]
             .into_iter()
             .map(|name| {
                 (
@@ -1568,7 +1569,7 @@ async fn preview_runs_exercise_in_headless_browser() {
     assert!(png.starts_with(b"\x89PNG"));
     assert_eq!(u32::from_be_bytes(png[16..20].try_into().unwrap()), 640);
 
-    let broken = preview_package(html, "thia.on(\"fehlt\", \"click\", () => {});");
+    let broken = preview_package(html, "fehlt();");
     let report = preview::run(&browser, "Defekt", &broken, 800, &actions)
         .await
         .unwrap();
@@ -1634,4 +1635,219 @@ async fn pinned_libraries_are_served_for_exercise_frames() {
     assert_eq!(res.headers()[header::CONTENT_TYPE], "font/woff2");
     let res = request(&lesson, "GET", "/lib/three@0.0.0/three.js", &[], "").await;
     assert_eq!(res.status(), StatusCode::NOT_FOUND);
+}
+
+/// Needs a headless Chromium, like `preview_runs_exercise_in_headless_browser`.
+#[tokio::test]
+async fn preview_drags_svg_presses_keys_and_loads_libraries() {
+    let Some(browser) = browser::Browser::from_env() else {
+        eprintln!("Übersprungen: kein Headless-Chromium.");
+        return;
+    };
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("demos/symmetrie");
+    let files = ["index.html", "exercise.js", "lesson.json", "style.css"]
+        .into_iter()
+        .map(|name| {
+            (
+                name.to_owned(),
+                std::fs::read_to_string(dir.join(name)).unwrap(),
+            )
+        })
+        .collect();
+    let package = project::bundle(&files).unwrap();
+    // A′ of the first figure belongs four squares right of its start on the axis.
+    let actions: Vec<preview::Action> = serde_json::from_value(json!([
+        {"action": "key", "id": "punkt-a", "value": "ArrowRight"},
+        {"action": "key", "id": "punkt-a", "value": "ArrowRight"},
+        {"action": "key", "id": "punkt-a", "value": "ArrowRight"},
+        {"action": "key", "id": "punkt-a", "value": "ArrowRight"},
+        {"action": "drag", "id": "punkt-b", "from": [12, 12], "to": [300, 12]},
+        {"action": "click", "id": "check"},
+    ]))
+    .unwrap();
+    let report = preview::run(&browser, "Spiegeln", &package, 640, &actions)
+        .await
+        .unwrap();
+    assert_eq!(report.failure, None);
+    let steps = report.details["steps"].as_array().unwrap();
+    assert!(
+        steps.iter().all(|step| step.get("error").is_none()),
+        "{steps:?}"
+    );
+    let label = |step: &Value, id: &str| {
+        step["changed"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|element| element["id"] == id)
+            .map(|element| element["label"].clone())
+    };
+    assert_eq!(
+        label(&steps[3], "punkt-a"),
+        Some(json!("Punkt A′ bei Spalte 9, Zeile 2"))
+    );
+    assert_eq!(
+        label(&steps[4], "punkt-b"),
+        Some(json!("Punkt B′ bei Spalte 10, Zeile 4"))
+    );
+    let feedback = steps[5]["changed"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|element| element["id"] == "feedback")
+        .unwrap()["text"]
+        .as_str()
+        .unwrap()
+        .to_owned();
+    assert!(
+        feedback.contains("B′ liegt nicht gegenüber von B"),
+        "{feedback}"
+    );
+    assert!(!feedback.contains("A′"), "{feedback}");
+
+    let html = r#"<p id="formel"></p><p id="skala"></p><p id="revision"></p><canvas id="szene" width="40" height="40"></canvas>"#;
+    let script = r#"
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import * as d3 from "d3";
+import katex from "katex";
+katex.render("\\frac{3}{4}", document.getElementById("formel"));
+document.getElementById("skala").textContent = String(d3.scaleLinear([0, 10], [0, 100])(5));
+const camera = new THREE.PerspectiveCamera();
+document.getElementById("revision").textContent = THREE.REVISION + (typeof OrbitControls);
+"#;
+    let package = preview_package(html, script);
+    assert_eq!(package.imports.len(), 4);
+    let report = preview::run(&browser, "Bibliotheken", &package, 640, &[])
+        .await
+        .unwrap();
+    assert_eq!(report.failure, None);
+    let elements = report.details["elements"].as_array().unwrap();
+    let text = |id: &str| {
+        elements
+            .iter()
+            .find(|element| element["id"] == id)
+            .and_then(|element| element["text"].as_str())
+            .unwrap_or_default()
+            .to_owned()
+    };
+    assert_eq!(text("skala"), "50");
+    assert_eq!(text("revision"), "187function");
+    assert!(text("formel").contains('3') && text("formel").contains('4'));
+
+    // The frame has no way out: blocked requests stay blocked, WebRTC is gone,
+    // and navigating away ends the exercise.
+    let escape = preview_package(
+        r#"<p id="webrtc"></p><p id="bild"></p>"#,
+        r#"
+document.getElementById("webrtc").textContent = typeof document.defaultView["RTC" + "PeerConnection"];
+const image = new Image();
+image.onerror = () => { document.getElementById("bild").textContent = "blockiert"; };
+image.onload = () => { document.getElementById("bild").textContent = "geladen"; };
+image.src = ["htt", "ps://example.org/x.gif"].join("");
+"#,
+    );
+    let report = preview::run(&browser, "Ausbruch", &escape, 640, &[])
+        .await
+        .unwrap();
+    let elements = report.details["elements"].as_array().unwrap();
+    assert!(elements.contains(&json!({"id": "webrtc", "tag": "p", "text": "undefined"})));
+    assert!(elements.contains(&json!({"id": "bild", "tag": "p", "text": "blockiert"})));
+    let away = preview_package(
+        r#"<button id="weg" type="button">Weg</button>"#,
+        r#"document.getElementById("weg").addEventListener("click", () => { document.defaultView["loc" + "ation"].href = "about:blank#weg"; });"#,
+    );
+    let actions: Vec<preview::Action> =
+        serde_json::from_value(json!([{"action": "click", "id": "weg"}])).unwrap();
+    let report = preview::run(&browser, "Weg", &away, 640, &actions)
+        .await
+        .unwrap();
+    assert!(
+        report.details["steps"][0]["runtimeError"]
+            .as_str()
+            .is_some_and(|message| message.contains("Seite zu verlassen")),
+        "{:?}",
+        report.details
+    );
+}
+
+#[test]
+fn package_checks_allow_svg_and_name_ways_out() {
+    let bundle = |html: &str, script: &str, css: &str| {
+        let files = [
+            ("index.html", html),
+            ("exercise.js", script),
+            ("lesson.json", r#"{"progressVersion":1}"#),
+            ("style.css", css),
+            (
+                "assets/punkt.png",
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aKrsAAAAASUVORK5CYII=",
+            ),
+        ]
+        .into_iter()
+        .map(|(path, value)| (path.to_owned(), value.to_owned()))
+        .collect();
+        project::bundle(&files)
+    };
+    let fine = bundle(
+        r##"<svg id="feld" viewBox="0 0 10 10"><defs><linearGradient id="g"></linearGradient></defs>
+        <circle id="p" r="2" style="fill: url(#g)"></circle><image href="assets/punkt.png"></image><use href="#p"></use></svg>
+        <canvas id="c" width="10" height="10"></canvas>"##,
+        r#"import * as d3 from "d3";
+const NS = "http://www.w3.org/2000/svg";
+const open = true;
+document.getElementById("feld").append(document.createElementNS(NS, "g"));"#,
+        "#feld { background: url(assets/punkt.png); fill: url(#g); }",
+    )
+    .unwrap();
+    assert_eq!(fine.imports, ["d3"]);
+    assert!(fine.html.contains("<linearGradient"));
+    assert!(fine.html.contains(r#"<image href="data:image/png;base64,"#));
+    assert!(fine.html.contains(r##"<use href="#p">"##));
+    assert!(fine.css.contains(r#"url("data:image/png;base64,"#));
+    assert!(fine.assets["assets/punkt.png"].starts_with("data:image/png;base64,"));
+
+    let html = "<p id=\"x\">Text</p>";
+    for (html, script, css, message) in [
+        ("<script>1</script>", "", "", "<script>"),
+        ("<a href=\"#x\">Link</a>", "", "", "<a>"),
+        ("<button onclick=\"x()\">B</button>", "", "", "onclick"),
+        ("<img src=\"https://example.org/x.png\">", "", "", "nur #id"),
+        ("<form action=\"/x\"></form>", "", "", "action"),
+        (html, "import x from \"lodash\";", "", "lodash"),
+        (html, "fetch(\"/x\");", "", "fetch"),
+        (html, "window.location.href = \"/\";", "", "window.location"),
+        (
+            html,
+            "navigator.sendBeacon(\"/x\");",
+            "",
+            "navigator.sendBeacon",
+        ),
+        (html, "const x = document.defaultView[\"open\"];", "", ""),
+        (html, "new RTCPeerConnection();", "", "RTCPeerConnection"),
+        (html, "import(\"d3\");", "", "import()"),
+        (
+            html,
+            "const bild = \"https://example.org/x.png\";",
+            "",
+            "https://example.org/x.png",
+        ),
+        (html, "", "@import \"x.css\";", "@import"),
+        (
+            html,
+            "",
+            "p { background: url(https://example.org/x.png) }",
+            "url(https://example.org/x.png)",
+        ),
+    ] {
+        let result = bundle(html, if script.is_empty() { "1;" } else { script }, css);
+        if message.is_empty() {
+            assert!(result.is_ok(), "{script}");
+            continue;
+        }
+        let error = result
+            .err()
+            .unwrap_or_else(|| panic!("accepted: {html} {script} {css}"));
+        assert!(error.contains(message), "{error}");
+    }
 }

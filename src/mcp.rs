@@ -121,6 +121,11 @@ fn find_topics(args: &Value, mine: &[String]) -> Result<Value> {
     })
 }
 
+/// Schema of an [x, y] point in CSS pixels.
+fn point(description: &str) -> Value {
+    json!({"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": description})
+}
+
 fn tools() -> Value {
     let text = "string";
     let draft = ("draft", text);
@@ -181,7 +186,7 @@ fn tools() -> Value {
         described(
             "preview",
             &format!(
-                "Die aktuelle Fassung in einem echten Browser starten, wie in der Workshop-Vorschau. Liefert ein Bildschirmfoto, den Zustand aller Elemente mit ID und Laufzeitfehler. Optional führt actions bis zu {} Eingaben der Reihe nach aus: click klickt ein Element (auch Kästchen, Optionsfelder und Knöpfe), fill trägt value in ein Text-, Zahl-, Auswahl- oder Textfeld ein, submit schickt ein Formular ab wie die Eingabetaste. Jeder Schritt meldet, welche Elemente sich geändert haben; das Bildschirmfoto zeigt den Stand nach dem letzten Schritt. Jeder Aufruf beginnt ohne gespeicherten Fortschritt. Prüfe so richtige und falsche Antworten, bevor du der Lehrkraft die Übung mit show_preview zeigst. Laufzeitfehler werden wie in der Workshop-Vorschau beim Entwurf gespeichert.",
+                "Die aktuelle Fassung in einem echten Browser starten, wie in der Workshop-Vorschau. Liefert ein Bildschirmfoto, den Zustand aller Elemente mit ID und Laufzeitfehler. Optional führt actions bis zu {} Eingaben der Reihe nach aus: click klickt ein Element (auch Kästchen, Optionsfelder, Knöpfe und SVG-Elemente), mit at: [x, y] an eine Stelle in CSS-Pixeln relativ zur linken oberen Ecke des Elements, etwa in einer Zeichenfläche; fill trägt value in ein Text-, Zahl-, Auswahl- oder Textfeld ein; submit schickt ein Formular ab wie die Eingabetaste; drag zieht mit gedrückter Maus von from: [x, y] nach to: [x, y], beide relativ zum Element mit id (Zeigerereignisse wie beim Ziehen mit Finger oder Maus); key wählt das Element an und drückt die Taste value, z. B. ArrowRight, Enter oder ein Zeichen. Inhalte von canvas und WebGL zeigt nur das Bildschirmfoto. Jeder Schritt meldet, welche Elemente sich geändert haben; das Bildschirmfoto zeigt den Stand nach dem letzten Schritt. Jeder Aufruf beginnt ohne gespeicherten Fortschritt. Prüfe so richtige und falsche Antworten, bevor du der Lehrkraft die Übung mit show_preview zeigst. Laufzeitfehler werden wie in der Workshop-Vorschau beim Entwurf gespeichert.",
                 preview::MAX_ACTIONS
             ),
             true,
@@ -191,9 +196,12 @@ fn tools() -> Value {
                 "actions": {"type": "array", "maxItems": preview::MAX_ACTIONS, "items": {
                     "type": "object", "additionalProperties": false, "required": ["action", "id"],
                     "properties": {
-                        "action": {"type": "string", "enum": ["click", "fill", "submit"]},
+                        "action": {"type": "string", "enum": ["click", "fill", "submit", "drag", "key"]},
                         "id": {"type": "string", "description": "ID des Elements aus index.html."},
-                        "value": {"type": "string", "description": "Nur für fill."}
+                        "value": {"type": "string", "description": "Für fill der Text, für key die Taste."},
+                        "at": point("Nur für click: Stelle relativ zum Element."),
+                        "from": point("Nur für drag: Startpunkt relativ zum Element."),
+                        "to": point("Nur für drag: Endpunkt relativ zum Element.")
                     }
                 }}
             }),
@@ -338,8 +346,9 @@ async fn run_preview(app: &App, owner: &str, args: &Value) -> Result<Vec<Value>>
     };
     let actions: Vec<preview::Action> = match &args["actions"] {
         Value::Null => Vec::new(),
-        actions => serde_json::from_value(actions.clone())
-            .map_err(|_| Error::bad("actions: Liste aus {action, id, value} erwartet."))?,
+        actions => serde_json::from_value(actions.clone()).map_err(|_| {
+            Error::bad("actions: Liste aus {action, id} mit value, at, from oder to erwartet.")
+        })?,
     };
     if actions.len() > preview::MAX_ACTIONS {
         return Err(Error::bad(format!(

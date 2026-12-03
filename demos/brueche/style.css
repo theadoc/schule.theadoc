@@ -1,0 +1,5 @@
+main { max-width: 34rem; margin: 0 auto; padding: 1rem; }
+#question { font-size: 1.25rem; font-weight: 600; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+label { flex-basis: 100%; }
+#feedback { display: block; min-height: 1.5em; margin-block: .75rem; }

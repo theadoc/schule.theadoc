@@ -132,11 +132,15 @@ macro_rules! demo {
                     "lesson.json",
                     include_str!(concat!("../demos/", $slug, "/lesson.json")),
                 ),
+                (
+                    "style.css",
+                    include_str!(concat!("../demos/", $slug, "/style.css")),
+                ),
             ],
         )
     };
 }
-const DEMOS: [(&str, [(&str, &str); 3]); 3] =
+const DEMOS: [(&str, [(&str, &str); 4]); 3] =
     [demo!("runden"), demo!("brueche"), demo!("symmetrie")];
 const DEMO_BYLINE: &str = "schule.theadoc";
 
@@ -803,7 +807,13 @@ pub async fn preview(
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
     let package = serde_json::from_str(&package).map_err(Error::internal)?;
-    let mut response = lesson::frame(lesson::Embed::by(&app.teacher), &title, &package, true);
+    let mut response = lesson::frame(
+        lesson::Embed::by(&app.teacher),
+        &app.lesson,
+        &title,
+        &package,
+        true,
+    );
     response
         .headers_mut()
         .insert(header::CACHE_CONTROL, "no-store".parse().unwrap());

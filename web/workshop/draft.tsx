@@ -56,6 +56,20 @@ function attach(frame: HTMLIFrameElement | null, current: string, draft: string,
     }
   }, PREVIEW_TIMEOUT);
   running = { frame, marker: current, draft, version, timeout };
+  // Only the exercise's own document loads once; a second load means it navigated away.
+  let loads = 0;
+  frame.addEventListener("load", () => {
+    if (++loads < 2 || running?.frame !== frame) return;
+    frame.removeAttribute("src");
+    fail(current, draft, version, timeout, "Die Übung hat versucht, ihre Seite zu verlassen, und wurde beendet.");
+  });
+}
+
+function fail(current: string, draft: string, version: number, timeout: number, message: string) {
+  clearTimeout(timeout);
+  preview.value = { marker: current, status: "failed", message };
+  // Stored with the draft, so the web agent learns about it too.
+  api(`/api/drafts/${draft}/diagnostics`, "POST", { version, message }).catch(report);
 }
 
 addEventListener("message", ({ source, origin, data }: MessageEvent) => {
@@ -69,12 +83,9 @@ addEventListener("message", ({ source, origin, data }: MessageEvent) => {
     clearTimeout(timeout);
     preview.value = { marker: current, status: "running" };
   } else if (data.type === "thia:failed") {
-    clearTimeout(timeout);
     const message = typeof data.message === "string" && data.message.trim()
       ? data.message.slice(0, 500) : "JavaScript-Fehler in der Vorschau.";
-    preview.value = { marker: current, status: "failed", message };
-    // Stored with the draft, so the web agent learns about it too.
-    api(`/api/drafts/${draft}/diagnostics`, "POST", { version, message }).catch(report);
+    fail(current, draft, version, timeout, message);
   }
 });
 

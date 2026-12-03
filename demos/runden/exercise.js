@@ -16,29 +16,30 @@ const questions = [
   ]
 ];
 let step = thia.load()?.step ?? 0;
+const $ = id => document.getElementById(id);
 
 function showQuestion() {
   const finished = step >= questions.length;
-  thia.set("question", { text: finished ? "Du hast alle Aufgaben gelöst." : questions[step][0] });
-  thia.set("exercise", { hidden: finished });
-  thia.set("answer", { value: "", disabled: false });
-  thia.set("feedback", { text: "" });
-  thia.set("next", { hidden: true });
+  $("question").textContent = finished ? "Du hast alle Aufgaben gelöst." : questions[step][0];
+  $("exercise").hidden = finished;
+  $("answer").value = "";
+  $("answer").disabled = false;
+  $("feedback").textContent = "";
+  $("next").hidden = true;
 }
 
-thia.on("exercise", "submit", async () => {
-  const { value } = await thia.read("answer");
+$("exercise").addEventListener("submit", () => {
   const [, expected, explanation] = questions[step];
-  if (value.trim() !== expected) {
-    thia.set("feedback", { text: "Versuch es noch einmal." });
+  if ($("answer").value.trim() !== expected) {
+    $("feedback").textContent = "Versuch es noch einmal.";
     return;
   }
-  thia.set("feedback", { text: "Richtig! " + explanation });
-  thia.set("answer", { disabled: true });
-  thia.set("next", { hidden: false });
+  $("feedback").textContent = "Richtig! " + explanation;
+  $("answer").disabled = true;
+  $("next").hidden = false;
 });
 
-thia.on("next", "click", () => {
+$("next").addEventListener("click", () => {
   step += 1;
   thia.save({ step });
   showQuestion();

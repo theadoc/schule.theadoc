@@ -1,0 +1,18 @@
+main { max-width: 34rem; margin: 0 auto; padding: 1rem; }
+#board { display: block; width: 100%; height: auto; touch-action: none; user-select: none; }
+#grid line { stroke: #dde1ea; stroke-width: 1; }
+#axis { stroke: #22253b; stroke-width: 3; stroke-dasharray: 10 6; }
+#original { fill: rgb(59 110 200 / .25); stroke: #3b6ec8; stroke-width: 2; }
+#image { fill: rgb(214 120 40 / .2); stroke: #d67828; stroke-width: 2; stroke-dasharray: 4 3; }
+#labels text { font-size: 16px; font-weight: 600; fill: #3b6ec8; text-anchor: middle; dominant-baseline: central; }
+.handle { cursor: grab; outline: none; }
+.handle .target { fill: transparent; stroke: none; }
+.handle circle:not(.target) { fill: #d67828; stroke: #fff; stroke-width: 3; }
+.handle text { font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.handle:focus-visible circle:not(.target) { stroke: #22253b; }
+.handle.right circle:not(.target) { fill: #2f8a4c; }
+.handle.wrong circle:not(.target) { fill: #c23b3b; }
+.dragging { cursor: grabbing; }
+.hint { color: #5b6070; font-size: .9rem; }
+.actions { display: flex; gap: .5rem; }
+#feedback { display: block; white-space: pre-line; min-height: 3em; }

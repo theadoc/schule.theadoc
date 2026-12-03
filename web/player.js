@@ -15,6 +15,17 @@ function unavailable() {
   status.textContent = "Die Übung konnte nicht geladen werden. Lade die Seite neu oder frage deine Lehrkraft.";
 }
 
+// Only the exercise's own document loads once; a second load means it navigated away.
+let loads = 0;
+frame.addEventListener("load", () => {
+  if (++loads < 2) return;
+  clearTimeout(timeout);
+  failed = true;
+  frame.remove();
+  status.hidden = false;
+  status.textContent = "Die Übung hat versucht, ihre Seite zu verlassen, und wurde beendet.";
+});
+
 function storageNotice() {
   storageUnavailable = true;
   status.hidden = false;

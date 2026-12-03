@@ -1,5 +1,5 @@
 {
-  "title": "Symmetrieachsen finden",
-  "brief": "Stell dir vor, du faltest die Figur. Gib die Anzahl ihrer Symmetrieachsen ein.",
+  "title": "Figuren an einer Achse spiegeln",
+  "brief": "Ziehe die Eckpunkte des Spiegelbilds an die richtige Stelle. Die Rückmeldung zeigt, ob ein Punkt verschoben statt gespiegelt wurde oder den falschen Abstand zur Achse hat.",
   "entry": "outline-entry-9bace5a2911b0776"
 }

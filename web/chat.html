@@ -106,8 +106,17 @@ function render(data) {
     frame.hidden = true;
     show("Die Vorschau konnte nicht geladen werden.", true, true);
   }, 10000);
+  loads = 0;
   frame.src = `${data.url}&host=${encodeURIComponent(location.origin)}`;
 }
+
+// Only the exercise's own document loads once; a second load means it navigated away.
+let loads = 0;
+frame.addEventListener("load", () => {
+  if (++loads < 2) return;
+  frame.removeAttribute("src");
+  failed("Die Übung hat versucht, ihre Seite zu verlassen, und wurde beendet.");
+});
 
 function failed(message) {
   clearTimeout(timeout);

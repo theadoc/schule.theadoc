@@ -26,7 +26,7 @@ This follows MCP Apps, the UI extension of MCP, stable spec 2026-01-26 (github.c
 
 ## Decisions
 
-- **URL, not srcdoc.** A srcdoc frame would inherit the host's CSP for the view, which has no `blob:` in `script-src`, so the blob worker in `frame.js` could not start. Loading the frame from the lesson origin gives it its own CSP.
+- **URL, not srcdoc.** A srcdoc frame would inherit the host's CSP for the view, which would neither allow the frame's nonce'd exercise module nor the pinned libraries from `/lib/`. Loading the frame from the lesson origin gives it its own CSP.
 - **`host` parameter on `/preview/{id}`.** The parameter is accepted only if it is an exact `https` origin that matches `THIA_CHAT_HOSTS`. `*.` stands for any subdomain. Anything else returns 404. With a valid `host`:
   - `config.parent` becomes that origin, so `frame.js` keeps its strict origin checks.
   - `frame-ancestors` becomes the whole `THIA_CHAT_HOSTS` list, because it checks every ancestor, including the top-level chat page.
@@ -39,6 +39,6 @@ This follows MCP Apps, the UI extension of MCP, stable spec 2026-01-26 (github.c
 - Test in claude.ai and ChatGPT:
   - the real sandbox origins (are they covered by `THIA_CHAT_HOSTS`?);
   - whether `location.origin` in the view is a real origin (`allow-same-origin`) and not `null`;
-  - whether the blob worker starts in the nested sandbox;
+  - whether the exercise module and the libraries from `/lib/` load in the nested sandbox;
   - whether `ui/update-model-context` arrives.
 - The simulated host in the Playwright test grants `local-network-access`, because the test lesson origin is on loopback. Public deployments are not affected.

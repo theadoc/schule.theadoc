@@ -15,10 +15,14 @@ use crate::{
 
 // Names under .invalid never resolve; the browser only sees what `answer` serves.
 const HOST: &str = "https://workshop.invalid";
+const LESSON: &str = "https://lesson.invalid";
 const FRAME: &str = "https://lesson.invalid/frame";
 const MAX_HEIGHT: u32 = 4000;
 
 pub const MAX_ACTIONS: usize = 20;
+
+/// A point in CSS pixels relative to the top left corner of an element.
+type Point = [f64; 2];
 
 #[derive(Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
@@ -27,6 +31,12 @@ pub struct Action {
     id: String,
     #[serde(default)]
     value: Option<String>,
+    #[serde(default)]
+    at: Option<Point>,
+    #[serde(default)]
+    from: Option<Point>,
+    #[serde(default)]
+    to: Option<Point>,
 }
 
 #[derive(Deserialize, Clone, Copy, PartialEq)]
@@ -35,28 +45,85 @@ enum Kind {
     Click,
     Fill,
     Submit,
+    Drag,
+    Key,
 }
+
+/// Named keys `key` accepts besides single characters, with their key codes.
+const KEYS: &[(&str, i64)] = &[
+    ("ArrowLeft", 37),
+    ("ArrowUp", 38),
+    ("ArrowRight", 39),
+    ("ArrowDown", 40),
+    ("Enter", 13),
+    ("Escape", 27),
+    ("Tab", 9),
+    ("Backspace", 8),
+    ("Delete", 46),
+    ("Home", 36),
+    ("End", 35),
+    ("PageUp", 33),
+    ("PageDown", 34),
+    (" ", 32),
+];
 
 impl Action {
     pub fn check(&self) -> Result<(), String> {
-        match (self.action, &self.value) {
-            (Kind::Fill, None) => Err(format!("fill „{}“ braucht value.", self.id)),
-            (Kind::Click | Kind::Submit, Some(_)) => Err(format!(
-                "click und submit nehmen kein value („{}“).",
-                self.id
-            )),
-            _ => Ok(()),
+        let id = &self.id;
+        let value = self.value.is_some();
+        let points = (self.at.is_some(), self.from.is_some(), self.to.is_some());
+        let fine = match self.action {
+            Kind::Fill => value && points == (false, false, false),
+            Kind::Click => !value && !points.1 && !points.2,
+            Kind::Submit => !value && points == (false, false, false),
+            Kind::Drag => !value && points == (false, true, true),
+            Kind::Key => {
+                let key = self.value.as_deref().unwrap_or_default();
+                (key.chars().count() == 1 || KEYS.iter().any(|(name, _)| *name == key))
+                    && points == (false, false, false)
+            }
+        };
+        let finite = [self.at, self.from, self.to]
+            .into_iter()
+            .flatten()
+            .all(|[x, y]| x.is_finite() && y.is_finite());
+        if fine && finite {
+            return Ok(());
         }
+        Err(match self.action {
+            Kind::Fill => format!("fill „{id}“ braucht value und keine Koordinaten."),
+            Kind::Click => format!("click „{id}“ nimmt höchstens at: [x, y]."),
+            Kind::Submit => format!("submit „{id}“ nimmt keine weiteren Angaben."),
+            Kind::Drag => format!("drag „{id}“ braucht from: [x, y] und to: [x, y]."),
+            Kind::Key => format!(
+                "key „{id}“ braucht als value ein Zeichen oder eine dieser Tasten: {}.",
+                KEYS.iter()
+                    .map(|(name, _)| if *name == " " {
+                        "Leertaste (\" \")"
+                    } else {
+                        name
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            ),
+        })
     }
     fn describe(&self) -> Value {
         let action = match self.action {
             Kind::Click => "click",
             Kind::Fill => "fill",
             Kind::Submit => "submit",
+            Kind::Drag => "drag",
+            Kind::Key => "key",
         };
         let mut step = json!({"action": action, "id": self.id});
         if let Some(value) = &self.value {
             step["value"] = value.as_str().into();
+        }
+        for (name, point) in [("at", self.at), ("from", self.from), ("to", self.to)] {
+            if let Some(point) = point {
+                step[name] = json!(point);
+            }
         }
         step
     }
@@ -81,7 +148,8 @@ pub async fn run(
     width: u32,
     actions: &[Action],
 ) -> Result<Report, String> {
-    let (policy, frame) = lesson::frame_document(lesson::Embed::by(HOST), title, package, true);
+    let (policy, frame) =
+        lesson::frame_document(lesson::Embed::by(HOST), LESSON, title, package, true);
     let routes = Arc::new(HashMap::from([
         (format!("{HOST}/"), (host_page(), None)),
         (FRAME.to_owned(), (frame, Some(policy))),
@@ -160,6 +228,14 @@ async fn session(
             )
             .await?;
         resize(connection, &page, width, 900).await?;
+        // Headless pages are never focused; key actions need a focused element.
+        connection
+            .send(
+                page_session,
+                "Emulation.setFocusEmulationEnabled",
+                json!({"enabled": true}),
+            )
+            .await?;
         connection
             .send(
                 page_session,
@@ -213,17 +289,38 @@ async fn drive(view: &Page, status: Value, actions: &[Action]) -> Result<Report,
             steps.push(step);
             continue;
         }
-        let script = format!(
-            "({ACT})({})",
-            json!({"action": step["action"], "id": action.id, "value": action.value})
-        );
-        let problem = evaluate(&view.connection, &view.frame, &script).await?;
-        let state = evaluate(&view.connection, &view.page, "window.thiaState").await?;
+        let acted = act(view, action).await;
+        // An exercise that navigates away takes its frame target with it.
+        let mut state = evaluate(&view.connection, &view.page, "window.thiaState").await?;
+        if acted.is_err() {
+            for _ in 0..10 {
+                if state["status"] == "failed" {
+                    break;
+                }
+                sleep(Duration::from_millis(100)).await;
+                state = evaluate(&view.connection, &view.page, "window.thiaState").await?;
+            }
+        }
         if state["status"] == "failed" {
             failure = state["message"].as_str().map(str::to_owned);
             step["runtimeError"] = failure.clone().into();
         }
-        let next = snapshot(view).await?;
+        let problem = match acted {
+            Ok(problem) => problem,
+            Err(_) if failure.is_some() => {
+                steps.push(step);
+                break;
+            }
+            Err(error) => return Err(error),
+        };
+        let next = match snapshot(view).await {
+            Ok(next) => next,
+            Err(_) if failure.is_some() => {
+                steps.push(step);
+                break;
+            }
+            Err(error) => return Err(error),
+        };
         step["changed"] = changes(&elements, &next);
         elements = next;
         if let Some(problem) = problem.as_str() {
@@ -246,6 +343,149 @@ async fn drive(view: &Page, status: Value, actions: &[Action]) -> Result<Report,
     })
 }
 
+/// Performs one action and returns a problem for the agent, if any.
+async fn act(view: &Page, action: &Action) -> Result<Value, String> {
+    let pointer = match action.action {
+        Kind::Drag => true,
+        // Clicks without coordinates on HTML elements keep element.click(),
+        // which also reaches elements a sticky header covers.
+        Kind::Click => {
+            let script = format!(
+                "(() => {{ const node = document.getElementById({}); return !(node instanceof HTMLElement); }})()",
+                json!(action.id)
+            );
+            action.at.is_some() || evaluate(&view.connection, &view.frame, &script).await? == true
+        }
+        _ => false,
+    };
+    if action.action == Kind::Key {
+        return press(view, action).await;
+    }
+    if !pointer {
+        let script = format!(
+            "({ACT})({})",
+            json!({"action": action.describe()["action"], "id": action.id, "value": action.value})
+        );
+        return evaluate(&view.connection, &view.frame, &script).await;
+    }
+    let target = format!("({TARGET})({})", json!(action.id));
+    let rect = evaluate(&view.connection, &view.frame, &target).await?;
+    if let Some(problem) = rect.as_str() {
+        return Ok(problem.into());
+    }
+    let size = [
+        rect["width"].as_f64().unwrap_or(0.0),
+        rect["height"].as_f64().unwrap_or(0.0),
+    ];
+    let (start, end) = match action.action {
+        Kind::Drag => (action.from.unwrap(), action.to.unwrap()),
+        _ => {
+            let at = action.at.unwrap_or([size[0] / 2.0, size[1] / 2.0]);
+            (at, at)
+        }
+    };
+    let element = [
+        rect["x"].as_f64().unwrap_or(0.0),
+        rect["y"].as_f64().unwrap_or(0.0),
+    ];
+    // The host page grows with the exercise; scroll the start point into view.
+    let scroll = format!(
+        "(() => {{ const frame = document.getElementById('frame'); scrollTo(0, Math.max(0, frame.offsetTop + {} - innerHeight / 2)); const r = frame.getBoundingClientRect(); return [r.left, r.top]; }})()",
+        element[1] + start[1]
+    );
+    let origin = evaluate(&view.connection, &view.page, &scroll).await?;
+    let origin = [
+        origin[0].as_f64().unwrap_or(0.0),
+        origin[1].as_f64().unwrap_or(0.0),
+    ];
+    let page = |[x, y]: Point| [origin[0] + element[0] + x, origin[1] + element[1] + y];
+    let mouse = |kind: &'static str, [x, y]: Point, buttons: i64| json!({"type": kind, "x": x, "y": y, "button": if kind == "mouseMoved" && buttons == 0 { "none" } else { "left" }, "buttons": buttons, "clickCount": 1, "pointerType": "mouse"});
+    // Watch for changes before the input, wait for them after it.
+    let watch = format!("void (window.thiaSettled = ({SETTLE})())");
+    evaluate(&view.connection, &view.frame, &watch).await?;
+    let send = |params: Value| {
+        view.connection
+            .send(Some(&view.page), "Input.dispatchMouseEvent", params)
+    };
+    send(mouse("mouseMoved", page(start), 0)).await?;
+    send(mouse("mousePressed", page(start), 1)).await?;
+    if action.action == Kind::Drag {
+        for step in 1..=10 {
+            let t = f64::from(step) / 10.0;
+            let point = [
+                start[0] + (end[0] - start[0]) * t,
+                start[1] + (end[1] - start[1]) * t,
+            ];
+            send(mouse("mouseMoved", page(point), 1)).await?;
+        }
+    }
+    send(mouse("mouseReleased", page(end), 0)).await?;
+    evaluate(&view.connection, &view.frame, "window.thiaSettled").await?;
+    Ok(Value::Null)
+}
+
+/// Focuses the element and presses one key.
+async fn press(view: &Page, action: &Action) -> Result<Value, String> {
+    let find = format!(
+        "(() => {{ const node = document.getElementById({0}); if (!node || !document.getElementById('thia-exercise').contains(node)) return `Element „${{{0}}}“ gibt es nicht.`; return node.tabIndex < 0 && !node.isContentEditable ? `Element „${{{0}}}“ lässt sich nicht anwählen; gib ihm tabindex=\"0\".` : null; }})()",
+        json!(action.id)
+    );
+    let problem = evaluate(&view.connection, &view.frame, &find).await?;
+    if !problem.is_null() {
+        return Ok(problem);
+    }
+    // Script focus into a cross-origin frame needs user activation; DevTools does not.
+    let node = view
+        .connection
+        .send(
+            Some(&view.frame),
+            "Runtime.evaluate",
+            json!({"expression": format!("document.getElementById({})", json!(action.id))}),
+        )
+        .await?;
+    view.connection
+        .send(
+            Some(&view.frame),
+            "DOM.focus",
+            json!({"objectId": node["result"]["objectId"]}),
+        )
+        .await?;
+    let key = action.value.as_deref().unwrap_or_default();
+    let code = KEYS
+        .iter()
+        .find(|(name, _)| *name == key)
+        .map(|(_, code)| *code);
+    let mut down = json!({"type": "keyDown", "key": key});
+    if let Some(code) = code {
+        down["windowsVirtualKeyCode"] = code.into();
+        down["code"] = if key == " " {
+            "Space".into()
+        } else {
+            key.into()
+        };
+    }
+    if code.is_none() || key == " " || key == "Enter" {
+        down["text"] = if key == "Enter" {
+            "\r".into()
+        } else {
+            key.into()
+        };
+    }
+    // Watch for changes before the input, wait for them after it.
+    let watch = format!("void (window.thiaSettled = ({SETTLE})())");
+    evaluate(&view.connection, &view.frame, &watch).await?;
+    let send = |params: Value| {
+        view.connection
+            .send(Some(&view.page), "Input.dispatchKeyEvent", params)
+    };
+    send(down.clone()).await?;
+    down["type"] = "keyUp".into();
+    down.as_object_mut().unwrap().remove("text");
+    send(down).await?;
+    evaluate(&view.connection, &view.frame, "window.thiaSettled").await?;
+    Ok(Value::Null)
+}
+
 /// Answer the browser's requests from memory and release attached targets.
 async fn answer(
     connection: Arc<Connection>,
@@ -260,21 +500,30 @@ async fn answer(
             "Fetch.requestPaused" => {
                 let request = params["requestId"].clone();
                 let url = params["request"]["url"].as_str().unwrap_or_default();
-                let (method, reply) = match routes.get(url) {
-                    Some((body, policy)) => {
-                        let mut headers = vec![
-                            json!({"name": "Content-Type", "value": "text/html; charset=utf-8"}),
-                        ];
-                        if let Some(policy) = policy {
-                            headers
-                                .push(json!({"name": "Content-Security-Policy", "value": policy}));
-                        }
-                        let body = STANDARD.encode(body);
-                        (
-                            "Fetch.fulfillRequest",
-                            json!({"requestId": request, "responseCode": 200, "responseHeaders": headers, "body": body}),
-                        )
+                let library = url
+                    .strip_prefix(LESSON)
+                    .and_then(|path| path.strip_prefix("/lib/"))
+                    .and_then(crate::libs::file);
+                let page = routes.get(url).map(|(body, policy)| {
+                    let mut headers =
+                        vec![json!({"name": "Content-Type", "value": "text/html; charset=utf-8"})];
+                    if let Some(policy) = policy {
+                        headers.push(json!({"name": "Content-Security-Policy", "value": policy}));
                     }
+                    (headers, body.as_bytes())
+                });
+                let library = library.map(|(kind, bytes)| {
+                    let headers = vec![
+                        json!({"name": "Content-Type", "value": kind}),
+                        json!({"name": "Access-Control-Allow-Origin", "value": "*"}),
+                    ];
+                    (headers, bytes)
+                });
+                let (method, reply) = match page.or(library) {
+                    Some((headers, body)) => (
+                        "Fetch.fulfillRequest",
+                        json!({"requestId": request, "responseCode": 200, "responseHeaders": headers, "body": STANDARD.encode(body)}),
+                    ),
                     None => (
                         "Fetch.failRequest",
                         json!({"requestId": request, "errorReason": "BlockedByClient"}),
@@ -385,10 +634,35 @@ addEventListener("message", ({{ source, origin, data }}) => {{
   else if (data.type === "thia:failed" && thiaState.status !== "failed") thiaState = {{ status: "failed", message: String(data.message || "JavaScript-Fehler in der Vorschau.") }};
   else if (data.type === "thia:height" && Number.isFinite(data.height)) frame.style.height = Math.min({MAX_HEIGHT}, Math.ceil(data.height)) + "px";
 }});
+// Only the exercise's own document loads once; a second load means it navigated away.
+let loads = 0;
+frame.addEventListener("load", () => {{
+  if (++loads >= 2) thiaState = {{ status: "failed", message: "Die Übung hat versucht, ihre Seite zu verlassen, und wurde beendet." }};
+}});
 frame.src = "{FRAME}";
 </script></body></html>"#
     )
 }
+
+/// Runs in the exercise frame; resolves 400 ms after the last DOM change, at most after 3 s.
+const SETTLE: &str = r#"() => new Promise(resolve => {
+  const done = () => { observer.disconnect(); clearTimeout(quiet); clearTimeout(limit); resolve(null); };
+  const observer = new MutationObserver(() => { clearTimeout(quiet); quiet = setTimeout(done, 400); });
+  let quiet = setTimeout(done, 400);
+  const limit = setTimeout(done, 3000);
+  observer.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+})"#;
+
+/// Runs in the exercise frame; the element's box, or a problem as text.
+const TARGET: &str = r#"id => {
+  const root = document.getElementById("thia-exercise");
+  const node = document.getElementById(id);
+  if (!node || !root.contains(node)) return `Element „${id}“ gibt es nicht.`;
+  const rect = node.getBoundingClientRect();
+  if (!rect.width && !rect.height) return `Element „${id}“ ist nicht sichtbar.`;
+  if (node.disabled) return `Element „${id}“ ist deaktiviert.`;
+  return { x: rect.left, y: rect.top, width: rect.width, height: rect.height };
+}"#;
 
 /// Runs in the exercise frame; returns an error message or null after the page settles.
 const ACT: &str = r#"async ({ action, id, value }) => {
@@ -443,6 +717,8 @@ const SNAPSHOT: &str = r##"Array.from(document.querySelectorAll("#thia-exercise 
     const text = node.textContent.replace(/\s+/g, " ").trim();
     if (text) element.text = text.length > 200 ? text.slice(0, 199) + "…" : text;
   }
+  const label = node.getAttribute("aria-label");
+  if (label) element.label = label;
   if (!node.getClientRects().length || getComputedStyle(node).visibility === "hidden") element.hidden = true;
   if (node.disabled) element.disabled = true;
   return element;

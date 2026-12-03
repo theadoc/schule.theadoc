@@ -2,24 +2,24 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { setImmediate } from "node:timers/promises";
-import { runInNewContext } from "node:vm";
+import { createContext, runInContext, runInNewContext } from "node:vm";
 
 const script = file => readFileSync(new URL("../web/" + file, import.meta.url), "utf8");
 const playerJs = script("player.js");
 const frameJs = script("frame.js");
-const workerJs = script("worker.js");
 const lesson = "https://lessons.example.test";
 const exercise = `
+const $ = id => document.getElementById(id);
 const saved = thia.load();
 function show(value) {
-  thia.set("feedback", {text: value === "1/2" ? "Richtig!" : "Versuch es noch einmal."});
+  $("feedback").textContent = value === "1/2" ? "Richtig!" : "Versuch es noch einmal.";
 }
 if (saved) {
-  thia.set("antwort", {value: saved.antwort});
+  $("antwort").value = saved.antwort;
   show(saved.antwort);
 }
-thia.on("frage", "submit", async () => {
-  const {value} = await thia.read("antwort");
+$("frage").addEventListener("submit", () => {
+  const value = $("antwort").value;
   show(value);
   thia.save({antwort: value});
 });
@@ -64,7 +64,7 @@ function open(storage, progressVersion) {
       queueMicrotask(() => page.emit("message", { source: frameWindow, origin: "null", data: structuredClone(data) }));
     },
   };
-  const iframe = { contentWindow: frameWindow, hidden: true };
+  const iframe = { contentWindow: frameWindow, hidden: true, removed: false, remove() { this.removed = true; }, ...events() };
   const player = { dataset: { frame: "/l/brueche/rev/frame", progress: key } };
   runInNewContext(playerJs, {
     ...jsGlobals, ...page,
@@ -78,42 +78,29 @@ function open(storage, progressVersion) {
   const form = { id: "frage", ...events() };
   const answer = { id: "antwort", value: "" };
   const feedback = { id: "feedback", textContent: "" };
-  const exerciseRoot = { querySelectorAll: () => [form, answer, feedback], contains: () => true };
-  const document = {
-    ...events(),
-    getElementById: id => id === "thia-exercise" ? exerciseRoot : { hidden: true },
-    head: { append() {} },
-    body: {},
-    createElement: () => ({}),
-  };
-
-  // Browser APIs are modelled here so the real player, frame and worker scripts run
-  // together on machines where test processes cannot open browser or TCP sockets.
-  class ScriptBlob {
-    constructor(parts) { this.source = parts.join(""); }
-  }
-  class ScriptWorker {
-    constructor(blob) {
-      const inbound = events();
-      const outbound = events();
-      this.addEventListener = outbound.addEventListener;
-      this.postMessage = data => queueMicrotask(() => inbound.emit("message", { data: structuredClone(data) }));
-      runInNewContext(blob.source, {
-        ...jsGlobals, ...inbound,
-        self: { postMessage: data => queueMicrotask(() => outbound.emit("message", { data: structuredClone(data) })) },
-      });
-    }
-  }
-  runInNewContext(frameJs, {
-    ...jsGlobals, ...frame, document, parent: parentWindow,
-    config: { parent: lesson, css: "", source: exercise, worker: workerJs, nonce: "test", preview: false },
-    Blob: ScriptBlob,
-    URL: { createObjectURL: blob => blob, revokeObjectURL() {} },
-    Worker: ScriptWorker,
+  const elements = { frage: form, antwort: answer, feedback, "thia-error": { hidden: true } };
+  // Browser APIs are modelled here so the real player and frame scripts and the
+  // exercise run together on machines where tests cannot open browsers or sockets.
+  const frameGlobals = createContext({
+    ...jsGlobals, ...frame, parent: parentWindow,
+    config: { parent: lesson, css: "", source: exercise, assets: {}, nonce: "test", preview: false },
     ResizeObserver: class { observe() {} },
   });
+  frameGlobals.window = frameGlobals;
+  const document = {
+    ...events(),
+    getElementById: id => elements[id] ?? null,
+    head: { append() {} },
+    body: {
+      // Inserting the exercise module runs it.
+      append(node) { if (node.type === "module") runInContext(node.textContent, frameGlobals); },
+    },
+    createElement: () => ({}),
+  };
+  frameGlobals.document = document;
+  runInContext(frameJs, frameGlobals);
   document.emit("DOMContentLoaded");
-  return { page, form, answer, feedback, iframe, key };
+  return { page, form, answer, feedback, iframe, key, status };
 }
 
 test("answer and feedback survive player reload only in compatible local storage", async () => {
@@ -144,4 +131,14 @@ test("answer and feedback survive player reload only in compatible local storage
   await setImmediate();
   assert.equal(incompatible.answer.value, "");
   assert.equal(fresh.answer.value, "");
+});
+
+test("an exercise that navigates its frame away is removed", async () => {
+  const player = open(new Map(), 1);
+  await setImmediate();
+  player.iframe.emit("load");
+  assert.equal(player.iframe.removed, false);
+  player.iframe.emit("load");
+  assert.equal(player.iframe.removed, true);
+  assert.match(player.status.textContent, /Seite zu verlassen/);
 });

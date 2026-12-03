@@ -233,7 +233,7 @@ async fn headers(request: Request, next: Next) -> Response {
     h.insert("x-dns-prefetch-control", HeaderValue::from_static("off"));
     h.insert(
         "permissions-policy",
-        HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), display-capture=(), screen-wake-lock=(), publickey-credentials-get=()"),
+        HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), display-capture=(), screen-wake-lock=(), publickey-credentials-get=()"),
     );
     response
 }

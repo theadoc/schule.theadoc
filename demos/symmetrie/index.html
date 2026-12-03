@@ -1,12 +1,18 @@
 <main>
-  <h1>Symmetrieachsen finden</h1>
-  <p>Stell dir vor, du faltest die Figur. Gib die Anzahl ihrer Symmetrieachsen ein.</p>
-  <p id="question"></p>
-  <form id="exercise">
-    <label for="answer">Deine Antwort</label>
-    <input id="answer" required>
-    <button>Prüfen</button>
-  </form>
+  <h1>Figuren an einer Achse spiegeln</h1>
+  <p id="task"></p>
+  <svg id="board" viewBox="0 0 400 320" role="group" aria-labelledby="task">
+    <g id="grid" aria-hidden="true"></g>
+    <line id="axis"></line>
+    <polygon id="original"></polygon>
+    <polygon id="image"></polygon>
+    <g id="labels" aria-hidden="true"></g>
+    <g id="handles"></g>
+  </svg>
+  <p class="hint">Ziehe die Punkte A′, B′ und C′. Mit der Tastatur: Punkt mit Tab anwählen und mit den Pfeiltasten verschieben.</p>
+  <p class="actions">
+    <button id="check" type="button">Prüfen</button>
+    <button id="next" type="button" hidden>Nächste Figur</button>
+  </p>
   <output id="feedback" role="status"></output>
-  <button id="next" type="button" hidden>Weiter</button>
 </main>

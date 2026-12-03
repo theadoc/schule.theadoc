@@ -33,17 +33,18 @@ const revised = original.replace(
   "Schreibe den größeren Bruch als Zähler/Nenner: 1/2 oder 1/4.",
 );
 const script = `
+const $ = id => document.getElementById(id);
 const saved = thia.load();
 function show(answer) {
   const correct = answer.trim() === "1/2";
-  thia.set("feedback", { text: correct ? "Richtig! Ein Halb ist größer als ein Viertel." : "Versuch es noch einmal." });
+  $("feedback").textContent = correct ? "Richtig! Ein Halb ist größer als ein Viertel." : "Versuch es noch einmal.";
 }
 if (saved) {
-  thia.set("antwort", { value: saved.antwort });
+  $("antwort").value = saved.antwort;
   show(saved.antwort);
 }
-thia.on("aufgabe", "submit", async () => {
-  const { value } = await thia.read("antwort");
+$("aufgabe").addEventListener("submit", () => {
+  const value = $("antwort").value;
   show(value);
   thia.save({ antwort: value });
 });
@@ -250,11 +251,12 @@ test("teacher publishes, revises and disables a German exercise written only ove
   const activity = page => page.frameLocator("iframe");
   const ready = page => page.locator("iframe").waitFor({ state: "visible" });
 
-  await t.test("publish, submit, local reload, and block a worker network request", async () => {
+  await t.test("publish, submit, local reload, and block a network request", async () => {
+    // Written around the package checks, to reach the CSP that is the actual boundary.
     const probe = `
-fetch(${JSON.stringify(teacher + "/network-check")})
-  .then(() => thia.set("isolation", { text: "Netzwerk erreichbar" }))
-  .catch(() => thia.set("isolation", { text: "Netzwerk gesperrt" }));
+document.defaultView["fe" + "tch"]("htt" + ${JSON.stringify(teacher.slice(3) + "/network-check")})
+  .then(() => { $("isolation").textContent = "Netzwerk erreichbar"; })
+  .catch(() => { $("isolation").textContent = "Netzwerk gesperrt"; });
 `;
     await write("exercise.js", script + probe);
     assert.equal((await check()).ok, true);

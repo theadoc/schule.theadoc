@@ -1,30 +1,42 @@
+// Trusted bootstrap of the exercise frame. It runs before the exercise and
+// talks to the embedding page; the exercise itself gets the full DOM.
 document.addEventListener("DOMContentLoaded", () => {
-  const exercise = document.getElementById("thia-exercise");
   const send = (type, data = {}) => parent.postMessage({ type, ...data }, config.parent);
   const style = document.createElement("style");
   style.nonce = config.nonce;
   style.textContent = config.css;
   document.head.append(style);
 
-  const elements = new Map(Array.from(exercise.querySelectorAll("[id]"), node => [node.id, node]));
-  const requireElement = id => {
-    const entry = elements.get(id);
-    if (!entry || !exercise.contains(entry)) throw new Error(`Element „${id}“ fehlt.`);
-    return entry;
+  // The CSP blocks every request, but not WebRTC or new windows. Exercises need neither.
+  for (const name of ["RTCPeerConnection", "webkitRTCPeerConnection", "RTCDataChannel", "RTCSessionDescription", "RTCIceCandidate"]) {
+    delete window[name];
+  }
+  window.open = () => {
+    throw new Error("Übungen können keine Fenster öffnen.");
   };
-  const snapshot = node => ({
-    value: typeof node.value === "string" ? node.value : "",
-    checked: node.checked === true,
+
+  let progress = null;
+  Object.defineProperty(window, "thia", {
+    value: Object.freeze({
+      /** The progress saved on this device, or null. */
+      load: () => progress,
+      /** Saves JSON-compatible progress (up to 16 KiB) on this device. */
+      save(value) {
+        const json = JSON.stringify(value);
+        if (typeof json !== "string" || new TextEncoder().encode(json).length > 16384) {
+          throw new Error("Der Fortschritt muss als JSON in 16 KiB passen.");
+        }
+        progress = JSON.parse(json);
+        send("thia:save", { json });
+      },
+      /** The data URL of an image from assets/, e.g. for a canvas or three.js texture. */
+      asset(path) {
+        const url = config.assets[path];
+        if (!url) throw new Error(`Bilddatei fehlt: ${path}`);
+        return url;
+      },
+    }),
   });
-  const events = new Set(["click", "input", "change", "submit"]);
-  const bindings = new Map();
-  const safeSet = (node, patch) => {
-    if (typeof patch.text === "string") node.textContent = patch.text;
-    if (typeof patch.value === "string" && "value" in node) node.value = patch.value;
-    if (typeof patch.checked === "boolean" && "checked" in node) node.checked = patch.checked;
-    if (typeof patch.disabled === "boolean" && "disabled" in node) node.disabled = patch.disabled;
-    if (typeof patch.hidden === "boolean") node.hidden = patch.hidden;
-  };
 
   let height = 0;
   new ResizeObserver(() => {
@@ -35,11 +47,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }).observe(document.body);
 
+  let failed = false;
   function fail(message) {
+    if (failed) return;
+    failed = true;
     document.getElementById("thia-error").hidden = false;
     // Runtime errors can contain learner input. Only workshop previews send details.
     send("thia:failed", config.preview ? { message: String(message).slice(0, 500) } : {});
   }
+  addEventListener("error", event => {
+    if (event.target === window) {
+      fail(event.error?.message ?? event.message ?? "JavaScript-Fehler");
+    } else if (event.target instanceof HTMLScriptElement) {
+      fail("Eine Bibliothek konnte nicht geladen werden.");
+    }
+  }, true);
+  addEventListener("unhandledrejection", event => fail(event.reason?.message ?? event.reason));
 
   document.addEventListener("submit", event => event.preventDefault(), true);
   if (config.chat) {
@@ -64,77 +87,25 @@ document.addEventListener("DOMContentLoaded", () => {
       submit(field.form, field.form.querySelector("button:not([type]), button[type=submit], input[type=submit]"));
     }, true);
   }
+
   const start = event => {
     if (event.source !== parent || event.origin !== config.parent || event.data?.type !== "thia:init") return;
     removeEventListener("message", start);
-    const resource = URL.createObjectURL(new Blob([
-      config.worker, "\nfunction runExercise(thia) {\n", config.source, "\n}\n",
-    ], { type: "text/javascript" }));
-    let worker;
-    try {
-      worker = new Worker(resource);
-    } catch (error) {
-      URL.revokeObjectURL(resource);
-      fail(error.message);
-      return;
-    }
-    const deadline = setTimeout(() => {
-      worker.terminate();
-      URL.revokeObjectURL(resource);
-      fail("Das Skript reagiert beim Start nicht.");
-    }, 5000);
-    worker.addEventListener("error", event => {
-      clearTimeout(deadline);
-      URL.revokeObjectURL(resource);
-      fail(event.message || "JavaScript-Fehler");
+    progress = event.data.progress ?? null;
+    const deadline = setTimeout(() => fail("Das Skript reagiert beim Start nicht."), 5000);
+    // The last line of the module runs after the exercise's top-level code and awaits.
+    const started = `thia-started-${config.nonce}`;
+    Object.defineProperty(window, started, {
+      value: () => {
+        clearTimeout(deadline);
+        if (!failed) send("thia:running");
+      },
     });
-    worker.addEventListener("message", ({ data }) => {
-      if (!data || typeof data !== "object") return;
-      try {
-        switch (data.type) {
-          case "ready":
-            clearTimeout(deadline);
-            URL.revokeObjectURL(resource);
-            send("thia:running");
-            break;
-          case "failed":
-            clearTimeout(deadline);
-            URL.revokeObjectURL(resource);
-            fail(data.message);
-            break;
-          case "save":
-            if (typeof data.json === "string" && new TextEncoder().encode(data.json).length <= 16384) {
-              send("thia:save", { json: data.json });
-            }
-            break;
-          case "set":
-            safeSet(requireElement(data.id), data.patch);
-            break;
-          case "read":
-            worker.postMessage({ type: "value", request: data.request, value: snapshot(requireElement(data.id)) });
-            break;
-          case "on": {
-            const node = requireElement(data.id);
-            if (!events.has(data.event)) throw new Error("Unbekanntes Ereignis.");
-            const key = JSON.stringify([data.id, data.event]);
-            if (bindings.has(key)) break;
-            // Use one DOM listener per pair, even if the worker updates the handler.
-            bindings.set(key, true);
-            node.addEventListener(data.event, () => worker.postMessage({
-              type: "event", id: data.id, event: data.event, value: snapshot(node),
-            }));
-            break;
-          }
-        }
-      } catch (error) {
-        if (data.type === "read") {
-          worker.postMessage({ type: "value", request: data.request, error: error.message });
-        } else {
-          fail(error.message);
-        }
-      }
-    });
-    worker.postMessage({ type: "init", progress: event.data.progress });
+    const script = document.createElement("script");
+    script.type = "module";
+    script.nonce = config.nonce;
+    script.textContent = `${config.source}\n;globalThis[${JSON.stringify(started)}]();\n`;
+    document.body.append(script);
   };
   addEventListener("message", start);
   send("thia:ready");
