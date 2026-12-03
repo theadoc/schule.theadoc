@@ -17,6 +17,18 @@ Teachers can sign up at `/signup` with an email address and a password. There is
 
 Create a draft with a title. **Web-Agent verbinden** shows the MCP address. For a web agent with remote MCP and OAuth, add it as a custom connector and confirm access in the workshop. Claude on the web needs a public HTTPS address for this. Locally, `mise run tunnel` runs the service behind two Cloudflare quick tunnels (requires `cloudflared`) and prints the MCP address, which changes on every start. [Claude help on remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
+Coding agents in the terminal connect the same way and need no tunnel, because their OAuth callback runs on `localhost`:
+
+```sh
+# Claude Code: then run /mcp in a session and sign in
+claude mcp add --transport http schule http://localhost:3000/mcp
+# Codex
+codex mcp add schule --url http://localhost:3000/mcp
+codex mcp login schule
+```
+
+For the deployed service use `https://schule.theadoc.de/mcp`. The address must be exactly `THIA_TEACHER_ORIGIN` followed by `/mcp`, without a trailing slash and with the same host name; otherwise the sign-in fails. `show_preview` needs MCP Apps, so in the terminal the teacher checks the draft in the workshop. A sign-in lasts 30 days.
+
 Describe the exercise to the agent in the chat and name the draft's title. The agent reads the [file contract](web/contract.md) through `open_draft`, edits the files and checks them with `check`. The server reports every change over server-sent events, and the workshop reloads the preview at once. After **Veröffentlichen** the teacher can copy or deactivate the link. **Erneut veröffentlichen** puts the new state under the same address. A deactivated exercise shows a notice when opened or reloaded.
 
 ## Deployment
