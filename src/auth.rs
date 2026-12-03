@@ -17,6 +17,8 @@ use serde::Deserialize;
 use crate::{App, Error, Result, allow, db::Db, hash, now, random, token};
 
 const SESSION_LIFE: i64 = 7 * 86_400;
+/// Sign-up links from `schule-theadoc invite` stay valid this long.
+const INVITE_LIFE: i64 = 14 * 86_400;
 /// Over HTTPS the `__Host-` prefix keeps sibling subdomains from setting the cookie.
 const SECURE_COOKIE: &str = "__Host-thia_session";
 const COOKIE: &str = "thia_session";
@@ -64,6 +66,58 @@ fn insert_teacher(db: &Db, email: &str, password: &str) -> rusqlite::Result<Opti
         params![id, email, password],
     )?;
     Ok((inserted == 1).then_some(id))
+}
+
+/// Creates a one-time sign-up token. Only its hash is stored.
+pub fn create_invite(db: &Db) -> rusqlite::Result<String> {
+    let value = token();
+    db.conn().execute(
+        "INSERT INTO invites (hash, expires) VALUES (?1, ?2)",
+        params![hash(&value), now() + INVITE_LIFE],
+    )?;
+    Ok(value)
+}
+
+fn invite_open(db: &Db, invite: &str) -> rusqlite::Result<bool> {
+    db.conn().query_row(
+        "SELECT EXISTS(SELECT 1 FROM invites WHERE hash = ?1 AND used_by IS NULL AND expires > ?2)",
+        params![hash(invite), now()],
+        |r| r.get(0),
+    )
+}
+
+enum Signup {
+    Created(String),
+    Taken,
+    Uninvited,
+}
+
+/// Inserts a teacher and uses up the invite in one transaction.
+fn insert_invited_teacher(
+    db: &Db,
+    email: &str,
+    password: &str,
+    invite: &str,
+) -> rusqlite::Result<Signup> {
+    let mut conn = db.conn();
+    let tx = conn.transaction()?;
+    let id = token();
+    let inserted = tx.execute(
+        "INSERT INTO teachers (id, email, password) VALUES (?1, ?2, ?3) ON CONFLICT(email) DO NOTHING",
+        params![id, email, password],
+    )?;
+    if inserted == 0 {
+        return Ok(Signup::Taken);
+    }
+    let used = tx.execute(
+        "UPDATE invites SET used_by = ?1 WHERE hash = ?2 AND used_by IS NULL AND expires > ?3",
+        params![id, hash(invite), now()],
+    )?;
+    if used == 0 {
+        return Ok(Signup::Uninvited);
+    }
+    tx.commit()?;
+    Ok(Signup::Created(id))
 }
 
 pub fn create_teacher(
@@ -183,28 +237,46 @@ fn login_page(message: &str, next: &str, status: StatusCode) -> Response {
     <label>E-Mail <input name="email" type="email" autocomplete="username" required></label>
     <label>Passwort <input name="password" type="password" autocomplete="current-password" required></label>
     <button>Anmelden</button></form>
-    <p>Noch kein Konto? <a href="/signup{}">Registrieren</a></p></main>"#,
+    <p>Konten für Lehrkräfte gibt es auf Einladung.</p></main>"#,
         crate::project::escape(next),
-        crate::project::escape(&next_query(next))
     );
     (status, crate::workshop::page("Anmelden", &body, "")).into_response()
 }
 
-fn signup_page(message: &str, next: &str, email: &str, status: StatusCode) -> Response {
+fn signup_page(
+    message: &str,
+    next: &str,
+    email: &str,
+    invite: &str,
+    status: StatusCode,
+) -> Response {
     let body = format!(
         r#"<main class="login"><h1>schule.theadoc</h1>
     <p>Konto für Lehrkräfte anlegen</p>{message}
     <form action="/signup" method="post">
     <input type="hidden" name="next" value="{}">
+    <input type="hidden" name="invite" value="{}">
     <label>E-Mail <input name="email" type="email" autocomplete="username" maxlength="254" value="{}" required></label>
     <label>Passwort (mindestens 12 Zeichen) <input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
     <button>Registrieren</button></form>
     <p>Schon registriert? <a href="/login{}">Anmelden</a></p></main>"#,
         crate::project::escape(next),
+        crate::project::escape(invite),
         crate::project::escape(email),
         crate::project::escape(&next_query(next))
     );
     (status, crate::workshop::page("Registrieren", &body, "")).into_response()
+}
+
+fn uninvited_page() -> Response {
+    let body = r#"<main class="login"><h1>schule.theadoc</h1>
+    <p role="alert">Konten gibt es nur auf Einladung. Diese Einladung fehlt, ist abgelaufen oder wurde schon verwendet.</p>
+    <p><a href="/login">Zur Anmeldung</a></p></main>"#;
+    (
+        StatusCode::FORBIDDEN,
+        crate::workshop::page("Registrieren", body, ""),
+    )
+        .into_response()
 }
 
 fn next_query(next: &str) -> String {
@@ -235,6 +307,13 @@ fn login_next(next: &str) -> &str {
 #[serde(default)]
 struct Next {
     next: String,
+}
+
+#[derive(Deserialize, Default)]
+#[serde(default)]
+struct Invited {
+    next: String,
+    invite: String,
 }
 
 async fn login_form(
@@ -341,28 +420,45 @@ fn start_session(app: &App, headers: &HeaderMap, teacher: &str, next: &str) -> R
 async fn signup_form(
     State(app): State<App>,
     headers: HeaderMap,
-    axum::extract::Query(query): axum::extract::Query<Next>,
+    axum::extract::Query(query): axum::extract::Query<Invited>,
 ) -> Result<Response> {
     let next = login_next(&query.next);
     if signed_in(&app, &headers)?.is_some() {
         return Ok(Redirect::to(next).into_response());
     }
-    Ok(signup_page("", next, "", StatusCode::OK))
+    if !invite_open(&app.db, &query.invite)? {
+        return Ok(uninvited_page());
+    }
+    Ok(signup_page("", next, "", &query.invite, StatusCode::OK))
+}
+
+#[derive(Deserialize)]
+struct SignupForm {
+    email: String,
+    password: String,
+    next: String,
+    #[serde(default)]
+    invite: String,
 }
 
 async fn signup(
     State(app): State<App>,
     headers: HeaderMap,
-    Form(form): Form<Login>,
+    Form(form): Form<SignupForm>,
 ) -> Result<Response> {
     cookie_mutation(&app, &headers)?;
     let next = login_next(&form.next);
     let email = normalize_email(&form.email);
+    if !invite_open(&app.db, &form.invite)? {
+        return Ok(uninvited_page());
+    }
+    let invite = form.invite;
     let retry = |message: &str, status| {
         signup_page(
             &format!("<p role='alert'>{message}</p>"),
             next,
             &email,
+            &invite,
             status,
         )
     };
@@ -387,13 +483,14 @@ async fn signup(
         .map_err(Error::internal)?
         .map_err(Error::internal)?;
     drop(slot);
-    let Some(id) = insert_teacher(&app.db, &email, &password)? else {
-        return Ok(retry(
+    match insert_invited_teacher(&app.db, &email, &password, &invite)? {
+        Signup::Created(id) => start_session(&app, &headers, &id, next),
+        Signup::Taken => Ok(retry(
             "Für diese E-Mail-Adresse gibt es schon ein Konto. Bitte melde dich an.",
             StatusCode::CONFLICT,
-        ));
-    };
-    start_session(&app, &headers, &id, next)
+        )),
+        Signup::Uninvited => Ok(uninvited_page()),
+    }
 }
 
 async fn logout(State(app): State<App>, headers: HeaderMap) -> Result<impl IntoResponse> {

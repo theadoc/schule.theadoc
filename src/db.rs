@@ -28,6 +28,9 @@ PRAGMA journal_mode = WAL;
 CREATE TABLE IF NOT EXISTS teachers (
     id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, password TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS invites (
+    hash TEXT PRIMARY KEY, expires INTEGER NOT NULL, used_by TEXT REFERENCES teachers(id)
+);
 CREATE TABLE IF NOT EXISTS sessions (
     hash TEXT PRIMARY KEY, teacher TEXT NOT NULL REFERENCES teachers(id), expires INTEGER NOT NULL
 );

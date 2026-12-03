@@ -273,6 +273,16 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             println!("Lehrkraftkonto angelegt.");
             return Ok(());
         }
+        [command] if command == "invite" => {
+            let teacher = origin("THIA_TEACHER_ORIGIN", "http://localhost:3000")?;
+            let invite = auth::create_invite(&db)?;
+            println!(
+                "{}/signup?invite={invite}",
+                teacher.origin().ascii_serialization()
+            );
+            println!("Einmal verwendbar, 14 Tage gültig.");
+            return Ok(());
+        }
         [command, email] if command == "seed-demos" => {
             for line in catalog::seed_demos(&mut db.conn(), email)? {
                 println!("{line}");
@@ -280,7 +290,11 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
             return Ok(());
         }
         [] => {}
-        _ => return Err("Aufruf: schule-theadoc [teacher E-MAIL | seed-demos E-MAIL]".into()),
+        _ => {
+            return Err(
+                "Aufruf: schule-theadoc [teacher E-MAIL | invite | seed-demos E-MAIL]".into(),
+            );
+        }
     }
 
     let teacher = origin("THIA_TEACHER_ORIGIN", "http://localhost:3000")?;

@@ -1196,45 +1196,40 @@ async fn sign_ins_are_limited_per_client_address() {
 }
 
 #[tokio::test]
-async fn email_signup_creates_account_and_session() {
+async fn invited_signup_creates_account_and_session() {
     let app = test_app();
     let (teacher, _) = routers(&app);
-    let page = text(
-        request(&teacher, "GET", "/signup", &[], "").await,
-        StatusCode::OK,
-    )
-    .await;
-    assert!(page.contains(r#"action="/signup""#));
     let login = text(
         request(&teacher, "GET", "/login", &[], "").await,
         StatusCode::OK,
     )
     .await;
-    assert!(login.contains(r#"href="/signup""#));
-    let headers = [
-        ("content-type", "application/x-www-form-urlencoded"),
-        ("origin", TEACHER),
-    ];
-    let signup = |email: &'static str, password: &'static str, origin: &'static str| {
-        let teacher = teacher.clone();
-        async move {
-            request(
-                &teacher,
-                "POST",
-                "/signup",
-                &[headers[0], ("origin", origin)],
-                &form(&[("email", email), ("password", password), ("next", "")]),
-            )
-            .await
-        }
-    };
-    // A foreign origin is refused with a readable hint to the configured one.
-    let foreign = data(
-        signup(A, PASSWORD, "https://evil.example.test").await,
+    assert!(!login.contains(r#"href="/signup""#));
+    assert!(login.contains("auf Einladung"));
+    // Without an invite there is no form.
+    let page = text(
+        request(&teacher, "GET", "/signup", &[], "").await,
         StatusCode::FORBIDDEN,
     )
     .await;
-    assert!(foreign["error"].as_str().unwrap().contains(TEACHER));
+    assert!(!page.contains(r#"action="/signup""#));
+    assert!(page.contains("nur auf Einladung"));
+
+    let invite = auth::create_invite(&app.db).unwrap();
+    let page = text(
+        request(
+            &teacher,
+            "GET",
+            &format!("/signup?invite={invite}"),
+            &[],
+            "",
+        )
+        .await,
+        StatusCode::OK,
+    )
+    .await;
+    assert!(page.contains(r#"action="/signup""#));
+    assert!(page.contains(&format!(r#"name="invite" value="{invite}""#)));
     // Pages move a tab on another address to the configured origin.
     assert!(page.contains(r#"<script src="/origin.js"></script>"#));
     let origin = text(
@@ -1243,17 +1238,92 @@ async fn email_signup_creates_account_and_session() {
     )
     .await;
     assert!(origin.contains(&format!(r#"location.origin !== "{TEACHER}""#)));
-    let short = text(signup(A, "zu kurz", TEACHER).await, StatusCode::BAD_REQUEST).await;
+
+    let headers = [
+        ("content-type", "application/x-www-form-urlencoded"),
+        ("origin", TEACHER),
+    ];
+    let signup =
+        |email: &'static str, password: &'static str, origin: &'static str, invite: String| {
+            let teacher = teacher.clone();
+            async move {
+                request(
+                    &teacher,
+                    "POST",
+                    "/signup",
+                    &[headers[0], ("origin", origin)],
+                    &form(&[
+                        ("email", email),
+                        ("password", password),
+                        ("next", ""),
+                        ("invite", &invite),
+                    ]),
+                )
+                .await
+            }
+        };
+    // A foreign origin is refused with a readable hint to the configured one.
+    let foreign = data(
+        signup(A, PASSWORD, "https://evil.example.test", invite.clone()).await,
+        StatusCode::FORBIDDEN,
+    )
+    .await;
+    assert!(foreign["error"].as_str().unwrap().contains(TEACHER));
+    let uninvited = text(
+        signup(A, PASSWORD, TEACHER, "erfunden".into()).await,
+        StatusCode::FORBIDDEN,
+    )
+    .await;
+    assert!(uninvited.contains("nur auf Einladung"));
+    let short = text(
+        signup(A, "zu kurz", TEACHER, invite.clone()).await,
+        StatusCode::BAD_REQUEST,
+    )
+    .await;
     assert!(short.contains("mindestens 12 Zeichen"));
-    let res = signup(" Lehrkraft-A@Example.test ", PASSWORD, TEACHER).await;
+    assert!(short.contains(&format!(r#"name="invite" value="{invite}""#)));
+    let res = signup(
+        " Lehrkraft-A@Example.test ",
+        PASSWORD,
+        TEACHER,
+        invite.clone(),
+    )
+    .await;
     assert_eq!(res.status(), StatusCode::SEE_OTHER);
     assert_eq!(res.headers()[header::LOCATION], "/workshop");
     let cookie = res.headers()[header::SET_COOKIE].to_str().unwrap();
     let cookie = cookie.split(';').next().unwrap().to_owned();
     let res = request(&teacher, "GET", "/workshop", &[("cookie", &cookie)], "").await;
     assert_eq!(res.status(), StatusCode::OK);
-    let taken = text(signup(A, PASSWORD, TEACHER).await, StatusCode::CONFLICT).await;
+    // An invite works once.
+    let reused = text(
+        signup(B, PASSWORD, TEACHER, invite.clone()).await,
+        StatusCode::FORBIDDEN,
+    )
+    .await;
+    assert!(reused.contains("schon verwendet"));
+    // A taken address keeps the invite for another try.
+    let second = auth::create_invite(&app.db).unwrap();
+    let taken = text(
+        signup(A, PASSWORD, TEACHER, second.clone()).await,
+        StatusCode::CONFLICT,
+    )
+    .await;
     assert!(taken.contains("schon ein Konto"));
+    let res = signup(B, PASSWORD, TEACHER, second).await;
+    assert_eq!(res.status(), StatusCode::SEE_OTHER);
+    // Expired invites are refused.
+    let expired = auth::create_invite(&app.db).unwrap();
+    app.db
+        .conn()
+        .execute("UPDATE invites SET expires = 0 WHERE used_by IS NULL", [])
+        .unwrap();
+    let late = text(
+        signup("c@example.test", PASSWORD, TEACHER, expired).await,
+        StatusCode::FORBIDDEN,
+    )
+    .await;
+    assert!(late.contains("abgelaufen"));
     let res = request(
         &teacher,
         "POST",

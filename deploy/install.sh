@@ -110,6 +110,16 @@ exec setpriv --reuid=schule-theadoc --regid=schule-theadoc --init-groups \
 CMD
 chmod 0755 /usr/local/sbin/schule-teacher
 
+# Operator command: schule-invite (prints a one-time sign-up link, valid 14 days).
+cat >/usr/local/sbin/schule-invite <<'CMD'
+#!/usr/bin/env bash
+set -euo pipefail
+set -a; . /etc/schule-theadoc.env; set +a
+exec setpriv --reuid=schule-theadoc --regid=schule-theadoc --init-groups \
+    env THIA_DATABASE="$THIA_DATABASE" THIA_TEACHER_ORIGIN="$THIA_TEACHER_ORIGIN" /opt/schule-theadoc/schule-theadoc invite
+CMD
+chmod 0755 /usr/local/sbin/schule-invite
+
 # Operator command: schule-seed-demos EMAIL (lists the bundled demos in the catalog).
 cat >/usr/local/sbin/schule-seed-demos <<'CMD'
 #!/usr/bin/env bash
