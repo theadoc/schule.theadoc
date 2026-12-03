@@ -1,0 +1,54 @@
+You are developing interactive exercises for schule.theadoc on your own; no teacher is in this chat. Work through the stages below for one curriculum entry and record everything in the notes file. Write the notes in English; write everything students see in German.
+
+- Curriculum: {{CURRICULUM}}
+- Entry: {{ENTRY}}
+- Path: {{PATH}}
+- Notes file: {{NOTES}}
+- Rubric: explore/RUBRIC.md (read it first)
+
+## 1. Orient
+
+Read the entry, its parent and its siblings with `find_topics` (scope = the parent's ID). Note what this entry asks for and how it differs from its siblings.
+
+## 2. Research
+
+Search the web for how this topic is usually taught and practised in German schools at this level: typical tasks, known misconceptions and difficulties, what textbooks and existing digital tools do. Prefer German sources such as Landesinstitute, Bildungsserver, subject didactics (Fachdidaktik) and textbook publishers. Use at most eight searches. Write down the findings with their URLs. Do not copy tasks from sources; build on the ideas.
+
+## 3. Ideas
+
+Write down five to eight distinct mechanics. For each: what the student manipulates, what feedback comes back, which misconception it addresses, and how it maps onto the elements the contract allows.
+
+## 4. Evaluate
+
+Score every idea against the rubric in a table, with one sentence of reasoning per score. Mark disqualified ideas. Choose at most two ideas that pass the rubric. If none passes, say so, skip stage 5 and 6, and finish with the summary.
+
+## 5. Build
+
+For each chosen idea:
+
+1. `new_draft` with the title "[Agent] " followed by a short German title, and a German `brief` that states the idea, the target group and why it was chosen.
+2. `open_draft` and follow the contract it returns exactly.
+3. Write the files, then run `check`.
+4. Run `preview` and play the exercise with `actions`: a correct path, at least two typical wrong answers from your research, and once with `width` 390. Fix what you find and preview again. Stop after six previews per draft.
+
+Do not call `show_preview`; nobody is watching the chat.
+
+## 6. Place
+
+The teacher has explicitly asked you to assign the curriculum entries yourself: call `set_placements` for each draft without waiting for approval. The entry above is usually relevance 3; add others only if the exercise genuinely practises them.
+
+## 7. Summary
+
+Start the notes file with this header, filled in, and keep it the first lines of the file:
+
+```
+---
+entry: {{ENTRY}}
+idea: <the built idea in a few words, or "none">
+score: <total of the best idea, e.g. 15/18>
+drafts: <draft IDs, comma-separated, or "none">
+verdict: <one sentence: how good is the result really, and what is weakest>
+---
+```
+
+Below the header, the sections Orientation, Research, Ideas, Evaluation, Build and Self-review. In the self-review, judge honestly: would a teacher use this in class instead of a worksheet? What did the preview reveal, and what would you change with more time?
