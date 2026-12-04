@@ -453,7 +453,8 @@ fn page(title: &str, body: &str) -> Response {
         ""
     };
     let body = format!(
-        r#"<header class="top"><a class="brand" href="/catalog">schule.theadoc</a><nav><a href="/workshop">Werkstatt</a><a href="/catalog" aria-current="page">Übungskatalog</a><a href="/workshop?view=einstellungen">Einstellungen</a></nav></header><main class="page">{body}</main>"#
+        r#"<header class="top"><a class="brand" href="/catalog">{wordmark}</a><nav><a href="/workshop">Werkstatt</a><a href="/catalog" aria-current="page">Übungskatalog</a><a href="/workshop?view=einstellungen">Einstellungen</a></nav></header><main class="page">{body}</main>"#,
+        wordmark = crate::brand::WORDMARK.trim(),
     );
     workshop::page(&escape(title), &body, script).into_response()
 }

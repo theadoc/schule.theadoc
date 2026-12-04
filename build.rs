@@ -46,6 +46,7 @@ struct Library {
 
 fn main() {
     println!("cargo:rerun-if-changed=web/workshop");
+    println!("cargo:rerun-if-changed=vendor/theadoc-brand");
     println!("cargo:rerun-if-changed=package-lock.json");
     if !Path::new("node_modules/.bin/esbuild").exists() {
         panic!(
@@ -61,6 +62,7 @@ fn main() {
             "--format=iife",
             "--jsx=automatic",
             "--jsx-import-source=preact",
+            "--loader:.svg=text",
         ],
         &out.join("workshop.js"),
         release,

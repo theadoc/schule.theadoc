@@ -18,10 +18,11 @@ use crate::{
 };
 
 pub fn page(title: &str, body: &str, script: &str) -> Html<String> {
+    let icons = crate::brand::ICONS;
     Html(format!(
         r#"<!doctype html><html lang="de"><head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{title} · schule.theadoc</title><script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
+    <title>{title} · schule.theadoc</title>{icons}<script src="/origin.js"></script><link rel="stylesheet" href="/workshop.css"></head>
     <body>{body}{script}</body></html>"#
     ))
 }
@@ -43,7 +44,7 @@ pub(crate) fn page_csp(app: &App, callback: Option<&url::Url>) -> HeaderValue {
         .map(|url| format!(" {}", url.origin().ascii_serialization()))
         .unwrap_or_default();
     format!(
-        "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; frame-src {}; base-uri 'none'; frame-ancestors 'none'; form-action 'self'{callback_source}",
+        "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-src {}; base-uri 'none'; frame-ancestors 'none'; form-action 'self'{callback_source}",
         app.lesson
     )
     .parse()
@@ -235,7 +236,11 @@ pub fn routes() -> Router<App> {
             get(|| async {
                 (
                     [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
-                    include_str!("../web/workshop.css"),
+                    // The shared palette first: workshop.css maps its tokens onto it.
+                    concat!(
+                        include_str!("../vendor/theadoc-brand/colors.css"),
+                        include_str!("../web/workshop.css")
+                    ),
                 )
             }),
         )

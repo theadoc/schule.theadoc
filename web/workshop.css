@@ -1,23 +1,25 @@
 /* schule.theadoc · Werkstatt, Katalog und Anmeldung */
 
 /* ---------- Tokens ---------- */
+/* The shared theadoc palette (vendor/theadoc-brand/colors.css) is served
+   ahead of this file; these tokens map onto it. */
 :root {
   color-scheme: light;
-  --bg: #f6f5f0;
-  --surface: #fff;
-  --surface-2: #f8f8fb;
-  --ink: #1f2235;
-  --muted: #62657a;
-  --line: #e4e3dd;
-  --line-strong: #c9c9d3;
-  --accent: #3d43a0;
-  --accent-ink: #2e3380;
-  --accent-tint: #eceefb;
+  --bg: var(--color-base-200);
+  --surface: var(--color-base-100);
+  --surface-2: color-mix(in srgb, var(--color-base-200) 50%, var(--color-base-100));
+  --ink: var(--color-base-content);
+  --muted: var(--color-muted);
+  --line: var(--color-base-300);
+  --line-strong: color-mix(in srgb, var(--color-base-300) 70%, var(--color-muted));
+  --accent: var(--color-primary);
+  --accent-ink: color-mix(in srgb, var(--color-primary) 80%, black);
+  --accent-tint: var(--color-primary-tint);
   --mark: #fbe7a1;
-  --danger: #a12d2d;
+  --danger: var(--color-error);
   --radius: .65rem;
   --radius-sm: .4rem;
-  --shadow: 0 1px 2px rgb(31 34 53 / .05), 0 2px 8px rgb(31 34 53 / .04);
+  --shadow: 0 1px 2px rgb(34 39 31 / .05), 0 2px 8px rgb(34 39 31 / .04);
   --subject: var(--accent);
   --subject-tint: var(--accent-tint);
   font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -105,7 +107,10 @@ legend { padding: 0; margin-bottom: .4rem; font-weight: 500; }
   padding: .7rem max(1rem, calc((100% - 78rem) / 2));
   background: var(--surface); border-bottom: 1px solid var(--line);
 }
-.top .brand { white-space: nowrap; font-weight: 750; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.top .brand { display: block; color: var(--accent); border-radius: var(--radius-sm); }
+.top .brand svg { display: block; height: 1.45rem; width: auto; }
+.login h1 { color: var(--accent); margin-bottom: 1rem; }
+.login h1 svg { display: block; height: 3.2rem; width: auto; }
 .top nav { display: flex; align-items: center; gap: 1.1rem; }
 .top nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ink); }

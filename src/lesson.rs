@@ -256,11 +256,12 @@ fn player_page(title: &str, body: &str) -> impl IntoResponse {
     (
         [(
             header::CONTENT_SECURITY_POLICY,
-            "default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+            "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
         )],
         Html(format!(
             r#"<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{title}</title><link rel="stylesheet" href="/player.css"></head><body>{body}</body></html>"#
+        <title>{title}</title>{icons}<link rel="stylesheet" href="/player.css"></head><body>{body}</body></html>"#,
+            icons = crate::brand::ICONS,
         )),
     )
 }
@@ -327,7 +328,10 @@ pub fn routes() -> Router<App> {
             get(|| async {
                 (
                     [(header::CONTENT_TYPE, "text/css; charset=utf-8")],
-                    include_str!("../web/player.css"),
+                    concat!(
+                        include_str!("../vendor/theadoc-brand/colors.css"),
+                        include_str!("../web/player.css")
+                    ),
                 )
             }),
         )

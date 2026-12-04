@@ -1,4 +1,5 @@
 mod auth;
+mod brand;
 mod browser;
 mod catalog;
 mod curriculum;
@@ -350,7 +351,8 @@ fn routers(app: &App) -> (Router, Router) {
             .merge(profile::routes())
             .merge(auth::routes())
             .merge(oauth::routes())
-            .merge(mcp::routes()),
+            .merge(mcp::routes())
+            .merge(brand::routes()),
         app,
     )
     .layer(middleware::from_fn_with_state(app.clone(), teacher_origin))
@@ -358,6 +360,7 @@ fn routers(app: &App) -> (Router, Router) {
     .layer(middleware::from_fn(headers))
     .with_state(app.clone());
     let lesson_router = lesson::routes()
+        .merge(brand::routes())
         .layer(middleware::from_fn(headers))
         .with_state(app.clone());
     (teacher_router, lesson_router)

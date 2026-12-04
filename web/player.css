@@ -1,4 +1,4 @@
-:root { font-family: system-ui, sans-serif; color: #22253b; background: #f8f8f4; }
+:root { font-family: system-ui, sans-serif; color: var(--color-base-content); background: var(--color-base-200); }
 body { margin: 0; }
 .player, .unavailable { width: min(100% - 2rem, 52rem); margin: 2rem auto; }
 iframe { display: block; width: 100%; border: 0; }

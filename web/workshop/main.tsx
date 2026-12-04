@@ -1,4 +1,5 @@
 import { render } from "preact";
+import wordmark from "../../vendor/theadoc-brand/theadoc-schule.svg";
 import { DraftView } from "./draft";
 import { Settings } from "./settings";
 import { Sidebar } from "./sidebar";
@@ -16,7 +17,7 @@ function App() {
   return (
     <>
       <header class="top">
-        <a class="brand" href="/workshop">schule.theadoc</a>
+        <a class="brand" href="/workshop" dangerouslySetInnerHTML={{ __html: wordmark }} />
         <nav>
           <NavLink to="drafts" href="/workshop">Werkstatt</NavLink>
           <a href="/catalog">Übungskatalog</a>

@@ -230,7 +230,7 @@ fn session_cookie(app: &App, value: &str, seconds: i64) -> String {
 
 fn login_page(message: &str, next: &str, status: StatusCode) -> Response {
     let body = format!(
-        r#"<main class="login"><h1>schule.theadoc</h1>
+        r#"<main class="login"><h1>{stacked}</h1>
     <p>Workshop für Lehrkräfte</p>{message}
     <form action="/login" method="post">
     <input type="hidden" name="next" value="{}">
@@ -239,6 +239,7 @@ fn login_page(message: &str, next: &str, status: StatusCode) -> Response {
     <button>Anmelden</button></form>
     <p>Konten für Lehrkräfte gibt es auf Einladung.</p></main>"#,
         crate::project::escape(next),
+        stacked = crate::brand::STACKED.trim(),
     );
     (status, crate::workshop::page("Anmelden", &body, "")).into_response()
 }
@@ -251,7 +252,7 @@ fn signup_page(
     status: StatusCode,
 ) -> Response {
     let body = format!(
-        r#"<main class="login"><h1>schule.theadoc</h1>
+        r#"<main class="login"><h1>{stacked}</h1>
     <p>Konto für Lehrkräfte anlegen</p>{message}
     <form action="/signup" method="post">
     <input type="hidden" name="next" value="{}">
@@ -263,18 +264,22 @@ fn signup_page(
         crate::project::escape(next),
         crate::project::escape(invite),
         crate::project::escape(email),
-        crate::project::escape(&next_query(next))
+        crate::project::escape(&next_query(next)),
+        stacked = crate::brand::STACKED.trim(),
     );
     (status, crate::workshop::page("Registrieren", &body, "")).into_response()
 }
 
 fn uninvited_page() -> Response {
-    let body = r#"<main class="login"><h1>schule.theadoc</h1>
+    let body = format!(
+        r#"<main class="login"><h1>{}</h1>
     <p role="alert">Konten gibt es nur auf Einladung. Diese Einladung fehlt, ist abgelaufen oder wurde schon verwendet.</p>
-    <p><a href="/login">Zur Anmeldung</a></p></main>"#;
+    <p><a href="/login">Zur Anmeldung</a></p></main>"#,
+        crate::brand::STACKED.trim()
+    );
     (
         StatusCode::FORBIDDEN,
-        crate::workshop::page("Registrieren", body, ""),
+        crate::workshop::page("Registrieren", &body, ""),
     )
         .into_response()
 }
