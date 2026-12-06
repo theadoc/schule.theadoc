@@ -22,8 +22,10 @@ command -v cloudflared >/dev/null || {
   exit 1
 }
 
-teacher_port=3000
-lesson_port=3001
+# The tunnels point at their own ports; localhost:3000 stays local, as in
+# notunnel, and both are served by the same process.
+teacher_port=3100
+lesson_port=3101
 binary=target/debug/schule-theadoc
 cargo build --locked
 
@@ -69,6 +71,8 @@ THIA_TEACHER_ORIGIN=$teacher \
 THIA_LESSON_ORIGIN=$lesson \
 THIA_TEACHER_BIND=127.0.0.1:$teacher_port \
 THIA_LESSON_BIND=127.0.0.1:$lesson_port \
+THIA_LOCAL_TEACHER_BIND=127.0.0.1:3000 \
+THIA_LOCAL_LESSON_BIND=127.0.0.1:3001 \
   "$binary" &
 pids+=($!)
 server=${pids[-1]}
@@ -93,6 +97,7 @@ done
 
 cat <<EOF
 
+  Local      http://localhost:3000/workshop
   Workshop   $teacher/workshop
   Exercises  $lesson
   MCP        $teacher/mcp
@@ -100,6 +105,7 @@ cat <<EOF
   Add the MCP address as a custom connector in claude.ai (Settings → Connectors)
   or ChatGPT (developer mode). Quick-tunnel hostnames change on every start, so
   add the connector again each time and remove the old one.
+  Both workshops show the same drafts and update live; each needs its own sign-in.
   No teacher account yet? cargo run --locked -- teacher you@example.org
 
   Ctrl+C stops the server and both tunnels.

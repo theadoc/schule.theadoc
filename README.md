@@ -23,7 +23,7 @@ To connect Claude on the web to the local service:
 1. Install [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). No Cloudflare account is needed.
 2. Run `mise run dev tunnel`. It starts the service behind two Cloudflare quick tunnels, one for the workshop and one for exercises, and prints the workshop and MCP addresses.
 3. In claude.ai, add the MCP address under Settings → Connectors → Add custom connector.
-4. Open the printed workshop address, not `localhost`, and sign in there. The sign-in and the live preview only work on that address.
+4. Work in the workshop on `http://localhost:3000/workshop` as usual. The same process also serves it under the tunnel address; both show the same drafts and update live.
 
 The addresses change on every start, so add the connector again each time and remove the old one. An old connector fails with Cloudflare error 502.
 
@@ -55,6 +55,7 @@ Describe the exercise to the agent in the chat and name the draft's title. The a
 | `THIA_PREVIEW_BROWSER` | newest `chromium-headless-shell` in the Playwright cache | path to Chrome Headless Shell; empty turns the browser preview off |
 | `THIA_PREVIEW_NO_SANDBOX` | – (locally without sandbox, like Playwright) | `1` only if the Chromium sandbox does not start |
 | `THIA_CHAT_HOSTS` | `https://claude.ai https://*.claudemcpcontent.com https://chatgpt.com https://*.oaiusercontent.com` | origins of chat apps allowed to embed the preview; empty turns the chat preview off |
+| `THIA_LOCAL_TEACHER_BIND`, `THIA_LOCAL_LESSON_BIND` | – | – (development only: also serve the workshop on `localhost` and exercises on `127.0.0.1` at these listeners, next to the public origins) |
 
 The MCP tool `preview` opens drafts in headless Chromium, performs inputs (click, fill, submit, drag, key) and returns a screenshot, element states and runtime errors to the model. The service drives the browser over a pipe; the browser resolves no names and gets every response from the service's memory. It starts on the first call, runs at most two previews at a time and exits after five minutes without calls. Locally, `npx playwright install chromium-headless-shell` is enough.
 

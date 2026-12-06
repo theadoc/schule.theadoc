@@ -35,20 +35,25 @@ use serde_json::json;
 use sha2::{Digest, Sha256};
 use url::Url;
 
+/// One site: a workshop origin and its exercise origin over shared settings.
+/// `dev tunnel` serves a public and a local site from one process, so both
+/// see the same drafts and live changes.
 #[derive(Clone)]
-struct App(Arc<Settings>);
+struct App {
+    settings: Arc<Settings>,
+    teacher: String,
+    lesson: String,
+}
 
 impl std::ops::Deref for App {
     type Target = Settings;
     fn deref(&self) -> &Settings {
-        &self.0
+        &self.settings
     }
 }
 
 struct Settings {
     db: db::Db,
-    teacher: String,
-    lesson: String,
     /// Origins of MCP Apps hosts allowed to embed the chat preview, `*.` for any subdomain.
     chat_hosts: Vec<String>,
     preview_key: [u8; 32],
@@ -307,10 +312,8 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         return Err("Workshop und Übungen brauchen unterschiedliche Hostnamen.".into());
     }
     let chat_hosts = chat_hosts()?;
-    let app = App(Arc::new(Settings {
+    let settings = Arc::new(Settings {
         db,
-        teacher: teacher.origin().ascii_serialization(),
-        lesson: lesson.origin().ascii_serialization(),
         chat_hosts,
         preview_key: random(),
         login_rate: Keyed::default(),
@@ -319,27 +322,71 @@ async fn main() -> std::result::Result<(), Box<dyn std::error::Error>> {
         registration_rate: Mutex::default(),
         signup_rate: Mutex::default(),
         browser: browser::Browser::from_env(),
-    }));
-    match &app.browser {
+    });
+    match &settings.browser {
         Some(browser) => println!("Browser-Vorschau mit {}", browser.program().display()),
         None => println!("Browser-Vorschau aus: THIA_PREVIEW_BROWSER ist nicht gesetzt."),
     }
+    let mut servers = tokio::task::JoinSet::new();
+    let site = |teacher: &Url, lesson: &Url| App {
+        settings: settings.clone(),
+        teacher: teacher.origin().ascii_serialization().into(),
+        lesson: lesson.origin().ascii_serialization().into(),
+    };
+    serve(
+        &mut servers,
+        site(&teacher, &lesson),
+        &env_or("THIA_TEACHER_BIND", "127.0.0.1:3000"),
+        &env_or("THIA_LESSON_BIND", "127.0.0.1:3001"),
+    )
+    .await?;
+    // A second, local site next to public origins, for development only.
+    if let (Ok(teacher_bind), Ok(lesson_bind)) = (
+        env::var("THIA_LOCAL_TEACHER_BIND"),
+        env::var("THIA_LOCAL_LESSON_BIND"),
+    ) {
+        let port = |bind: &str| {
+            bind.rsplit_once(':')
+                .map_or("", |(_, port)| port)
+                .to_owned()
+        };
+        let teacher = Url::parse(&format!("http://localhost:{}", port(&teacher_bind)))?;
+        let lesson = Url::parse(&format!("http://127.0.0.1:{}", port(&lesson_bind)))?;
+        serve(
+            &mut servers,
+            site(&teacher, &lesson),
+            &teacher_bind,
+            &lesson_bind,
+        )
+        .await?;
+    }
+    while let Some(result) = servers.join_next().await {
+        result??;
+    }
+    Ok(())
+}
+
+async fn serve(
+    servers: &mut tokio::task::JoinSet<std::io::Result<()>>,
+    app: App,
+    teacher_bind: &str,
+    lesson_bind: &str,
+) -> std::result::Result<(), Box<dyn std::error::Error>> {
     let (teacher_router, lesson_router) = routers(&app);
-    let teacher_socket =
-        tokio::net::TcpListener::bind(env_or("THIA_TEACHER_BIND", "127.0.0.1:3000")).await?;
-    let lesson_socket =
-        tokio::net::TcpListener::bind(env_or("THIA_LESSON_BIND", "127.0.0.1:3001")).await?;
+    let teacher_socket = tokio::net::TcpListener::bind(teacher_bind).await?;
+    let lesson_socket = tokio::net::TcpListener::bind(lesson_bind).await?;
     println!(
-        "Workshop {0}/workshop · Übungskatalog {0}/catalog",
+        "Workshop {0}/workshop · Übungskatalog {0}/catalog · MCP {0}/mcp",
         app.teacher
     );
-    tokio::try_join!(
+    servers.spawn(async move {
         axum::serve(
             teacher_socket,
-            teacher_router.into_make_service_with_connect_info::<SocketAddr>()
-        ),
-        axum::serve(lesson_socket, lesson_router)
-    )?;
+            teacher_router.into_make_service_with_connect_info::<SocketAddr>(),
+        )
+        .await
+    });
+    servers.spawn(async move { axum::serve(lesson_socket, lesson_router).await });
     Ok(())
 }
 

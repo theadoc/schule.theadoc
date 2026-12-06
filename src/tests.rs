@@ -252,22 +252,24 @@ async fn write(
 }
 
 fn test_app() -> App {
-    App(Arc::new(Settings {
-        db: db::Db::open(":memory:").unwrap(),
+    App {
         teacher: TEACHER.into(),
         lesson: LESSON.into(),
-        chat_hosts: vec![
-            "https://claude.ai".into(),
-            "https://*.claudemcpcontent.com".into(),
-        ],
-        preview_key: random(),
-        login_rate: Keyed::default(),
-        login_failures: Keyed::default(),
-        password_slots: tokio::sync::Semaphore::new(2),
-        registration_rate: Mutex::default(),
-        signup_rate: Mutex::default(),
-        browser: None,
-    }))
+        settings: Arc::new(Settings {
+            db: db::Db::open(":memory:").unwrap(),
+            chat_hosts: vec![
+                "https://claude.ai".into(),
+                "https://*.claudemcpcontent.com".into(),
+            ],
+            preview_key: random(),
+            login_rate: Keyed::default(),
+            login_failures: Keyed::default(),
+            password_slots: tokio::sync::Semaphore::new(2),
+            registration_rate: Mutex::default(),
+            signup_rate: Mutex::default(),
+            browser: None,
+        }),
+    }
 }
 
 /// Signs in through the login form and returns the session cookie.
