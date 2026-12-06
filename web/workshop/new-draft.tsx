@@ -6,7 +6,7 @@ import { open, report, say } from "./store";
 
 export function NewDraft({ topic }: { topic?: Topic }) {
   const details = useRef<HTMLDetailsElement>(null);
-  const title = useSignal(topic && topic.label.length <= 120 ? topic.label : "");
+  const title = useSignal("");
   const busy = useSignal(false);
   const submit = async (event: Event) => {
     event.preventDefault();
@@ -16,7 +16,7 @@ export function NewDraft({ topic }: { topic?: Topic }) {
       const { id } = await api<{ id: string }>("/api/drafts", "POST", { title: title.value, topic: topic?.id });
 
       if (details.current) details.current.open = false;
-      if (!topic) title.value = "";
+      title.value = "";
       open(id);
       say("Entwurf angelegt.");
     } catch (error) {

@@ -542,7 +542,9 @@ addEventListener("message", async event => {
     await browser.getByText("Dauermagnete", { exact: true }).click();
     const leaf = "beschreiben das Modell der Elementarmagnete";
     await browser.getByText(leaf, { exact: true }).click();
-    await browser.getByRole("textbox", { name: "Titel", exact: true }).fill("Wie entsteht ein Magnet?");
+    const title = browser.getByRole("textbox", { name: "Titel", exact: true });
+    assert.equal(await title.inputValue(), "");
+    await title.fill("Wie entsteht ein Magnet?");
     await browser.getByRole("button", { name: "Entwurf anlegen" }).click();
     await workshop.getByRole("heading", { name: "Wie entsteht ein Magnet?" }).waitFor();
     await workshop.reload();
