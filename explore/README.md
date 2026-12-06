@@ -6,7 +6,7 @@ This folder is tooling for development. The deployed binary only contains files 
 
 ## Setup
 
-1. Create a separate teacher account so agent drafts stay out of real lists, for example `cargo run --locked -- teacher agent@example.org`, and start the service with `mise run dev`.
+1. Create a separate teacher account so agent drafts stay out of real lists, for example `cargo run --locked -- teacher agent@example.org`, and start the service with `mise run dev notunnel`.
 2. Connect your agent to the workshop as that account. Headless runs reuse the sign-in for 30 days.
 
    - Claude Code uses `claude mcp add --transport http schule http://localhost:3000/mcp`, followed by `/mcp` in a session.
@@ -39,4 +39,4 @@ Each run gets a folder in `runs/` (not committed): one notes file per entry with
 
 Start with a few entries and read everything before running more. Tighten [RUBRIC.md](RUBRIC.md) and [prompt.md](prompt.md) where the agent was too lenient with itself.
 
-To compare a revised prompt or rubric on the same entry, use a fresh `EXPLORE_RUN` name so the runner processes it again. If `web/contract.md` changed, restart the local service with `mise run dev` before the run. The service embeds the contract at build time.
+To compare a revised prompt or rubric on the same entry, use a fresh `EXPLORE_RUN` name so the runner processes it again. If `web/contract.md` changed, restart the local service with `mise run dev notunnel` before the run. The service embeds the contract at build time.

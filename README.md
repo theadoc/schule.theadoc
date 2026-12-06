@@ -10,12 +10,22 @@ You need mise, Rust 1.91 or newer, Node.js with npm and a C compiler for the bun
 
 ```sh
 mise run setup
-mise run dev
+mise run dev notunnel   # on localhost
+mise run dev tunnel     # behind public HTTPS addresses, for Claude on the web or ChatGPT
 ```
 
 Accounts are by invitation. `cargo run --locked -- invite` prints a sign-up link that works once and for 14 days; the teacher chooses their email address and a password of at least twelve characters there. There is no confirmation email yet. The operator can also create an account directly with `cargo run --locked -- teacher teacher@example.org`, which prompts for the password. Open [the workshop](http://localhost:3000/workshop) and sign in. A page on another address than `THIA_TEACHER_ORIGIN` (such as `127.0.0.1` instead of `localhost`) redirects there. Under **Einstellungen** a teacher sets their public name for the exercise catalog and their curricula; other curricula stay reachable through „Weitere …“ when assigning topics. Published catalog entries are in the [exercise catalog](http://localhost:3000/catalog). Single exercises open through their share links.
 
-Create a draft with a title. **Web-Agent verbinden** shows the MCP address. For a web agent with remote MCP and OAuth, add it as a custom connector and confirm access in the workshop. Claude on the web needs a public HTTPS address for this. Locally, `mise run tunnel` runs the service behind two Cloudflare quick tunnels (requires `cloudflared`) and prints the MCP address, which changes on every start. [Claude help on remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+Create a draft with a title. **Web-Agent verbinden** shows the MCP address. For a web agent with remote MCP and OAuth, add it as a custom connector and confirm access in the workshop. Claude on the web needs a public HTTPS address for this. [Claude help on remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
+To connect Claude on the web to the local service:
+
+1. Install [`cloudflared`](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). No Cloudflare account is needed.
+2. Run `mise run dev tunnel`. It starts the service behind two Cloudflare quick tunnels, one for the workshop and one for exercises, and prints the workshop and MCP addresses.
+3. In claude.ai, add the MCP address under Settings → Connectors → Add custom connector.
+4. Open the printed workshop address, not `localhost`, and sign in there. The sign-in and the live preview only work on that address.
+
+The addresses change on every start, so add the connector again each time and remove the old one. An old connector fails with Cloudflare error 502.
 
 Coding agents in the terminal connect the same way and need no tunnel, because their OAuth callback runs on `localhost`:
 

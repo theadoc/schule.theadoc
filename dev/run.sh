@@ -1,26 +1,30 @@
 #!/usr/bin/env bash
-# Run the local service behind two Cloudflare quick tunnels, so claude.ai or
-# ChatGPT can connect over MCP and embed the chat preview. Workshop and
-# exercises need distinct public HTTPS hostnames, hence two tunnels.
+# Start the local service. `notunnel` serves it on localhost, enough for the
+# workshop and terminal coding agents. `tunnel` puts it behind two Cloudflare
+# quick tunnels, so claude.ai or ChatGPT can connect over MCP and embed the
+# chat preview. Workshop and exercises need distinct public HTTPS hostnames,
+# hence two tunnels, and the server must know them before it starts.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-teacher_port=${THIA_TUNNEL_TEACHER_PORT:-3000}
-lesson_port=${THIA_TUNNEL_LESSON_PORT:-3001}
-binary=target/debug/schule-theadoc
+case ${1:-} in
+  notunnel) exec cargo run --locked ;;
+  tunnel) ;;
+  *)
+    echo "Usage: mise run dev tunnel|notunnel" >&2
+    exit 2
+    ;;
+esac
 
 command -v cloudflared >/dev/null || {
   echo "cloudflared is not installed: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/" >&2
   exit 1
 }
-for port in "$teacher_port" "$lesson_port"; do
-  if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
-    echo "Port $port is already in use. Stop the other server or set THIA_TUNNEL_TEACHER_PORT / THIA_TUNNEL_LESSON_PORT." >&2
-    exit 1
-  fi
-done
 
+teacher_port=3000
+lesson_port=3001
+binary=target/debug/schule-theadoc
 cargo build --locked
 
 logs=$(mktemp -d)
