@@ -85,6 +85,7 @@ async fn drafts(State(app): State<App>, Teacher(teacher): Teacher) -> Result<Jso
 #[derive(Deserialize)]
 struct NewDraft {
     title: String,
+    topic: Option<String>,
 }
 
 async fn create(
@@ -96,7 +97,7 @@ async fn create(
     auth::cookie_mutation(&app, &headers)?;
     Ok((
         StatusCode::CREATED,
-        Json(json!({"id": app.db.create(&teacher, &data.title, "")?})),
+        Json(json!({"id": app.db.create(&teacher, &data.title, "", data.topic.as_deref())?})),
     ))
 }
 

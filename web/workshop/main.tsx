@@ -1,6 +1,7 @@
 import { render } from "preact";
 import wordmark from "../../vendor/theadoc-brand/theadoc-schule.svg";
 import { DraftView } from "./draft";
+import { CurriculumBrowser } from "./curriculum-browser";
 import { Settings } from "./settings";
 import { Sidebar } from "./sidebar";
 import { curriculum, notice, openId, profile, report, show, start, view, type View } from "./store";
@@ -28,16 +29,11 @@ function App() {
       {loaded ? (
         <main class="layout">
           <Sidebar />
-          <section class="work" aria-label={view.value === "settings" ? "Einstellungen" : "Geöffneter Entwurf"}>
+          <section class="work" aria-label={view.value === "settings" ? "Einstellungen" : openId.value ? "Geöffneter Entwurf" : "Lehrpläne"}>
             <p class="notice" role="status" hidden={!notice.value}>{notice.value}</p>
             {view.value === "settings" ? <Settings />
               : openId.value ? <DraftView />
-              : (
-                <div class="empty-state">
-                  <h2>Kein Entwurf geöffnet</h2>
-                  <p>Wähle links einen Entwurf oder lege einen neuen an. Im <a href="/catalog">Übungskatalog</a> findest du Übungen anderer Lehrkräfte zum Übernehmen.</p>
-                </div>
-              )}
+              : <CurriculumBrowser />}
           </section>
         </main>
       ) : (

@@ -272,3 +272,8 @@ main.page .preview iframe { display: block; width: 100%; border: 0; }
   .top { padding-inline: 1rem; }
   .top nav { gap: .75rem; font-size: .9rem; }
 }
+
+.curriculum-browser .topic-tree > ul > li { padding: .5rem 0; border-top: 1px solid var(--line); }
+.curriculum-browser .topic-tree > ul > li > details > summary { font-weight: 600; }
+.topic-start form { margin: .4rem 0 .8rem 1rem; }
+.topic-start form label { display: block; padding: 0; cursor: auto; }

@@ -533,4 +533,19 @@ addEventListener("message", async event => {
     }), 400);
     await response(rpc(otherAccess, "tools/list"), 200);
   });
+
+  await t.test("start a draft from a curriculum leaf in the empty workshop", async () => {
+    await workshop.goto(teacher + "/workshop");
+    const browser = workshop.getByRole("region", { name: "Entwurf aus dem Lehrplan anlegen" });
+    await browser.getByText(/Niedersachsen · Physik/).click();
+    await browser.getByText("Doppelschuljahrgang 5/6", { exact: true }).click();
+    await browser.getByText("Dauermagnete", { exact: true }).click();
+    const leaf = "beschreiben das Modell der Elementarmagnete";
+    await browser.getByText(leaf, { exact: true }).click();
+    await browser.getByRole("textbox", { name: "Titel", exact: true }).fill("Wie entsteht ein Magnet?");
+    await browser.getByRole("button", { name: "Entwurf anlegen" }).click();
+    await workshop.getByRole("heading", { name: "Wie entsteht ein Magnet?" }).waitFor();
+    await workshop.reload();
+    await workshop.locator(".chip").getByText("Physik · 5/6 · " + leaf, { exact: true }).waitFor();
+  });
 });

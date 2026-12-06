@@ -144,7 +144,13 @@ impl Db {
         ).optional()?.ok_or_else(Error::missing)
     }
 
-    pub fn create(&self, teacher: &str, title: &str, brief: &str) -> Result<String> {
+    pub fn create(
+        &self,
+        teacher: &str,
+        title: &str,
+        brief: &str,
+        topic: Option<&str>,
+    ) -> Result<String> {
         let title = title.trim();
         let brief = brief.trim();
         if title.is_empty() || title.chars().count() > 120 || brief.len() > 20_000 {
@@ -153,10 +159,26 @@ impl Db {
             ));
         }
         let id = token();
-        self.conn().execute(
+        let mut db = self.conn();
+        let tx = db.transaction()?;
+        tx.execute(
             "INSERT INTO drafts (id, teacher, title, brief, files) VALUES (?1, ?2, ?3, ?4, '{}')",
             params![id, teacher, title, brief],
         )?;
+        if let Some(entry) = topic {
+            if crate::curriculum::entry(entry).is_none()
+                || crate::curriculum::children(entry).next().is_some()
+            {
+                return Err(Error::bad(
+                    "Bitte wähle ein Lehrplanthema ohne Unterthemen.",
+                ));
+            }
+            tx.execute(
+                "INSERT INTO draft_curriculum_entries (draft, entry) VALUES (?1, ?2)",
+                params![id, entry],
+            )?;
+        }
+        tx.commit()?;
         self.changed(teacher, &id);
         Ok(id)
     }

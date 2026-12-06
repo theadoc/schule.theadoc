@@ -251,7 +251,7 @@ fn call(app: &App, owner: &str, params: &Value) -> Result<Value> {
         "list_drafts" => return Ok(json!(app.db.list(owner)?)),
         "new_draft" => {
             return Ok(
-                json!({"id": app.db.create(owner, field("title")?, args["brief"].as_str().unwrap_or(""))?, "version": 1}),
+                json!({"id": app.db.create(owner, field("title")?, args["brief"].as_str().unwrap_or(""), None)?, "version": 1}),
             );
         }
         "find_topics" => {

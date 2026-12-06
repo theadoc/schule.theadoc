@@ -1,6 +1,7 @@
 import { signal, useSignal } from "@preact/signals";
-import { useEffect, useRef } from "preact/hooks";
+import { useEffect } from "preact/hooks";
 import { api, type Connection } from "./api";
+import { NewDraft } from "./new-draft";
 import { copy } from "./copy";
 import { curriculum, drafts, open, openId, profile, report, say } from "./store";
 
@@ -15,37 +16,6 @@ export function Sidebar() {
       <Drafts />
       <Connect />
     </aside>
-  );
-}
-
-function NewDraft() {
-  const details = useRef<HTMLDetailsElement>(null);
-  const title = useSignal("");
-  const busy = useSignal(false);
-  const submit = async (event: Event) => {
-    event.preventDefault();
-    busy.value = true;
-    try {
-      const { id } = await api<{ id: string }>("/api/drafts", "POST", { title: title.value });
-      title.value = "";
-      details.current!.open = false;
-      open(id);
-      say("Entwurf angelegt.");
-    } catch (error) {
-      report(error);
-    } finally {
-      busy.value = false;
-    }
-  };
-  return (
-    <details ref={details} class="new-draft">
-      <summary class="button">Neuer Entwurf</summary>
-      <form onSubmit={submit}>
-        <label>Titel <input value={title.value} onInput={e => { title.value = e.currentTarget.value; }} maxLength={120} required /></label>
-        <p class="hint">Was die Übung leisten soll, beschreibst du danach deinem Web-Agenten im Chat.</p>
-        <button disabled={busy.value}>Entwurf anlegen</button>
-      </form>
-    </details>
   );
 }
 
